@@ -1,4 +1,4 @@
-"""Step 3: fine-tune EJ-FT on distal LAD/LCX crops (crops.py --save-clips) with mask-guided attention pooling.
+"""Step 3: fine-tune EJ-FT on distal crops (distal LAD/LCX, PDA, posterolateral; --groups) (crops.py --save-clips) with mask-guided attention pooling.
 
 Each sample is one video's crop clip for one group (dist_lad or dist_lcx) with the study's reported severity of
 that segment. The last --train-blocks ViT blocks are trained; attention pooling adds log(mask fraction) to the
@@ -86,9 +86,9 @@ def main():
     ap.add_argument("--echojepa", default="../frozen/echojepa/ej_ft_ep15_encoder.pt"); ap.add_argument("--train-blocks", type=int, default=6)
     ap.add_argument("--epochs", type=int, default=4); ap.add_argument("--bs", type=int, default=8); ap.add_argument("--lr", type=float, default=2e-5)
     ap.add_argument("--steps-per-epoch", type=int, default=3000); ap.add_argument("--device", default="cuda:0"); ap.add_argument("--out", default="ft_distal")
-    ap.add_argument("--wandb", action="store_true")
-    a = ap.parse_args(); out = Path(a.out); out.mkdir(exist_ok=True); dev = a.device; torch.manual_seed(0); np.random.seed(0)
-    tr = pd.concat([index(c, pd.read_parquet(v)) for c, v in zip(a.train_clips, a.train_videos)]); tr = tr[tr.split != "test"]
+    ap.add_argument("--wandb", action="store_true"); ap.add_argument("--groups", default="dist_lad,dist_lcx"); ap.add_argument("--seed", type=int, default=0)
+    a = ap.parse_args(); GROUPS[:] = a.groups.split(","); out = Path(a.out); out.mkdir(exist_ok=True); dev = a.device; torch.manual_seed(a.seed); np.random.seed(a.seed)
+    tr = pd.concat([index(c, pd.read_parquet(v)) for c, v in zip(a.train_clips, a.train_videos)]); tr = tr[tr.split == "train"]  # val selects checkpoints, test is held out
     va = index(a.val_clips, pd.read_parquet(a.val_videos)); te = index(a.test_clips, pd.read_parquet(a.test_videos))
     Lva = labels(list(pd.read_parquet(a.val_videos).StudyInstanceUID.unique())); Lva = Lva[Lva.Split == "val"]
     Lte = labels(list(pd.read_parquet(a.test_videos).StudyInstanceUID.unique()))

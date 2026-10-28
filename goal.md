@@ -7,7 +7,7 @@ and adding LAD physiology.
 | Target | Current | Goal |
 | --- | --- | --- |
 | Stenosis macro AUROC | ~0.85 (EchoJEPA fine-tuned; not yet re-verified on a shared cohort) | Non-inferior: lower 95% CI of Δ > −0.02 |
-| Distal LAD / LCX / RCA severity Pearson r | 0.01 / 0.12 / ? (DeepCORO-CLIP, Ext. Table 9) | > 0.5 each |
+| Distal severity Pearson r: distal LAD / distal LCX / PDA / posterolateral (replaces distal RCA, per user 2026-10-28) | -0.00 / 0.12 / 0.23 / 0.24 (DeepCORO-CLIP zcb8cu0l, test) | > 0.5 each |
 | LAD FFR/iFR AUROC | 0.656 mean over FFR heads (autoresearch baseline) | ≥ 0.75 |
 
 Context and literature: [Notion plan](https://app.notion.com/p/4060855e87b6813a9b76ffdd0e36aaa6).
@@ -82,7 +82,7 @@ Start with a 1,000-study pilot before running on the full 32k-study cohort.
 - [ ] Distal: higher resolution or vessel crops, oversample distal stenosis,
       add a CCC loss alongside MAE.
 - [ ] Controlled alternatives only: DeepCORO-CLIP, V-JEPA 2.1, AngioNet.
-- **Gate:** macro AUROC non-inferior and distal r > 0.5.
+- **Gate:** macro AUROC non-inferior and distal r > 0.5 (distal LAD, distal LCX, PDA, posterolateral).
 
 ## Step 4 — Measurements from masks (parallel with Step 3)
 
