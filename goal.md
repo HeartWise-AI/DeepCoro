@@ -10,6 +10,19 @@ and adding LAD physiology.
 | Distal severity Pearson r: distal LAD / distal LCX / PDA / posterolateral (replaces distal RCA, per user 2026-10-28) | -0.00 / 0.12 / 0.23 / 0.24 (DeepCORO-CLIP zcb8cu0l, test) | > 0.5 each |
 | LAD FFR/iFR AUROC | 0.656 mean over FFR heads (autoresearch baseline) | ≥ 0.75 |
 
+## Deployment constraint (per user 2026-10-28)
+
+Every target must be met by **one model that processes the study in a single
+forward pass (two at most)**: no ensembles of separately trained models, no
+seed averaging, no multi-model stacks. The model may take all of a study's
+videos at once and may include its own segmentation branch, but the
+segmentation, crops and heads must run as one model at inference. Ensembles
+and stacks (Runs 12-17) are kept only as upper-bound references for
+benchmarking; they do not count towards the targets.
+
+Single-model reference (Run 16, ft_v2_b6 seed 0, test): distal LAD 0.28,
+distal LCX 0.32, PDA 0.46, posterolateral 0.31.
+
 Context and literature: [Notion plan](https://app.notion.com/p/4060855e87b6813a9b76ffdd0e36aaa6).
 
 ## Why segmentation
@@ -82,7 +95,7 @@ Start with a 1,000-study pilot before running on the full 32k-study cohort.
 - [ ] Distal: higher resolution or vessel crops, oversample distal stenosis,
       add a CCC loss alongside MAE.
 - [ ] Controlled alternatives only: DeepCORO-CLIP, V-JEPA 2.1, AngioNet.
-- **Gate:** macro AUROC non-inferior and distal r > 0.5 (distal LAD, distal LCX, PDA, posterolateral).
+- **Gate:** macro AUROC non-inferior and distal r > 0.5 (distal LAD, distal LCX, PDA, posterolateral), from a single model in one or two passes per study (no ensembles).
 
 ## Step 4 — Measurements from masks (parallel with Step 3)
 
@@ -99,7 +112,7 @@ Start with a 1,000-study pilot before running on the full 32k-study cohort.
 - [ ] 5-fold patient-grouped CV with bootstrap CIs (single test split has
       ~70 LAD studies, ±0.12 AUROC).
 - [ ] Compare against the 0.656 direct baseline and a measurements-only model.
-- **Gate:** LAD AUROC ≥ 0.75.
+- **Gate:** LAD AUROC ≥ 0.75, image-only, single model (no ensembles).
 
 ## Out of scope for now
 
