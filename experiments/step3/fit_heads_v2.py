@@ -21,9 +21,9 @@ GEO = ["sten_max", "sten_area", "sten_mean", "narrow_min", "narrow_med", "diam_m
 def load_cached(paths):
     per = {}
     for p in paths:
-        z = np.load(p)
+        z = np.load(p); P, M, G, X = z["P"], z["M"], z["G"], z["X"]  # index the loaded arrays, not the lazy NpzFile
         for i, u in enumerate(z["uids"]):
-            per[str(u)] = (z["P"][i].astype(np.float32), z["M"][i], z["G"][i].astype(np.float32), z["X"][i].astype(np.float32))
+            per[str(u)] = (P[i].astype(np.float32), M[i], G[i].astype(np.float32), X[i].astype(np.float32))
     return per
 
 

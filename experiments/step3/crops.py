@@ -1,0 +1,77 @@
+"""Higher-resolution EchoJEPA tokens around small segments (distal LAD/LCX, whole LAD).
+
+At 224 px a distal LAD covers a handful of tokens. Per video and segment group, the same 16-frame clip as
+tokens.py is segmented at native resolution; a square box around the group's pixels (all 16 frames, plus a
+margin, at least MIN_SIDE px) is cropped, resized to 224 and encoded by the same EJ-FT ViT-L. Tokens are
+pooled over the group's mask inside the crop. Saves per video and group: pooled (1024,), crop mean (1024,),
+mask mass (tokens) and the crop side in native pixels; groups with too few pixels are left out."""
+import argparse, time
+from pathlib import Path
+import numpy as np, pandas as pd, torch
+import torch.nn.functional as F
+from extract import load_members, read_avi, to_batch
+from tokens import MEAN, P, RES, STD, T, load_echojepa
+
+GROUPS = {"dist_lad": [8], "dist_lcx": [16], "lad": [6, 7, 8]}
+MIN_PIX, MIN_SIDE, MARGIN = 200, 128, 24
+
+
+def box(m, h, w):
+    ys, xs = np.nonzero(m)
+    y0, y1, x0, x1 = ys.min() - MARGIN, ys.max() + MARGIN, xs.min() - MARGIN, xs.max() + MARGIN
+    side = int(min(max(y1 - y0, x1 - x0, MIN_SIDE), h, w)); cy, cx = (y0 + y1) // 2, (x0 + x1) // 2
+    y0 = int(np.clip(cy - side // 2, 0, h - side)); x0 = int(np.clip(cx - side // 2, 0, w - side))
+    return y0, x0, side
+
+
+@torch.inference_mode()
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--videos", required=True); ap.add_argument("--tok", required=True, help="tokens.py output (clip indices)")
+    ap.add_argument("--out", required=True); ap.add_argument("--ckpt-dir", default="../frozen/v1"); ap.add_argument("--members", default="0,1,2")
+    ap.add_argument("--echojepa", default="../frozen/echojepa/ej_ft_ep15_encoder.pt")
+    ap.add_argument("--shard", type=int, default=0); ap.add_argument("--nshards", type=int, default=1); ap.add_argument("--device", default="cuda:0")
+    ap.add_argument("--reverse", action="store_true")
+    ap.add_argument("--save-clips", default="", help="comma-separated groups whose uint8 crop clips (16,224,224) and token mask fractions are saved to <out>/clips for fine-tuning")
+    a = ap.parse_args(); out = Path(a.out); (out / "crop").mkdir(parents=True, exist_ok=True); keep = [g for g in a.save_clips.split(",") if g]
+    if keep: (out / "clips").mkdir(exist_ok=True)
+    seg = load_members([int(i) for i in a.members.split(",")], a.ckpt_dir, a.device); ej = load_echojepa(a.echojepa, a.device)
+    vids = pd.read_parquet(a.videos).reset_index(drop=True).iloc[a.shard::a.nshards]; t0 = time.time()
+    if a.reverse: vids = vids.iloc[::-1]
+    mean, std = MEAN.to(a.device), STD.to(a.device)
+    for n, r in enumerate(vids.itertuples()):
+        stem = Path(r.FileName).name.replace(".dcm.avi", ""); f = out / "crop" / f"{stem}.npz"; tf = Path(a.tok) / "tok" / f"{stem}.npz"
+        mark = out / "crop" / f"{stem}.started"
+        if f.exists() or mark.exists() or not tf.exists(): continue
+        mark.touch()
+        try:
+            fr = read_avi(r.FileName); idx = np.load(tf)["clip_idx"]; clip = fr[idx]; h, w = clip.shape[-2:]
+            with torch.autocast("cuda", dtype=torch.bfloat16):
+                lab = torch.stack([m(to_batch(clip, a.device)).float() for m in seg]).mean(0)[:, :, :h, :w].argmax(1)  # (T,H,W)
+            x = torch.from_numpy(clip).float().to(a.device) / 255.0; res = {}; clips = {}
+            for g, cls in GROUPS.items():
+                m = torch.isin(lab, torch.tensor(cls, device=a.device))
+                if m.sum() < MIN_PIX: continue
+                y0, x0, side = box(m.any(0).cpu().numpy(), h, w)
+                xc_raw = F.interpolate(x[:, None, y0:y0 + side, x0:x0 + side], size=(RES, RES), mode="bilinear", align_corners=False)[:, 0].clamp(0, 1)
+                xc = (xc_raw[None, None].repeat(1, 3, 1, 1, 1) - mean) / std
+                with torch.autocast("cuda", dtype=torch.bfloat16):
+                    tok = ej(xc).float()[0]  # (1568,1024)
+                frac = F.adaptive_avg_pool2d(m[:, None, y0:y0 + side, x0:x0 + side].float(), (RES // P, RES // P))  # (T,1,14,14)
+                frac = frac.view(T // 2, 2, RES // P, RES // P).mean(1).reshape(-1)
+                mass = frac.sum()
+                res[f"{g}_pooled"] = ((frac @ tok) / mass.clamp(min=1e-6)).half().cpu().numpy()
+                res[f"{g}_glob"] = tok.mean(0).half().cpu().numpy(); res[f"{g}_mass"] = np.float32(mass.item()); res[f"{g}_side"] = np.int32(side)
+                if g in keep:
+                    clips[f"{g}_clip"] = (xc_raw * 255).round().byte().cpu().numpy(); clips[f"{g}_frac"] = frac.half().cpu().numpy()
+            np.savez(f, **res); mark.unlink()
+            if clips: np.savez(out / "clips" / f"{stem}.npz", **clips)
+        except Exception as e:
+            print("error", stem, str(e)[:150], flush=True)
+        if n % 500 == 0:
+            print(f"shard {a.shard}: {n}/{len(vids)} {(time.time()-t0)/(n+1):.2f}s/video", flush=True)
+    print("done", flush=True)
+
+
+if __name__ == "__main__":
+    main()
