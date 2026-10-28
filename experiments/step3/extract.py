@@ -16,6 +16,7 @@ from deepcoro.models import load_model
 from deepcoro.preprocessing import process_image
 
 N_CLASSES = 26
+torch.set_num_threads(4); cv2.setNumThreads(2)
 
 
 def read_avi(path):
@@ -52,38 +53,46 @@ def load_stenosis(path, device):
 
 
 def to_batch(frames, device):
-    return torch.stack([process_image(f) for f in frames]).repeat(1, 3, 1, 1).to(device)
+    """Normalised 3-channel batch, zero-padded (normalised background) to a multiple of 32 like the released inference."""
+    x = torch.stack([process_image(f) for f in frames]).repeat(1, 3, 1, 1).to(device)
+    h, w = x.shape[-2:]
+    return torch.nn.functional.pad(x, (0, (-w) % 32, 0, (-h) % 32))
 
 
 @torch.inference_mode()
 def run_models(seg, sten, frames, device):
-    x = to_batch(frames, device)
+    x = to_batch(frames, device); h, w = frames.shape[-2:]
     with torch.autocast("cuda", dtype=torch.bfloat16):
-        logits = torch.stack([m(x).float() for m in seg]); feats = seg[0].encoder(x)[-2].float()  # stride-16, 256 ch
-        sp = sten(x).float().sigmoid()[:, 0]
+        logits = torch.stack([m(x).float() for m in seg])[..., :h, :w]; feats = seg[0].encoder(x)[-2].float()  # stride-16, 256 ch
+        sp = sten(x).float().sigmoid()[:, 0, :h, :w]
     mean = logits.mean(0); lab = mean.argmax(1)
     agree = (logits.argmax(2) == lab[None]).float().mean(0)
     return lab.cpu().numpy().astype(np.uint8), mean.softmax(1).max(1).values.cpu().numpy(), agree.cpu().numpy(), sp.cpu().numpy(), feats
 
 
 def segment_rows(lab, conf, agree, sp, feats, mmpx):
-    """Per-class geometry + stenosis stats + pooled features for one frame."""
-    rows = []; fh, fw = feats.shape[-2:]
-    small = cv2.resize(lab, (fw, fh), interpolation=cv2.INTER_NEAREST)
+    """Per-class geometry + stenosis stats + pooled features for one frame.
+    One skeleton and one distance transform on the whole vessel tree: diameters are measured to the
+    background, not to the neighbouring segment's boundary."""
+    vessel = lab > 0
+    dist = ndimage.distance_transform_edt(vessel); sk = skeletonize(vessel)
+    fh, fw = feats.shape[-2:]
+    small = torch.from_numpy(cv2.resize(lab, (fw, fh), interpolation=cv2.INTER_NEAREST)).to(feats.device).long()
+    onehot = torch.nn.functional.one_hot(small.flatten(), N_CLASSES).float()  # (hw, C)
+    pooled = (onehot.T @ feats.flatten(1).T) / onehot.sum(0).clamp(min=1)[:, None]  # (C, 256)
+    pooled = pooled.half().cpu().numpy()
+    kernel = np.ones((7, 7), np.uint8); rows = []
     for c in np.unique(lab):
         if c == 0: continue
         m = lab == c; area = int(m.sum())
         if area < 30: continue
-        dist = ndimage.distance_transform_edt(m); sk = skeletonize(m)
-        d = 2 * dist[sk] * mmpx if sk.any() else np.array([np.nan])
-        ring = cv2.dilate(m.astype(np.uint8), np.ones((7, 7), np.uint8)) > 0
-        spm = sp[ring]; ms = small == c
-        f = feats[:, ms].mean(1) if ms.any() else feats.flatten(1).mean(1) * 0
+        skc = sk & m; d = 2 * dist[skc] * mmpx if skc.any() else np.array([np.nan])
+        spm = sp[cv2.dilate(m.astype(np.uint8), kernel) > 0]
         med = np.nanmedian(d)
-        rows.append(dict(cls=int(c), area_mm2=area * mmpx ** 2, length_mm=sk.sum() * mmpx, diam_med=med, diam_p10=np.nanpercentile(d, 10),
+        rows.append(dict(cls=int(c), area_mm2=area * mmpx ** 2, length_mm=skc.sum() * mmpx, diam_med=med, diam_p10=np.nanpercentile(d, 10),
                          diam_min=np.nanmin(d), narrow_p5=np.nanpercentile(d, 5) / med if med > 0 else np.nan,
                          sten_max=float(spm.max()), sten_mean=float(spm.mean()), sten_area_mm2=float((spm > 0.5).sum() * mmpx ** 2),
-                         conf=float(conf[m].mean()), agree=float(agree[m].mean()), feat=f.half().cpu().numpy()))
+                         conf=float(conf[m].mean()), agree=float(agree[m].mean()), feat=pooled[c]))
     return rows
 
 
