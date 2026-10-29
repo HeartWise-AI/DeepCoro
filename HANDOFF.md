@@ -7,10 +7,10 @@ Targets and constraints live in `goal.md`; read it first.
 
 | Target (test split) | Goal | Best single model now | Status |
 | --- | --- | --- | --- |
-| Stenosis macro AUROC vs DeepCORO-CLIP | non-inferior: lower 95% CI of Δ > −0.02 | 0.876 vs 0.862, Δ +0.013 (CI +0.006 to +0.020), Run 23 single model | ✅ |
+| Stenosis macro AUROC vs DeepCORO-CLIP | non-inferior: lower 95% CI of Δ > −0.02 | 0.877 vs 0.862, Δ +0.015 (CI +0.008 to +0.022), Run 24 single model | ✅ |
 | Pearson r, distal LAD | > 0.5 | 0.37 (Run 23) | ❌ |
 | Pearson r, distal LCX | > 0.5 | 0.28 (Run 22, 4-segment model); 0.23 in Run 23 | ❌ |
-| Pearson r, PDA | > 0.5 | **0.53** (CI 0.48–0.59, Run 23; 0.534 in Run 22) | point estimate ✅, CI not |
+| Pearson r, PDA | > 0.5 | **0.54** (Run 24; 0.53, CI 0.48–0.59, in Run 23) | point estimate ✅, CI not |
 | Pearson r, posterolateral | > 0.5 | 0.37 (CI 0.31–0.43, Run 23) | ❌ |
 | LAD FFR/iFR AUROC, image-only | ≥ 0.75 | 0.721 (CI 0.66–0.78, Run 7) | ❌ |
 
@@ -30,7 +30,7 @@ and Notion.
   `step5-physiology`. Log every run, with images.
 - **Notion Experiments database:** data source `collection://f0e3e52b-7fa3-442c-9ef5-5f868ed0a350`, one row per run.
   - Row properties: Run, Status, Step, Date, Eval set, r dist LAD, r dist LCX, Config, Notes, W&B, Gate met.
-  - Runs 1–23 plus an ICC row exist.
+  - Runs 1–24 plus an ICC row exist.
 - **Other Notion pages:**
   - Plan: `4060855e87b6813a9b76ffdd0e36aaa6`.
   - Overview with Mermaid chart: `4070855e87b681db9e88c1a995ef7dfd`.
@@ -103,28 +103,16 @@ ICC(A,1) on test (`icc.py`, `icc_test.csv/png`):
 This model replaces the v2 heads and the distal model. It is the current single-model candidate for all targets
 except physiology.
 
-## 4b. Running now: weighted continuation of Run 23 (started 2026-10-29)
+## 4b. Run 24: weighted continuation of Run 23 (finished, no real gain)
 
-`experiments/step3/run_ft_all18_ft.sh` runs 4 jobs `ft_all18w_{a,b,c,d}` on cuda:0–3.
-- **What it does:** continues `ft_all18_a/best.pt`, with all 18 groups loaded by name (`--init-groups` = all), for
-  3 epochs × 6,000 steps at lr 5e-6. It oversamples weak segments through the new `--group-weight` option:
-  - a: `dist_lcx:3, posterolateral:3, dist_lad:2, pda:2, D2:2, bx:2`
-  - b: `dist_lcx:4, posterolateral:4, dist_lad:3, pda:2`
-  - c: milder weights (×1.5–2)
-  - d: unweighted control
-- **Timing:** about 75 min per epoch including the 18-segment validation, so about 4 h in total.
-- **Logs:** `experiments/step2/logs/ft_all18w_*.log`. `ALL18W_DONE` is appended to `ft_all18w_a.log` when all four
-  finish.
-
-**To do when they finish:**
-1. Pick by `best val` (mean val r across 18 segments). Compare with Run 23 (val 0.449).
-2. Watch two tradeoffs: the selection metric is a mean over 18 segments, so check that the distal gains don't cost
-   main-vessel r; and also look at per-segment val r.
-3. For the paired macro AUROC vs CLIP, convert the predictions to the heads format and run:
-   `python3 compare_clip.py <dir> <name>`. Use `_bin` = `pred_bin` (the primary protocol) and `_sev` = `pred_sev`;
-   the conversion snippet is in the session, or rebuild it with a pivot of `test_video_preds.parquet` on uid × group.
-4. Compute ICC with the pattern used for `ft_all18_a/test_r_icc.csv`. Make the scatter plots, log a Notion row
-   (Run 24) and send the images to the user.
+`run_ft_all18_ft.sh` continued `ft_all18_a` for 3 epochs at lr 5e-6, using `--group-weight` to oversample weak segments,
+in 4 variants (a, b, c, d; d is unweighted). Validation picked c (mild weights, val 0.455).
+- **Macro AUROC vs CLIP:** 0.877 vs 0.862, Δ +0.015 (CI +0.008 to +0.022).
+- **Test r:** distal LAD 0.36, distal LCX 0.23, PDA 0.54, PL 0.34.
+- **Variants:** all four are within ±0.02 of Run 23 on every distal target. Oversampling does not fix distal LCX.
+- **Conclusion:** reweighting and continued training have plateaued. `ft_all18w_c` is the current best checkpoint
+  (`ft_all18w_c/best.pt`; paired eval in `ft_all18w_c_evalbin/`). The next gains need better localisation or
+  resolution (next steps 2–5).
 
 ## 5. Results history (test; details in the Notion rows)
 
@@ -140,7 +128,8 @@ except physiology.
 | 19 | Study-level MIL on crops only | 0.34/0.28/0.475/0.31 |
 | 20–21 | Two-pass MIL (full views + crops), 3 then 6 epochs | 0.34/0.30/0.51/0.37 |
 | 22 | Two-pass on tracked crops v3 (4 distal segments) | 0.34/0.28/0.534/0.31 |
-| 23 | Same, 18 segment queries, crop v4 (one model for all segments) | macro 0.876 vs CLIP 0.862 (Δ +0.013); **0.37/0.23/0.53/0.37** |
+| 23 | Same, 18 segment queries, crop v4 (one model for all segments) | macro 0.876 vs CLIP 0.862 (Δ +0.013); 0.37/0.23/0.53/0.37 |
+| 24 | Run 23 continued with weak-segment oversampling (best: c) | macro 0.877 (Δ +0.015); **0.36/0.23/0.54/0.34** (plateau) |
 | — | LAD crops for physiology (`phys_crops.py`) | 0.717 (no gain) |
 
 ## 6. Key files (`experiments/step3/` unless noted)
@@ -190,7 +179,7 @@ except physiology.
 
 ## 8. Next steps (ranked; details on the Notion "Single-model, single-pass" page)
 
-1. **All-segment model (Run 23) is done; its weighted continuation is running (section 4b).**
+1. **All-segment model is done (Runs 23–24); reweighting has plateaued.**
    - If oversampling doesn't recover distal LCX (0.28 in Run 22), try per-segment loss weights or a separate
      LCX-view gate.
    - Retrain the binary output with per-segment thresholds (LM ≥ 50%).
