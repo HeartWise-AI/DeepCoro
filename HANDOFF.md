@@ -1,0 +1,182 @@
+# Handoff: segmentation-aware coronary model (branch `seg-hillclimb`)
+
+Date: 2026-10-29. Repo: `/volume/DeepCoro`, branch `seg-hillclimb` (latest commit `7937ce5`, plus uncommitted
+`finetune_mil2.py` nanmean fix, `icc.py`, `run_ft_all18.sh`). Targets and constraints live in `goal.md`; read it first.
+
+## 1. Goal and hard constraints
+
+| Target (test split) | Goal | Best single model now | Status |
+| --- | --- | --- | --- |
+| Stenosis macro AUROC vs DeepCORO-CLIP | non-inferior: lower 95% CI of Δ > −0.02 | 0.863 vs 0.862 (Run 9, v2 heads) | ✅ (but see constraint) |
+| Pearson r, distal LAD | > 0.5 | 0.34 (Run 21/22) | ❌ |
+| Pearson r, distal LCX | > 0.5 | 0.28–0.30 | ❌ |
+| Pearson r, PDA | > 0.5 | **0.534** (CI 0.48–0.58, Run 22) | point estimate ✅, CI not |
+| Pearson r, posterolateral | > 0.5 | 0.31–0.37 | ❌ |
+| LAD FFR/iFR AUROC, image-only | ≥ 0.75 | 0.721 (CI 0.66–0.78, Run 7) | ❌ |
+
+PDA and posterolateral replaced distal RCA (user, 2026-10-28).
+
+**Deployment constraint (user, 2026-10-28):** targets count only for **one model, one or two forward passes per study, no
+ensembles** (no seed averaging, no stacks, no multi-member segmentation at inference). Ensembles are upper-bound
+benchmarks only. The current pipeline still uses an external 3-member segmentation ensemble to make crops; it must be
+folded into the model (see next steps).
+
+Stop-hook goal (user): don't stop until thresholds are met; send photos of results and masks; log every run to W&B
+and Notion.
+
+## 2. Logging conventions
+
+- **W&B:** entity `mhi_ai`, project `deepcoro-segmentation`, groups `step1-benchmark`, `step3-seg-aware` and
+  `step5-physiology`. Log every run, with images.
+- **Notion Experiments database:** data source `collection://f0e3e52b-7fa3-442c-9ef5-5f868ed0a350`, one row per run.
+  - Row properties: Run, Status, Step, Date, Eval set, r dist LAD, r dist LCX, Config, Notes, W&B, Gate met.
+  - Runs 1–22 plus an ICC row exist.
+- **Other Notion pages:**
+  - Plan: `4060855e87b6813a9b76ffdd0e36aaa6`.
+  - Overview with Mermaid chart: `4070855e87b681db9e88c1a995ef7dfd`.
+  - Phases hub: `4070855e87b681ac84ebde1ab5391b75`.
+  - Directions hub: `4070855e87b681278659c6e77c8a499b`. It includes "Single-model, single-pass" (`4070855e87b68133bfbae6da05ddae73`), which holds the ranked plan from the literature agents.
+- **Git:** `git -c user.name="Robert Avram" -c user.email="robert.avram.md@gmail.com" commit`. End messages with:
+  `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` and
+  `Claude-Session: https://claude.ai/code/session_01PfCBUtvKcvohbWF76sSTVd`.
+- **Secrets:** the Labelbox API key is in `~/.labelbox_key` (chmod 600). Never print it, echo it or commit it.
+
+## 3. Current best single model (what works)
+
+**Two-pass study-level model on tracked crops** (`experiments/step3/finetune_mil2.py`, Run 22, `ft_mil3_a`):
+
+1. **Segment masks.** The DeepCoro 26-class segmentation ensemble (`extract.load_members`, `../frozen/v1`) runs on the
+   same 16 frames that EchoJEPA reads.
+2. **Gating.** Segment pixels are gated by VasoVision `main_structure_name` (left vs right coronary) and
+   `contrast_agent_class`. `crops.clean_mask` drops flicker (fewer than 3 of 16 frames) and long straight
+   catheter-like components.
+3. **Tracked crop (v3, `crops.py --track`).** Per-frame square boxes follow the mask centroid (smoothed), with side =
+   90th percentile of the mask extent + margin. This gives about 1.6× magnification vs v2 and removes cardiac motion.
+   Each crop is resized to 224. Demo: `experiments/step3/track_demo_dist_lad.gif`.
+4. **Bag per (study, segment).** Each bag holds up to 12 full-view instances (cached frozen EJ-FT mask-pooled tokens from
+   `tok_v1_*`, shared trunk) and up to 4 crops (8 at eval). The crops go through the EchoJEPA ViT-L, last 6 blocks
+   fine-tuned, using mask-guided attention pooling.
+5. **Pooling and heads.** Gated attention pools over all instances; an MLP head predicts severity (MSE) and ≥70% (BCE).
+6. **Training.** Warm start from `ft_v2_b6*/best.pt` (`finetune_distal.py`); 6 epochs × 3,000 steps; select by mean
+   val r; score test once.
+
+Test (3,321 studies, patient-bootstrap CI):
+
+| Segment | r | CI |
+| --- | --- | --- |
+| Distal LAD | 0.342 | 0.28–0.40 |
+| Distal LCX | 0.282 | 0.20–0.35 |
+| PDA | 0.534 | 0.48–0.58 |
+| Posterolateral | 0.312 | 0.25–0.38 |
+
+The 11-model ensemble ceiling (Run 17) is LAD 0.37, LCX 0.31, PDA 0.50, PL 0.37. The single model now matches it.
+
+ICC(A,1) on test (`icc.py`, `icc_test.csv/png`):
+- **Run 22:** PDA 0.51, distal LAD 0.31, distal LCX 0.28, PL 0.22.
+- **CLIP:** about 0 on all small segments, because its predictions are near-constant.
+- **Main vessels:** CLIP has the best ICC (prox RCA 0.72), because the v2 heads compress the scale.
+
+## 4. Running right now (check first)
+
+**All-segment model:** `experiments/step3/run_ft_all18.sh`, which launches 4 runs `ft_all18_{a,b,c,d}` on cuda:0–3.
+- One two-pass model with **18 segment queries** on crop v4. Crop v4 is tracked crops for all report segments
+  (`clip_v4_*`, about 500 GB, 156k bags with crops).
+- Warm start from `ft_mil3_*/best.pt`: the 4 distal groups are copied by name and the other 14 start fresh.
+- 6 epochs × 6,000 steps, about 75 min per epoch. On 2026-10-29 the runs were in epoch 5–6.
+- Logs: `experiments/step2/logs/ft_all18_*.log`. `ALL18_DONE` is appended to `ft_all18_a.log` when all four finish.
+- Each log ends with `best val`, the test r per segment, and `test AUROC ... macro`. Each run also writes
+  `ft_all18_*/test_metrics.csv`.
+- Validation after 2 epochs (run b): main vessels already near the v2 heads (prox RCA 0.69, mid LAD 0.60). New branch
+  queries lag (OM1 0.14, D2 0.05, mid LCX 0.26).
+
+**To do when they finish:**
+1. Pick the run with the best `best val`. Report test r, AUROC and macro AUROC.
+2. Compute macro AUROC non-inferiority vs CLIP with a paired bootstrap. See `compare_clip.py`, and
+   `heads_v2_valtrx/paired_vs_clip.csv` for the earlier version.
+3. Compute ICC (adapt `icc.py`: add a model entry reading `ft_all18_X/test_video_preds.parquet`).
+4. Make a scatter plot, then log to Notion (Run 23) and W&B, and send the images to the user.
+5. If macro AUROC is non-inferior, this single model replaces the v2 heads plus the distal model.
+
+## 5. Results history (test; details in the Notion rows)
+
+| Run | What | Key result |
+| --- | --- | --- |
+| 1 | DeepCORO-CLIP zcb8cu0l (baseline) | macro 0.862; r dist LAD −0.00, LCX 0.12, PDA 0.23, PL 0.24 |
+| 2–4 | ARCADE segmentation fine-tune | distal Dice 0.61/0.62/0.77 |
+| 6, 9 | v2 ridge heads on mask-pooled frozen EJ-FT tokens + geometry | macro 0.863 (non-inferior); dist LAD 0.28, PDA 0.42 |
+| 7 | Physiology tokens (image-only) | LAD FFR/iFR 0.721 |
+| 10 | Tokens + report stenosis (not image-only) | 0.784 |
+| 11–17 | Crop fine-tunes + ensembles/stacks (benchmark only) | 11-model stack: LAD 0.37, LCX 0.31, PDA 0.50, PL 0.37 |
+| 18 | Weight soup of 7 seeds | no gain (0.27/0.31/0.47/0.29) |
+| 19 | Study-level MIL on crops only | 0.34/0.28/0.475/0.31 |
+| 20–21 | Two-pass MIL (full views + crops), 3 then 6 epochs | 0.34/0.30/0.51/0.37 |
+| 22 | Two-pass on tracked crops v3 | **0.34/0.28/0.534/0.31** |
+| — | LAD crops for physiology (`phys_crops.py`) | 0.717 (no gain) |
+
+## 6. Key files (`experiments/step3/` unless noted)
+
+- **Crops and segmentation:**
+  - `crops.py`: masks → gated, cleaned crops. `--track` gives v3/v4 crops; `--clips-only --save-clips <groups>`.
+  - `GROUPS` maps all 18 segments to SYNTAX classes; `ALLOWED` holds the view gating.
+- **Training:**
+  - `finetune_distal.py`: per-video crop fine-tune; warm-start source.
+  - `finetune_mil.py`: crops-only MIL.
+  - `finetune_mil2.py`: the main model, with `--crops v2|v3|v4`, `--groups`, `--init-groups` and `--smoke`.
+- **Heads, stacks and baselines:**
+  - `fit_heads.py` / `fit_heads_v2.py`: ridge heads, labels (`labels()`), `thr()`, segment→class map `SEG_CLS`.
+  - `ft_stack.py`: ensemble stack (benchmark only). `soup.py`: weight soup.
+- **Analysis and physiology:**
+  - `icc.py`: ICC with bootstrap. `viz_track.py`: tracking GIF. `viz_crops.py`: crop panels.
+  - Physiology: `fit_physiology.py`, `phys_stack.py`, `phys_combo.py`, `phys_crops.py`. Labels are in
+    `../step1/lad_physiology_labels.parquet`.
+- **Data:**
+  - Token caches: `tok_v1_{val,test,trainx,pilot,phys,trainy}/tok/*.npz`, with keys pooled (26,1024), mass (26),
+    glob and clip_idx.
+  - Crop clips: `clip_v{2,3,4}_*/clips/*.npz`, with `{group}_clip` (16,224,224) uint8 and `{group}_frac` (1568).
+  - Video lists: `val_videos.parquet`, `test_videos.parquet`, `train_extra_videos.parquet`, `train_y_videos.parquet`,
+    `phys_trainval_videos.parquet`, `../step2/pilot_videos.parquet`.
+- **Labelbox review:** `experiments/labelbox_review/`, covering missed-lesion analysis and CLIP thresholds. The AI vs
+  human attribution needs the upload manifest from the user.
+- **Literature (about 90 PDFs plus READMEs):** `experiments/literature/{end_to_end, temporal_segmentation, view_aware,
+  dino_teacher_student, region_captioning, single_pass}/`.
+
+## 7. Environment and gotchas
+
+- **Environment:** `export PYTHONPATH=/volume/DeepCoro:/volume/EchoJEPA PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+  OMP_NUM_THREADS=4`. Run `source ../step2/cpu_limits.sh` before sklearn jobs.
+- **Startup segfaults.** About 25% of EchoJEPA training launches segfault at startup (EXIT 139), more often when
+  several start together. Stagger launches by about 90 s and wrap them in a retry loop; see `run_ft_all18.sh`.
+- **Killing processes.** Never `pkill -f`/`pgrep -f` with a pattern that matches your own shell; kill by PID.
+- **Waiting.** Use background `until grep -q DONE log; do sleep N; done` watchers, not chained sleeps.
+- **Crop markers.** `crops.py` skips videos with an existing `.npz` or `.started` marker. A crash leaves `.started`;
+  delete stale markers before re-running a set.
+- **Checkpoints.** `finetune_mil.py` (Run 19) saved no checkpoints. `finetune_mil2.py` saves `best.pt`: head and query
+  parameters plus the last 6 blocks.
+- **Disk.** `/volume` has about 4.4 TB free; crop v4 uses about 500 GB.
+
+## 8. Next steps (ranked; details on the Notion "Single-model, single-pass" page)
+
+1. **Finish the all-segment model** (section 4) and check whether macro AUROC stays non-inferior and branch segments
+   improve. Also check ICC: the model must keep the reported spread on main vessels to match CLIP's ICC.
+2. **Fold the segmentation into the model** (required by the single-model rule).
+   - Add a mask head on EchoJEPA tokens, distilled from the 3-member ensemble's soft masks: agreement-weighted KL plus
+     ARCADE hard labels, with distal classes upweighted.
+   - Pass 1 predicts masks, pass 2 crops from them.
+   - First test: how close crops from the model's own masks or attention get to the ensemble's crops.
+3. **Higher crop resolution.** Even tracked distal crops are often only about 1× magnified (example 217 px → 224). Try
+   EchoJEPA at 320–384 px on crops, interpolating positional embeddings, or tighter boxes.
+4. **Temporal segmentation (SMART-style flow-warped consistency, Notion direction page).** This fixes frame-to-frame
+   mask jumps, catheter confusion and missed distal masks. 17–40% of studies have no distal crop at all.
+5. **Remove catheter false positives.** A catheter still sometimes passes as distal LAD (see `crops_v3_vs_v2.png`). Add a
+   catheter class (MOSXAV) or stronger component filtering.
+6. **Optional auxiliary losses during training only.**
+   - LocCa-style region captioning (segment name ↔ mask ↔ report sentence): expected +0–0.06.
+   - Contrastive loss to frozen DeepCORO-CLIP text embeddings.
+7. **Physiology (0.721 → 0.75).** Not yet tried: put an FFR/iFR head on the two-pass model's LAD segment queries
+   (prox/mid/dist LAD bags), fine-tuned on the about 1,800 train rows with patient-grouped CV. Plain LAD crop tokens did
+   not help.
+8. **Labelbox.** Ask the user for the upload manifest to separate AI from human reports; then review missed-lesion
+   thresholds (`experiments/labelbox_review/clip_thresholds.csv`).
+
+Caveat for every distal target: report noise in small-segment stenosis % (prevalence 1.5–5%) may cap achievable r.
+Always report patient-bootstrap CIs, and the stenosis-present subset, alongside r.

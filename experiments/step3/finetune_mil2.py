@@ -127,7 +127,8 @@ def main():
             with torch.no_grad():
                 model.q[gi].copy_(sd["q"][oi]); model.mask_w[gi].copy_(sd["mask_w"][oi])
                 model.head[gi].load_state_dict({k.split(".", 2)[2]: v for k, v in sd.items() if k.startswith(f"head.{oi}.")})
-        sd = {k: v for k, v in sd.items() if not (k in ("q", "mask_w") or k.startswith("head."))}
+                if "group_emb" in sd: model.group_emb[gi].copy_(sd["group_emb"][oi])
+        sd = {k: v for k, v in sd.items() if not (k in ("q", "mask_w", "group_emb") or k.startswith("head."))}
         print("init", a.init, "groups from checkpoint", [g for g in fd.GROUPS if g in old], "new", [m for m in model.load_state_dict(sd, strict=False).missing_keys if not m.startswith("enc.")], flush=True)
     enc_p = [p for p in model.enc.parameters() if p.requires_grad]; head_p = [p for n, p in model.named_parameters() if p.requires_grad and not n.startswith("enc.")]
     opt = torch.optim.AdamW([{"params": enc_p, "lr": a.lr}, {"params": head_p, "lr": a.lr * 20}], weight_decay=0.05)
@@ -148,7 +149,7 @@ def main():
         pv = predict(model, va, a.k_eval, dev, 4); r = fd.study_r(pv, Lva)
         print(f"epoch {ep} val study r", {k: round(v, 3) for k, v in r.items()}, flush=True)
         if run: run.log({f"val/r_{k}": v for k, v in r.items()} | {"epoch": ep})
-        score = float(np.nan_to_num(np.mean(list(r.values())), nan=0.0))
+        score = float(np.nan_to_num(np.nanmean(list(r.values())), nan=0.0))
         if score > best:
             best = score; pv.to_parquet(out / "val_video_preds.parquet"); predict(model, te, a.k_eval, dev, 4).to_parquet(out / "test_video_preds.parquet")
             torch.save({k: v for k, v in model.state_dict().items() if not k.startswith("enc.") or any(k.startswith(f"enc.blocks.{j}.") for j in range(len(model.enc.blocks) - a.train_blocks, len(model.enc.blocks))) or k.startswith("enc.norm")}, out / "best.pt")
