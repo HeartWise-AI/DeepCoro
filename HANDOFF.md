@@ -7,8 +7,8 @@ Date: 2026-10-29. Repo: `/volume/DeepCoro`, branch `seg-hillclimb` (latest commi
 
 | Target (test split) | Goal | Best single model now | Status |
 | --- | --- | --- | --- |
-| Stenosis macro AUROC vs DeepCORO-CLIP | non-inferior: lower 95% CI of Δ > −0.02 | 0.863 vs 0.862 (Run 9, v2 heads) | ✅ (but see constraint) |
-| Pearson r, distal LAD | > 0.5 | 0.34 (Run 21/22) | ❌ |
+| Stenosis macro AUROC vs DeepCORO-CLIP | non-inferior: lower 95% CI of Δ > −0.02 | 0.876 vs 0.862, Δ +0.013 (CI +0.006 to +0.020), Run 23 single model | ✅ |
+| Pearson r, distal LAD | > 0.5 | 0.37 (Run 23) | ❌ |
 | Pearson r, distal LCX | > 0.5 | 0.28–0.30 | ❌ |
 | Pearson r, PDA | > 0.5 | **0.534** (CI 0.48–0.58, Run 22) | point estimate ✅, CI not |
 | Pearson r, posterolateral | > 0.5 | 0.31–0.37 | ❌ |
@@ -76,26 +76,30 @@ ICC(A,1) on test (`icc.py`, `icc_test.csv/png`):
 - **CLIP:** about 0 on all small segments, because its predictions are near-constant.
 - **Main vessels:** CLIP has the best ICC (prox RCA 0.72), because the v2 heads compress the scale.
 
-## 4. Running right now (check first)
+## 4. Latest result: Run 23, all-segment single model (finished 2026-10-29)
 
-**All-segment model:** `experiments/step3/run_ft_all18.sh`, which launches 4 runs `ft_all18_{a,b,c,d}` on cuda:0–3.
-- One two-pass model with **18 segment queries** on crop v4. Crop v4 is tracked crops for all report segments
-  (`clip_v4_*`, about 500 GB, 156k bags with crops).
-- Warm start from `ft_mil3_*/best.pt`: the 4 distal groups are copied by name and the other 14 start fresh.
-- 6 epochs × 6,000 steps, about 75 min per epoch. On 2026-10-29 the runs were in epoch 5–6.
-- Logs: `experiments/step2/logs/ft_all18_*.log`. `ALL18_DONE` is appended to `ft_all18_a.log` when all four finish.
-- Each log ends with `best val`, the test r per segment, and `test AUROC ... macro`. Each run also writes
-  `ft_all18_*/test_metrics.csv`.
-- Validation after 2 epochs (run b): main vessels already near the v2 heads (prox RCA 0.69, mid LAD 0.60). New branch
-  queries lag (OM1 0.14, D2 0.05, mid LCX 0.26).
+`run_ft_all18.sh` trained 4 runs `ft_all18_{a,b,c,d}`. Each is one two-pass model with 18 segment queries on crop v4
+(tracked crops for all report segments, `clip_v4_*`), warm-started from `ft_mil3_*`. Validation picked a (val 0.449).
 
-**To do when they finish:**
-1. Pick the run with the best `best val`. Report test r, AUROC and macro AUROC.
-2. Compute macro AUROC non-inferiority vs CLIP with a paired bootstrap. See `compare_clip.py`, and
-   `heads_v2_valtrx/paired_vs_clip.csv` for the earlier version.
-3. Compute ICC (adapt `icc.py`: add a model entry reading `ft_all18_X/test_video_preds.parquet`).
-4. Make a scatter plot, then log to Notion (Run 23) and W&B, and send the images to the user.
-5. If macro AUROC is non-inferior, this single model replaces the v2 heads plus the distal model.
+- **Macro AUROC vs CLIP** (paired, 3,240 studies, `compare_clip.py ft_all18_a_evalbin`):
+  - Binary (≥70%) output, the same protocol as Run 9 and CLIP: 0.876 vs 0.862, Δ +0.013 (CI +0.006 to +0.020).
+    Non-inferior, and superior.
+  - Severity output used for ranking instead: 0.843 (Δ −0.019). The drop is driven by LVP (17 positives); both
+    protocols were looked at.
+- **Test r:**
+  - RCA: prox 0.70, mid 0.66, dist 0.60.
+  - PDA 0.53 (CI 0.48–0.59) and PL 0.37.
+  - LAD: LM 0.72, prox 0.66, mid 0.63, dist 0.37.
+  - Diagonals: D1 0.37, D2 0.24.
+  - LCX: prox 0.61, mid 0.46, dist 0.23 (regressed from 0.28 in Run 22).
+  - OM1 0.35, OM2 0.39, ramus 0.26, LVP 0.00.
+- **ICC(A,1)** beats the Run 9 heads on 13 of 18 segments. Distal LAD 0.36 vs 0.21; LM 0.69 vs CLIP 0.21.
+- **Files:** `ft_all18_a/{test_r_icc.csv, scatter_all18.png, icc_vs_baselines.png}`. Notion row: Run 23.
+- **Remaining weaknesses:** distal LCX, posterolateral, D2, ramus and LVP. The left-main binary output was trained
+  at ≥70% but is scored at ≥50%; add a per-segment threshold for it.
+
+This model replaces the v2 heads and the distal model. It is the current single-model candidate for all targets
+except physiology.
 
 ## 5. Results history (test; details in the Notion rows)
 
@@ -156,8 +160,8 @@ ICC(A,1) on test (`icc.py`, `icc_test.csv/png`):
 
 ## 8. Next steps (ranked; details on the Notion "Single-model, single-pass" page)
 
-1. **Finish the all-segment model** (section 4) and check whether macro AUROC stays non-inferior and branch segments
-   improve. Also check ICC: the model must keep the reported spread on main vessels to match CLIP's ICC.
+1. **Done: all-segment model (Run 23, section 4).** Next for it: per-segment binary thresholds (LM 50%), and
+   loss reweighting for distal LCX, PL and D2 (distal LCX regressed versus the 4-group model).
 2. **Fold the segmentation into the model** (required by the single-model rule).
    - Add a mask head on EchoJEPA tokens, distilled from the 3-member ensemble's soft masks: agreement-weighted KL plus
      ARCADE hard labels, with distal classes upweighted.
