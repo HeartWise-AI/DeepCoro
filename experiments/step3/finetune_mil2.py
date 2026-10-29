@@ -14,7 +14,8 @@ from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
 import finetune_distal as fd
 from crops import GROUPS as CLS
 from finetune_mil import MIL
-from fit_heads import labels
+from fit_heads import labels, thr
+from sklearn.metrics import roc_auc_score
 from tokens import MEAN, STD, load_echojepa
 
 KV = 12  # full-view instances per bag
@@ -104,19 +105,30 @@ def main():
     ap.add_argument("--train-blocks", type=int, default=6); ap.add_argument("--k", type=int, default=4); ap.add_argument("--k-eval", type=int, default=8)
     ap.add_argument("--epochs", type=int, default=3); ap.add_argument("--bs", type=int, default=2); ap.add_argument("--lr", type=float, default=1e-5)
     ap.add_argument("--steps-per-epoch", type=int, default=3000); ap.add_argument("--device", default="cuda:0"); ap.add_argument("--out", default="ft_mil2")
-    ap.add_argument("--groups", default="dist_lad,dist_lcx,pda,posterolateral"); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--wandb", action="store_true")
-    ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--groups", default="dist_lad,dist_lcx,pda,posterolateral"); ap.add_argument("--init-groups", default="dist_lad,dist_lcx,pda,posterolateral"); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--wandb", action="store_true")
+    ap.add_argument("--smoke", action="store_true"); ap.add_argument("--crops", default="v2", help="crop clip version: v2 (one box per clip) or v3 (tracked, crops.py --track)")
     a = ap.parse_args(); fd.GROUPS[:] = a.groups.split(","); out = Path(a.out); out.mkdir(exist_ok=True); dev = a.device; torch.manual_seed(a.seed); np.random.seed(a.seed)
     TV = ["train_extra_videos.parquet", "../step2/pilot_videos.parquet", "phys_trainval_videos.parquet", "train_y_videos.parquet"]
-    tr = build(["tok_v1_trainx", "tok_v1_pilot", "tok_v1_phys", "tok_v1_trainy"], ["clip_v2_trainx", "clip_v2_pilot", "clip_v2_phys", "clip_v2_trainy"], TV, ["train"])
-    va = build(["tok_v1_val"], ["clip_v2_val"], ["val_videos.parquet"], ["val"]); te = build(["tok_v1_test"], ["clip_v2_test"], ["test_videos.parquet"])
+    tr = build(["tok_v1_trainx", "tok_v1_pilot", "tok_v1_phys", "tok_v1_trainy"], [f"clip_{a.crops}_{n}" for n in ("trainx", "pilot", "phys", "trainy")], TV, ["train"])
+    va = build(["tok_v1_val"], [f"clip_{a.crops}_val"], ["val_videos.parquet"], ["val"]); te = build(["tok_v1_test"], [f"clip_{a.crops}_test"], ["test_videos.parquet"])
     if a.smoke: va, te = [d[d.uid.isin(d.uid.unique()[:100])] for d in (va, te)]
     Lva = labels(list(va.uid.unique())); Lte = labels(list(te.uid.unique()))
     print("bags train", len(tr), "with crops", int(tr.files.map(len).gt(0).sum()), "val", len(va), "test", len(te), flush=True)
     w = np.where(tr.y > 0, 0.4 / max((tr.y > 0).mean(), 1e-6), 0.6 / max((tr.y == 0).mean(), 1e-6))
     dl = DataLoader(Bags2(tr, a.k, True), batch_size=a.bs, sampler=WeightedRandomSampler(w, a.steps_per_epoch * a.bs), num_workers=10, drop_last=True, persistent_workers=True)
     model = MIL2(load_echojepa(a.echojepa, dev), a.train_blocks).to(dev)
-    if a.init: print("init", a.init, "new", [m for m in model.load_state_dict(torch.load(a.init, map_location=dev), strict=False).missing_keys if not m.startswith("enc.")], flush=True)
+    if a.init:
+        sd = torch.load(a.init, map_location=dev); old = a.init_groups.split(",")
+        # Per-group parameters (query row, mask weight, MLP head) are copied by group name; groups absent from the
+        # checkpoint keep their fresh initialisation.
+        for gi, gname in enumerate(fd.GROUPS):
+            if gname not in old: continue
+            oi = old.index(gname)
+            with torch.no_grad():
+                model.q[gi].copy_(sd["q"][oi]); model.mask_w[gi].copy_(sd["mask_w"][oi])
+                model.head[gi].load_state_dict({k.split(".", 2)[2]: v for k, v in sd.items() if k.startswith(f"head.{oi}.")})
+        sd = {k: v for k, v in sd.items() if not (k in ("q", "mask_w") or k.startswith("head."))}
+        print("init", a.init, "groups from checkpoint", [g for g in fd.GROUPS if g in old], "new", [m for m in model.load_state_dict(sd, strict=False).missing_keys if not m.startswith("enc.")], flush=True)
     enc_p = [p for p in model.enc.parameters() if p.requires_grad]; head_p = [p for n, p in model.named_parameters() if p.requires_grad and not n.startswith("enc.")]
     opt = torch.optim.AdamW([{"params": enc_p, "lr": a.lr}, {"params": head_p, "lr": a.lr * 20}], weight_decay=0.05)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=[a.lr, a.lr * 20], total_steps=a.epochs * a.steps_per_epoch, pct_start=0.1)
@@ -140,9 +152,14 @@ def main():
         if score > best:
             best = score; pv.to_parquet(out / "val_video_preds.parquet"); predict(model, te, a.k_eval, dev, 4).to_parquet(out / "test_video_preds.parquet")
             torch.save({k: v for k, v in model.state_dict().items() if not k.startswith("enc.") or any(k.startswith(f"enc.blocks.{j}.") for j in range(len(model.enc.blocks) - a.train_blocks, len(model.enc.blocks))) or k.startswith("enc.norm")}, out / "best.pt")
-    rt = fd.study_r(pd.read_parquet(out / "test_video_preds.parquet"), Lte)
+    pt = pd.read_parquet(out / "test_video_preds.parquet"); rt = fd.study_r(pt, Lte); auc = {}
+    for g in fd.GROUPS:
+        y = Lte[f"{g}_stenosis"].fillna(0).values >= thr(g); p = pt[pt.group == g].groupby("uid").pred_sev.mean().reindex(Lte.index).fillna(0).values
+        auc[g] = roc_auc_score(y, p) if 0 < y.sum() < len(y) else float("nan")
+    pd.DataFrame({"r": rt, "auroc": auc}).to_csv(out / "test_metrics.csv")
     print("best val", round(best, 3), "test study r", {k: round(v, 3) for k, v in rt.items()}, flush=True)
-    if run: run.summary.update({f"test/r_{k}": v for k, v in rt.items()}); run.finish()
+    print("test AUROC", {k: round(v, 3) for k, v in auc.items()}, "macro", round(float(np.nanmean(list(auc.values()))), 3), flush=True)
+    if run: run.summary.update({f"test/r_{k}": v for k, v in rt.items()} | {f"test/auroc_{k}": v for k, v in auc.items()}); run.finish()
 
 
 if __name__ == "__main__":

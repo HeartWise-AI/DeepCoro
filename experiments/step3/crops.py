@@ -12,12 +12,19 @@ import torch.nn.functional as F
 from extract import load_members, read_avi, to_batch
 from tokens import MEAN, P, RES, STD, T, load_echojepa
 
-GROUPS = {"dist_lad": [8], "dist_lcx": [16], "lad": [6, 7, 8], "pda": [4, 19], "posterolateral": [20, 21, 22, 23]}
+GROUPS = {"dist_lad": [8], "dist_lcx": [16], "lad": [6, 7, 8], "pda": [4, 19], "posterolateral": [20, 21, 22, 23],
+          # every remaining report segment (fit_heads.SEG_CLS mapping), for the all-segment study model (crop v4)
+          "prox_rca": [1], "mid_rca": [2], "dist_rca": [3], "left_main": [5], "prox_lad": [6], "mid_lad": [7], "D1": [9, 10],
+          "D2": [11, 12], "prox_lcx": [13], "mid_lcx": [13, 16], "om1": [15], "om2": [24], "bx": [14], "lvp": [17, 18, 25]}
+ALL_SEGMENTS = ["prox_rca", "mid_rca", "dist_rca", "pda", "posterolateral", "left_main", "prox_lad", "mid_lad", "dist_lad", "D1", "D2",
+                "prox_lcx", "mid_lcx", "dist_lcx", "om1", "om2", "bx", "lvp"]
 MIN_PIX, MIN_SIDE, MARGIN = 200, 128, 24
 # VasoVision main structure allowed per group (from main_structure_name); a distal LAD mask in a right coronary video
 # is a catheter. Videos without contrast (contrast_agent_class 0) are skipped for every group.
 ALLOWED = {"dist_lad": {"Left Coronary"}, "dist_lcx": {"Left Coronary"}, "lad": {"Left Coronary"},
            "pda": {"Right Coronary", "Left Coronary"}, "posterolateral": {"Right Coronary", "Left Coronary"}}
+ALLOWED |= {g: {"Right Coronary"} for g in ["prox_rca", "mid_rca", "dist_rca"]}
+ALLOWED |= {g: {"Left Coronary"} for g in ["left_main", "prox_lad", "mid_lad", "D1", "D2", "prox_lcx", "mid_lcx", "om1", "om2", "bx", "lvp"]}
 VASO = "/media/data1/datasets/DeepCoro/2b_CathReport_HEMO_MHI_MERGED_2017-2024_VIDEO_LEVEL_with_status_and_split.parquet"
 MIN_FRAMES, LINE_LIN, LINE_LEN = 3, 0.995, 150
 
@@ -37,6 +44,22 @@ def clean_mask(M):
     return M & keep[None]
 
 
+def track_boxes(M, h, w, margin=16, min_side=96):
+    """Per-frame square boxes that follow the group mask (centroid, linearly filled over empty frames, smoothed over
+    3 frames). Side = 90th percentile of the per-frame extents + 2 * margin, so the vessel is magnified and cardiac
+    motion is largely removed. M: (T,H,W) bool. Returns (T,2) top-left corners and the side."""
+    T = M.shape[0]; c = np.full((T, 2), np.nan); ext = []
+    for t in range(T):
+        ys, xs = np.nonzero(M[t])
+        if len(ys): c[t] = (ys.mean(), xs.mean()); ext.append(max(ys.max() - ys.min(), xs.max() - xs.min()))
+    ok = ~np.isnan(c[:, 0]); idx = np.arange(T)
+    for k in range(2): c[:, k] = np.interp(idx, idx[ok], c[ok, k])
+    c = np.stack([np.convolve(np.pad(c[:, k], 1, mode="edge"), np.ones(3) / 3, mode="valid") for k in range(2)], 1)
+    side = int(min(max(np.percentile(ext, 90) + 2 * margin, min_side), h, w))
+    y0 = np.clip(np.round(c[:, 0] - side / 2), 0, h - side).astype(int); x0 = np.clip(np.round(c[:, 1] - side / 2), 0, w - side).astype(int)
+    return np.stack([y0, x0], 1), side
+
+
 def box(m, h, w):
     ys, xs = np.nonzero(m)
     y0, y1, x0, x1 = ys.min() - MARGIN, ys.max() + MARGIN, xs.min() - MARGIN, xs.max() + MARGIN
@@ -53,6 +76,7 @@ def main():
     ap.add_argument("--echojepa", default="../frozen/echojepa/ej_ft_ep15_encoder.pt")
     ap.add_argument("--shard", type=int, default=0); ap.add_argument("--nshards", type=int, default=1); ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--reverse", action="store_true")
+    ap.add_argument("--track", action="store_true", help="per-frame boxes following the mask (crop v3) instead of one box over the clip")
     ap.add_argument("--clips-only", action="store_true", help="only the --save-clips groups, no encoder pass (clips for fine-tuning)")
     ap.add_argument("--save-clips", default="", help="comma-separated groups whose uint8 crop clips (16,224,224) and token mask fractions are saved to <out>/clips for fine-tuning")
     a = ap.parse_args(); out = Path(a.out); (out / "crop").mkdir(parents=True, exist_ok=True); keep = [g for g in a.save_clips.split(",") if g]
@@ -80,9 +104,13 @@ def main():
                 if m.sum() < MIN_PIX: continue
                 m = torch.from_numpy(clean_mask(m.cpu().numpy())).to(a.device)
                 if m.sum() < MIN_PIX: continue
-                y0, x0, side = box(m.any(0).cpu().numpy(), h, w)
-                xc_raw = F.interpolate(x[:, None, y0:y0 + side, x0:x0 + side], size=(RES, RES), mode="bilinear", align_corners=False)[:, 0].clamp(0, 1)
-                frac = F.adaptive_avg_pool2d(m[:, None, y0:y0 + side, x0:x0 + side].float(), (RES // P, RES // P))  # (T,1,14,14)
+                if a.track:
+                    tl, side = track_boxes(m.cpu().numpy(), h, w)
+                    xs_ = torch.stack([x[t, y:y + side, xx:xx + side] for t, (y, xx) in enumerate(tl)]); ms_ = torch.stack([m[t, y:y + side, xx:xx + side] for t, (y, xx) in enumerate(tl)])
+                else:
+                    y0, x0, side = box(m.any(0).cpu().numpy(), h, w); xs_, ms_ = x[:, y0:y0 + side, x0:x0 + side], m[:, y0:y0 + side, x0:x0 + side]
+                xc_raw = F.interpolate(xs_[:, None], size=(RES, RES), mode="bilinear", align_corners=False)[:, 0].clamp(0, 1)
+                frac = F.adaptive_avg_pool2d(ms_[:, None].float(), (RES // P, RES // P))  # (T,1,14,14)
                 frac = frac.view(T // 2, 2, RES // P, RES // P).mean(1).reshape(-1)
                 mass = frac.sum(); res[f"{g}_mass"] = np.float32(mass.item()); res[f"{g}_side"] = np.int32(side)
                 if ej is not None:
