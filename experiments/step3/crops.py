@@ -76,6 +76,7 @@ def main():
     ap.add_argument("--echojepa", default="../frozen/echojepa/ej_ft_ep15_encoder.pt")
     ap.add_argument("--shard", type=int, default=0); ap.add_argument("--nshards", type=int, default=1); ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--reverse", action="store_true")
+    ap.add_argument("--out-res", type=int, default=RES, help="crop size fed to the encoder (RoPE ViT accepts any multiple of 16)")
     ap.add_argument("--track", action="store_true", help="per-frame boxes following the mask (crop v3) instead of one box over the clip")
     ap.add_argument("--clips-only", action="store_true", help="only the --save-clips groups, no encoder pass (clips for fine-tuning)")
     ap.add_argument("--save-clips", default="", help="comma-separated groups whose uint8 crop clips (16,224,224) and token mask fractions are saved to <out>/clips for fine-tuning")
@@ -109,9 +110,9 @@ def main():
                     xs_ = torch.stack([x[t, y:y + side, xx:xx + side] for t, (y, xx) in enumerate(tl)]); ms_ = torch.stack([m[t, y:y + side, xx:xx + side] for t, (y, xx) in enumerate(tl)])
                 else:
                     y0, x0, side = box(m.any(0).cpu().numpy(), h, w); xs_, ms_ = x[:, y0:y0 + side, x0:x0 + side], m[:, y0:y0 + side, x0:x0 + side]
-                xc_raw = F.interpolate(xs_[:, None], size=(RES, RES), mode="bilinear", align_corners=False)[:, 0].clamp(0, 1)
-                frac = F.adaptive_avg_pool2d(ms_[:, None].float(), (RES // P, RES // P))  # (T,1,14,14)
-                frac = frac.view(T // 2, 2, RES // P, RES // P).mean(1).reshape(-1)
+                R = a.out_res; xc_raw = F.interpolate(xs_[:, None], size=(R, R), mode="bilinear", align_corners=False)[:, 0].clamp(0, 1)
+                frac = F.adaptive_avg_pool2d(ms_[:, None].float(), (R // P, R // P))  # (T,1,R/16,R/16)
+                frac = frac.view(T // 2, 2, R // P, R // P).mean(1).reshape(-1)
                 mass = frac.sum(); res[f"{g}_mass"] = np.float32(mass.item()); res[f"{g}_side"] = np.int32(side)
                 if ej is not None:
                     xc = (xc_raw[None, None].repeat(1, 3, 1, 1, 1) - mean) / std

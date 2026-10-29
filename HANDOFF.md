@@ -30,7 +30,7 @@ and Notion.
   `step5-physiology`. Log every run, with images.
 - **Notion Experiments database:** data source `collection://f0e3e52b-7fa3-442c-9ef5-5f868ed0a350`, one row per run.
   - Row properties: Run, Status, Step, Date, Eval set, r dist LAD, r dist LCX, Config, Notes, W&B, Gate met.
-  - Runs 1–24 plus an ICC row exist.
+  - Runs 1–26 plus an ICC row exist.
 - **Other Notion pages:**
   - Plan: `4060855e87b6813a9b76ffdd0e36aaa6`.
   - Overview with Mermaid chart: `4070855e87b681db9e88c1a995ef7dfd`.
@@ -114,6 +114,32 @@ in 4 variants (a, b, c, d; d is unweighted). Validation picked c (mild weights, 
   (`ft_all18w_c/best.pt`; paired eval in `ft_all18w_c_evalbin/`). The next gains need better localisation or
   resolution (next steps 2–5).
 
+## 4c. Physiology attempts after Run 7 (none beat 0.721)
+
+- **Run 25 (`bag_features.py` + `phys_bag.py`):** an FFR/iFR head on the single 18-segment model's frozen LAD-territory
+  bag vectors (LM, prox/mid/dist LAD, D1, D2). CV 0.694, test 0.691 (0.63–0.75).
+- **Run 26 (`filling.py` + `phys_filling.py`):** contrast filling-time features. One segmentation member labels every
+  frame of 7,691 left-coronary videos (output in `filling_v1/`).
+  - Features: arrival times, peak, washout and distal/proximal fill ratio.
+  - Alone: CV 0.556. Combined with Run 7: CV 0.697 vs 0.700. Test 0.730 is not supported by CV, so it is not claimed.
+- **Earlier:** plain LAD crop tokens gave 0.717.
+- **Not tried yet:** end-to-end fine-tuning of the two-pass model on FFR labels (about 1,800 rows, overfitting risk);
+  continuous FFR regression with iFR as an auxiliary task; QFR-style geometry along the LAD centreline
+  (`centreline diameter profile`, Step 4).
+
+## 4d. Queued: 320 px tracked distal crops (crop v5)
+
+EchoJEPA (RoPE) runs at any multiple of 16. At 320 px, a ~220 px native crop is upsampled about 1.5×, so the vessel
+covers about 2× more tokens.
+- **Extraction (running):** `run_clips_v5.sh` on cuda:1–3, plus `run_clips_v5_extra.sh` on cuda:0, which walks the
+  training sets from the other end. Command: `crops.py --track --out-res 320`. Output: `clip_v5_*`. Logs:
+  `clips5_g*.log`, `clips5x_g0*.log`. The 4 distal groups on the v3 video lists take about 1.4 s per video.
+- **Training (queued):** `run_ft_mil2_v5.sh` starts automatically when extraction is done. It runs 4 jobs,
+  `ft_mil5_{a..d}`, using `finetune_mil2.py --crops v5 --crop-res 320`, 6 epochs, initialised from `ft_mil3_*` (Run 22).
+  Peak memory is 9 GB at bs 2 × k 4. `V5_DONE` is appended to `ft_mil5_a.log` when all four finish.
+- **Comparison:** against Run 22 (4 distal segments at 224 px): 0.34/0.28/0.534/0.31. If 320 px helps, fold it into
+  the 18-segment model: distal groups at 320, the rest at 224.
+
 ## 5. Results history (test; details in the Notion rows)
 
 | Run | What | Key result |
@@ -131,6 +157,8 @@ in 4 variants (a, b, c, d; d is unweighted). Validation picked c (mild weights, 
 | 23 | Same, 18 segment queries, crop v4 (one model for all segments) | macro 0.876 vs CLIP 0.862 (Δ +0.013); 0.37/0.23/0.53/0.37 |
 | 24 | Run 23 continued with weak-segment oversampling (best: c) | macro 0.877 (Δ +0.015); **0.36/0.23/0.54/0.34** (plateau) |
 | — | LAD crops for physiology (`phys_crops.py`) | 0.717 (no gain) |
+| 25 | FFR/iFR head on the single model's LAD bag vectors | 0.691 (no gain) |
+| 26 | Contrast filling-time features (+ Run 7) | CV 0.697 vs 0.700, no gain |
 
 ## 6. Key files (`experiments/step3/` unless noted)
 
@@ -188,8 +216,7 @@ in 4 variants (a, b, c, d; d is unweighted). Validation picked c (mild weights, 
      ARCADE hard labels, with distal classes upweighted.
    - Pass 1 predicts masks, pass 2 crops from them.
    - First test: how close crops from the model's own masks or attention get to the ensemble's crops.
-3. **Higher crop resolution.** Even tracked distal crops are often only about 1× magnified (example 217 px → 224). Try
-   EchoJEPA at 320–384 px on crops, interpolating positional embeddings, or tighter boxes.
+3. **Higher crop resolution: in progress (section 4d, 320 px).** If it helps, also try 384 px and tighter boxes.
 4. **Temporal segmentation (SMART-style flow-warped consistency, Notion direction page).** This fixes frame-to-frame
    mask jumps, catheter confusion and missed distal masks. 17–40% of studies have no distal crop at all.
 5. **Remove catheter false positives.** A catheter still sometimes passes as distal LAD (see `crops_v3_vs_v2.png`). Add a
@@ -197,9 +224,8 @@ in 4 variants (a, b, c, d; d is unweighted). Validation picked c (mild weights, 
 6. **Optional auxiliary losses during training only.**
    - LocCa-style region captioning (segment name ↔ mask ↔ report sentence): expected +0–0.06.
    - Contrastive loss to frozen DeepCORO-CLIP text embeddings.
-7. **Physiology (0.721 → 0.75).** Not yet tried: put an FFR/iFR head on the two-pass model's LAD segment queries
-   (prox/mid/dist LAD bags), fine-tuned on the about 1,800 train rows with patient-grouped CV. Plain LAD crop tokens did
-   not help.
+7. **Physiology (0.721 → 0.75).** The frozen segment-vector head and the filling-time features did not help (Runs
+   25–26). Remaining options: end-to-end FFR fine-tuning of the two-pass model, or QFR-like centreline geometry (see 4c).
 8. **Labelbox.** Ask the user for the upload manifest to separate AI from human reports; then review missed-lesion
    thresholds (`experiments/labelbox_review/clip_thresholds.csv`).
 

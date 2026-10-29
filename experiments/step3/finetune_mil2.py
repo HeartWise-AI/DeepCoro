@@ -19,6 +19,7 @@ from sklearn.metrics import roc_auc_score
 from tokens import MEAN, STD, load_echojepa
 
 KV = 12  # full-view instances per bag
+CROP_RES = 224  # crop clip size (--crop-res)
 
 
 def build(tok_dirs, clip_dirs, video_files, split=None):
@@ -49,7 +50,7 @@ class Bags2(Dataset):
             with np.load(f) as z: P, M, Gl = z["pooled"].astype(np.float32), z["mass"].astype(np.float32), z["glob"].astype(np.float32)
             m = M[cls]; p = (P[cls] * m[:, None]).sum(0) / max(m.sum(), 1e-6)
             T[j] = torch.from_numpy(np.concatenate([p, Gl, [np.log1p(m.sum()), 1.0]])); TM[j] = True
-        files = list(r.files); X = torch.zeros(self.k, 16, 224, 224); FR = torch.zeros(self.k, 1568); CM = torch.zeros(self.k, dtype=torch.bool)
+        files = list(r.files); R = CROP_RES; X = torch.zeros(self.k, 16, R, R); FR = torch.zeros(self.k, 8 * (R // 16) ** 2); CM = torch.zeros(self.k, dtype=torch.bool)
         if files:
             fr = []
             for f in files:
@@ -80,7 +81,7 @@ class MIL2(MIL):
         view = self.view_proj(T) + self.group_emb[g][:, None]
         inst = torch.cat([crop + self.type_emb[0], view.to(crop.dtype) + self.type_emb[1]], 1); M = torch.cat([CM, TM], 1)
         a = self.att_w(torch.tanh(self.att_v(inst)) * torch.sigmoid(self.att_u(inst)))[..., 0].float().masked_fill(~M, -1e4).softmax(-1)
-        pooled = (a[..., None].to(inst.dtype) * inst).sum(1)
+        pooled = (a[..., None].to(inst.dtype) * inst).sum(1); self.last_pooled = pooled
         out = torch.stack([self.head[k](pooled[i]) for i, k in enumerate(g.tolist())])
         return out[:, 0], out[:, 1]
 
@@ -106,8 +107,8 @@ def main():
     ap.add_argument("--epochs", type=int, default=3); ap.add_argument("--bs", type=int, default=2); ap.add_argument("--lr", type=float, default=1e-5)
     ap.add_argument("--steps-per-epoch", type=int, default=3000); ap.add_argument("--device", default="cuda:0"); ap.add_argument("--out", default="ft_mil2")
     ap.add_argument("--groups", default="dist_lad,dist_lcx,pda,posterolateral"); ap.add_argument("--init-groups", default="dist_lad,dist_lcx,pda,posterolateral"); ap.add_argument("--group-weight", default="", help="sampling multipliers, e.g. dist_lcx:3,posterolateral:3"); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--wandb", action="store_true")
-    ap.add_argument("--smoke", action="store_true"); ap.add_argument("--crops", default="v2", help="crop clip version: v2 (one box per clip) or v3 (tracked, crops.py --track)")
-    a = ap.parse_args(); fd.GROUPS[:] = a.groups.split(","); out = Path(a.out); out.mkdir(exist_ok=True); dev = a.device; torch.manual_seed(a.seed); np.random.seed(a.seed)
+    ap.add_argument("--smoke", action="store_true"); ap.add_argument("--crop-res", type=int, default=224); ap.add_argument("--crops", default="v2", help="crop clip version: v2 (one box per clip) or v3 (tracked, crops.py --track)")
+    a = ap.parse_args(); global CROP_RES; CROP_RES = a.crop_res; fd.GROUPS[:] = a.groups.split(","); out = Path(a.out); out.mkdir(exist_ok=True); dev = a.device; torch.manual_seed(a.seed); np.random.seed(a.seed)
     TV = ["train_extra_videos.parquet", "../step2/pilot_videos.parquet", "phys_trainval_videos.parquet", "train_y_videos.parquet"]
     tr = build(["tok_v1_trainx", "tok_v1_pilot", "tok_v1_phys", "tok_v1_trainy"], [f"clip_{a.crops}_{n}" for n in ("trainx", "pilot", "phys", "trainy")], TV, ["train"])
     va = build(["tok_v1_val"], [f"clip_{a.crops}_val"], ["val_videos.parquet"], ["val"]); te = build(["tok_v1_test"], [f"clip_{a.crops}_test"], ["test_videos.parquet"])
