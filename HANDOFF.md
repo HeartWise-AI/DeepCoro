@@ -1,7 +1,7 @@
 # Handoff: segmentation-aware coronary model (branch `seg-hillclimb`)
 
-Date: 2026-10-29. Repo: `/volume/DeepCoro`, branch `seg-hillclimb` (latest commit `7937ce5`, plus uncommitted
-`finetune_mil2.py` nanmean fix, `icc.py`, `run_ft_all18.sh`). Targets and constraints live in `goal.md`; read it first.
+Date: 2026-10-29 (updated after Run 23). Repo: `/volume/DeepCoro`, branch `seg-hillclimb`; everything is committed.
+Targets and constraints live in `goal.md`; read it first.
 
 ## 1. Goal and hard constraints
 
@@ -9,9 +9,9 @@ Date: 2026-10-29. Repo: `/volume/DeepCoro`, branch `seg-hillclimb` (latest commi
 | --- | --- | --- | --- |
 | Stenosis macro AUROC vs DeepCORO-CLIP | non-inferior: lower 95% CI of Δ > −0.02 | 0.876 vs 0.862, Δ +0.013 (CI +0.006 to +0.020), Run 23 single model | ✅ |
 | Pearson r, distal LAD | > 0.5 | 0.37 (Run 23) | ❌ |
-| Pearson r, distal LCX | > 0.5 | 0.28–0.30 | ❌ |
-| Pearson r, PDA | > 0.5 | **0.534** (CI 0.48–0.58, Run 22) | point estimate ✅, CI not |
-| Pearson r, posterolateral | > 0.5 | 0.31–0.37 | ❌ |
+| Pearson r, distal LCX | > 0.5 | 0.28 (Run 22, 4-segment model); 0.23 in Run 23 | ❌ |
+| Pearson r, PDA | > 0.5 | **0.53** (CI 0.48–0.59, Run 23; 0.534 in Run 22) | point estimate ✅, CI not |
+| Pearson r, posterolateral | > 0.5 | 0.37 (CI 0.31–0.43, Run 23) | ❌ |
 | LAD FFR/iFR AUROC, image-only | ≥ 0.75 | 0.721 (CI 0.66–0.78, Run 7) | ❌ |
 
 PDA and posterolateral replaced distal RCA (user, 2026-10-28).
@@ -30,7 +30,7 @@ and Notion.
   `step5-physiology`. Log every run, with images.
 - **Notion Experiments database:** data source `collection://f0e3e52b-7fa3-442c-9ef5-5f868ed0a350`, one row per run.
   - Row properties: Run, Status, Step, Date, Eval set, r dist LAD, r dist LCX, Config, Notes, W&B, Gate met.
-  - Runs 1–22 plus an ICC row exist.
+  - Runs 1–23 plus an ICC row exist.
 - **Other Notion pages:**
   - Plan: `4060855e87b6813a9b76ffdd0e36aaa6`.
   - Overview with Mermaid chart: `4070855e87b681db9e88c1a995ef7dfd`.
@@ -41,9 +41,11 @@ and Notion.
   `Claude-Session: https://claude.ai/code/session_01PfCBUtvKcvohbWF76sSTVd`.
 - **Secrets:** the Labelbox API key is in `~/.labelbox_key` (chmod 600). Never print it, echo it or commit it.
 
-## 3. Current best single model (what works)
+## 3. Architecture of the best single model (what works)
 
-**Two-pass study-level model on tracked crops** (`experiments/step3/finetune_mil2.py`, Run 22, `ft_mil3_a`):
+The design below is the **two-pass study-level model on tracked crops** (`experiments/step3/finetune_mil2.py`). Run 22
+(`ft_mil3_a`) used it for 4 distal segments. Run 23 (`ft_all18_a`, section 4) uses the same design with 18 segment
+queries and is the current best model.
 
 1. **Segment masks.** The DeepCoro 26-class segmentation ensemble (`extract.load_members`, `../frozen/v1`) runs on the
    same 16 frames that EchoJEPA reads.
@@ -60,7 +62,7 @@ and Notion.
 6. **Training.** Warm start from `ft_v2_b6*/best.pt` (`finetune_distal.py`); 6 epochs × 3,000 steps; select by mean
    val r; score test once.
 
-Test (3,321 studies, patient-bootstrap CI):
+Run 22 test results, 4 distal segments (3,321 studies, patient-bootstrap CI):
 
 | Segment | r | CI |
 | --- | --- | --- |
@@ -101,6 +103,29 @@ ICC(A,1) on test (`icc.py`, `icc_test.csv/png`):
 This model replaces the v2 heads and the distal model. It is the current single-model candidate for all targets
 except physiology.
 
+## 4b. Running now: weighted continuation of Run 23 (started 2026-10-29)
+
+`experiments/step3/run_ft_all18_ft.sh` runs 4 jobs `ft_all18w_{a,b,c,d}` on cuda:0–3.
+- **What it does:** continues `ft_all18_a/best.pt`, with all 18 groups loaded by name (`--init-groups` = all), for
+  3 epochs × 6,000 steps at lr 5e-6. It oversamples weak segments through the new `--group-weight` option:
+  - a: `dist_lcx:3, posterolateral:3, dist_lad:2, pda:2, D2:2, bx:2`
+  - b: `dist_lcx:4, posterolateral:4, dist_lad:3, pda:2`
+  - c: milder weights (×1.5–2)
+  - d: unweighted control
+- **Timing:** about 75 min per epoch including the 18-segment validation, so about 4 h in total.
+- **Logs:** `experiments/step2/logs/ft_all18w_*.log`. `ALL18W_DONE` is appended to `ft_all18w_a.log` when all four
+  finish.
+
+**To do when they finish:**
+1. Pick by `best val` (mean val r across 18 segments). Compare with Run 23 (val 0.449).
+2. Watch two tradeoffs: the selection metric is a mean over 18 segments, so check that the distal gains don't cost
+   main-vessel r; and also look at per-segment val r.
+3. For the paired macro AUROC vs CLIP, convert the predictions to the heads format and run:
+   `python3 compare_clip.py <dir> <name>`. Use `_bin` = `pred_bin` (the primary protocol) and `_sev` = `pred_sev`;
+   the conversion snippet is in the session, or rebuild it with a pivot of `test_video_preds.parquet` on uid × group.
+4. Compute ICC with the pattern used for `ft_all18_a/test_r_icc.csv`. Make the scatter plots, log a Notion row
+   (Run 24) and send the images to the user.
+
 ## 5. Results history (test; details in the Notion rows)
 
 | Run | What | Key result |
@@ -114,7 +139,8 @@ except physiology.
 | 18 | Weight soup of 7 seeds | no gain (0.27/0.31/0.47/0.29) |
 | 19 | Study-level MIL on crops only | 0.34/0.28/0.475/0.31 |
 | 20–21 | Two-pass MIL (full views + crops), 3 then 6 epochs | 0.34/0.30/0.51/0.37 |
-| 22 | Two-pass on tracked crops v3 | **0.34/0.28/0.534/0.31** |
+| 22 | Two-pass on tracked crops v3 (4 distal segments) | 0.34/0.28/0.534/0.31 |
+| 23 | Same, 18 segment queries, crop v4 (one model for all segments) | macro 0.876 vs CLIP 0.862 (Δ +0.013); **0.37/0.23/0.53/0.37** |
 | — | LAD crops for physiology (`phys_crops.py`) | 0.717 (no gain) |
 
 ## 6. Key files (`experiments/step3/` unless noted)
@@ -125,7 +151,11 @@ except physiology.
 - **Training:**
   - `finetune_distal.py`: per-video crop fine-tune; warm-start source.
   - `finetune_mil.py`: crops-only MIL.
-  - `finetune_mil2.py`: the main model, with `--crops v2|v3|v4`, `--groups`, `--init-groups` and `--smoke`.
+  - `finetune_mil2.py`: the main model, with `--crops v2|v3|v4`, `--groups`, `--init-groups`, `--group-weight` and
+    `--smoke`. At the end it writes `test_metrics.csv` (r and AUROC per segment, with AUROC from `pred_sev`).
+  - Run scripts: `run_ft_mil2_v3.sh` (Run 22), `run_ft_all18.sh` (Run 23) and `run_ft_all18_ft.sh` (running).
+  - `compare_clip.py <dir> <name>`: paired macro AUROC vs CLIP. It expects `<dir>/test_predictions.parquet` with
+    `{seg}_sev` and `{seg}_bin` columns indexed by StudyInstanceUID; see `ft_all18_a_evalbin/`.
 - **Heads, stacks and baselines:**
   - `fit_heads.py` / `fit_heads_v2.py`: ridge heads, labels (`labels()`), `thr()`, segment→class map `SEG_CLS`.
   - `ft_stack.py`: ensemble stack (benchmark only). `soup.py`: weight soup.
@@ -160,8 +190,10 @@ except physiology.
 
 ## 8. Next steps (ranked; details on the Notion "Single-model, single-pass" page)
 
-1. **Done: all-segment model (Run 23, section 4).** Next for it: per-segment binary thresholds (LM 50%), and
-   loss reweighting for distal LCX, PL and D2 (distal LCX regressed versus the 4-group model).
+1. **All-segment model (Run 23) is done; its weighted continuation is running (section 4b).**
+   - If oversampling doesn't recover distal LCX (0.28 in Run 22), try per-segment loss weights or a separate
+     LCX-view gate.
+   - Retrain the binary output with per-segment thresholds (LM ≥ 50%).
 2. **Fold the segmentation into the model** (required by the single-model rule).
    - Add a mask head on EchoJEPA tokens, distilled from the 3-member ensemble's soft masks: agreement-weighted KL plus
      ARCADE hard labels, with distal classes upweighted.

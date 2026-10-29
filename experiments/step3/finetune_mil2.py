@@ -105,7 +105,7 @@ def main():
     ap.add_argument("--train-blocks", type=int, default=6); ap.add_argument("--k", type=int, default=4); ap.add_argument("--k-eval", type=int, default=8)
     ap.add_argument("--epochs", type=int, default=3); ap.add_argument("--bs", type=int, default=2); ap.add_argument("--lr", type=float, default=1e-5)
     ap.add_argument("--steps-per-epoch", type=int, default=3000); ap.add_argument("--device", default="cuda:0"); ap.add_argument("--out", default="ft_mil2")
-    ap.add_argument("--groups", default="dist_lad,dist_lcx,pda,posterolateral"); ap.add_argument("--init-groups", default="dist_lad,dist_lcx,pda,posterolateral"); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--wandb", action="store_true")
+    ap.add_argument("--groups", default="dist_lad,dist_lcx,pda,posterolateral"); ap.add_argument("--init-groups", default="dist_lad,dist_lcx,pda,posterolateral"); ap.add_argument("--group-weight", default="", help="sampling multipliers, e.g. dist_lcx:3,posterolateral:3"); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--wandb", action="store_true")
     ap.add_argument("--smoke", action="store_true"); ap.add_argument("--crops", default="v2", help="crop clip version: v2 (one box per clip) or v3 (tracked, crops.py --track)")
     a = ap.parse_args(); fd.GROUPS[:] = a.groups.split(","); out = Path(a.out); out.mkdir(exist_ok=True); dev = a.device; torch.manual_seed(a.seed); np.random.seed(a.seed)
     TV = ["train_extra_videos.parquet", "../step2/pilot_videos.parquet", "phys_trainval_videos.parquet", "train_y_videos.parquet"]
@@ -115,6 +115,7 @@ def main():
     Lva = labels(list(va.uid.unique())); Lte = labels(list(te.uid.unique()))
     print("bags train", len(tr), "with crops", int(tr.files.map(len).gt(0).sum()), "val", len(va), "test", len(te), flush=True)
     w = np.where(tr.y > 0, 0.4 / max((tr.y > 0).mean(), 1e-6), 0.6 / max((tr.y == 0).mean(), 1e-6))
+    gw = {k: float(v) for k, v in (x.split(":") for x in a.group_weight.split(",") if x)}; w = w * tr.group.map(lambda g: gw.get(g, 1.0)).values
     dl = DataLoader(Bags2(tr, a.k, True), batch_size=a.bs, sampler=WeightedRandomSampler(w, a.steps_per_epoch * a.bs), num_workers=10, drop_last=True, persistent_workers=True)
     model = MIL2(load_echojepa(a.echojepa, dev), a.train_blocks).to(dev)
     if a.init:
