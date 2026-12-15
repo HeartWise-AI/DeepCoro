@@ -37,6 +37,7 @@ REGISTRY = {  # name -> split -> (main predictions, optional separate lesion tab
     "v19": {"val": (ST / "integrated_v19_occluded_v16e2_run1/epoch_02_val/val_predictions.parquet", None),
             "test": (ST / "integrated_v19_curated_test_eval_v1/predictions/test_predictions.parquet", LES / "v19_lesion_eval_v1/test_predictions.parquet")},
     "v20": {"val": (ST / "integrated_v20_distill3_run1/epoch_02_val/val_predictions.parquet", None)},
+    "s2_v19+v4masks": {"val": (Path(__file__).resolve().parent / "diag/s2_new_val_predictions_scorer.parquet", None)},  # screen S2, zero training
 }
 
 

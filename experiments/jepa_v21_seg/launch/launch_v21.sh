@@ -23,7 +23,7 @@ if arm == "NEW":
     if not chk["pass"] or h != chk["out_sha256"]: refuse("NEW warm start bytes differ from warmstart_check.json")
 free = int(subprocess.run(["nvidia-smi", "-i", dev.split(":")[1], "--query-gpu=memory.free", "--format=csv,noheader,nounits"], capture_output=True, text=True).stdout.strip())
 if free < 22000: refuse(f"{dev} has only {free} MiB free (needs 22,000: memory_gb 20 + margin)")
-if subprocess.run(["pgrep", "-f", f"integrated_v21_{arm}_run1"], capture_output=True).returncode == 0: refuse(f"v21 {arm} already running")
+if subprocess.run(["pgrep", "-f", f"integrated_v21_{arm}_run1/source/train_integrated_resumable"], capture_output=True).returncode == 0: refuse(f"v21 {arm} already running")
 ov = {"name": f"v21_{arm}", "rationale": "prereg_v21 (approved: see v21_prep/GO)", "selection_rule": cfg["selection_rule"],
       "overrides": {**cfg["common"], **a["overrides"], "device": dev}}
 (V/f"v21_{arm}_overrides_launch.json").write_text(json.dumps(ov, indent=1))
