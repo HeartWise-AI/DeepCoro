@@ -1,8 +1,8 @@
 {
  "name": "v21",
- "status": "DRAFT - NOT approved (prereg_v21_DRAFT.md in the v21 worktree / experiments/jepa_v21_seg)",
+ "status": "APPROVED (v21_prep/GO)",
  "seed": 21,
- "selection_rule": "prereg_v21_DRAFT.md section 3",
+ "selection_rule": "prereg_v21.md section 3",
  "common": {
   "train_blocks": 6,
   "encoder_lr": 2.5e-06,

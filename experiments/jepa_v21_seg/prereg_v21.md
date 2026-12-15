@@ -1,6 +1,6 @@
-# v21 pre-registration (DRAFT, written 2026-12-15 ET; NOT approved, nothing launched)
+# v21 pre-registration (APPROVED by Robert Avram 2026-12-15 00:00 ET: "Gooo", in reply to the request to approve this draft; written 2026-12-15 before any v21 fit)
 
-Approval needed from Robert before any fit (GOAL.md step 8). Screens S2 (decoder swap, validation) and the crop diagnostic
+Approved (see title). No change to the text below after approval. Screens S2 (decoder swap, validation) and the crop diagnostic
 are still running when this draft is written; the arms below do not depend on their numbers except where marked [S2].
 
 ## 1. Arms (one change between NEW and CTL: the masks)
