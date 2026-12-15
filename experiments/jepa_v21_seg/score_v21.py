@@ -151,6 +151,7 @@ def metrics(C, n, idx, prow):
     for j, g in enumerate(SEGS):
         ok = np.isfinite(Y[:, j]); a.append(auroc(Y[ok, j] >= (50 if g == "left_main" else 70), bins[ok, j]))
     o["T1_macro_auroc18"] = float(np.mean(a)); o["T1_macro_auroc17"] = float(np.mean(a[:-1]))
+    o.update({f"seg_auroc_{g}": float(v) for g, v in zip(SEGS, a)})  # per segment, bootstrapped (Robert 2026-12-15: always report distal, D, OM, PDA, LVP)
     # T2
     sev = p[[f"{g}_sev" for g in S17]].to_numpy(float)[idx]; IM = C["img"][idx]
     for tag, use_img in (("all", False), ("imaged", True)):
@@ -161,6 +162,7 @@ def metrics(C, n, idx, prow):
         o[f"T2_r17_{tag}"] = float(np.nanmean(rs)); o[f"T2_icc17_{tag}"] = float(np.nanmean(ics)); o[f"T2_mae17_{tag}"] = float(np.nanmean(maes))
         if tag == "imaged":
             o["T2_r_imaged_per_segment"] = dict(zip(S17, map(float, rs)))
+            o.update({f"seg_r_{g}": float(v) for g, v in zip(S17, rs)})
     # T3 / T4
     pl = prow
     if len(pl) and "ffr_logit" in p and np.isfinite(p["ffr_logit"].to_numpy()).any():
