@@ -46,6 +46,16 @@ REGISTRY = {  # name -> split -> (main predictions, optional separate lesion tab
     "DESC_e0": {"val": (ST / "integrated_v21_DESC_run1/epoch_00_val/val_predictions.parquet", None)},  # v21 arm DESC, epoch 0
     "DESC_e1": {"val": (ST / "integrated_v21_DESC_run1/epoch_01_val/val_predictions.parquet", None)},  # v21 arm DESC, epoch 1
     "DESC_e2": {"val": (ST / "integrated_v21_DESC_run1/epoch_02_val/val_predictions.parquet", None)},  # v21 arm DESC, epoch 2
+    "L_v3": {"val": (ST / "integrated_v3_crop320x4_run1/epoch_01_val/val_predictions.parquet", None)},  # lineage: epoch that fed the next version
+    "L_v4": {"val": (ST / "integrated_v4_curated_peak_s2_run1/epoch_01_val/val_predictions.parquet", None)},  # lineage: epoch that fed the next version
+    "L_v6": {"val": (ST / "integrated_v6_curated_peak_s2_mse_run1/epoch_01_val/val_predictions.parquet", None)},  # lineage: epoch that fed the next version
+    "L_v8": {"val": (ST / "integrated_v8_curated_peak_s2_mse_long_run1/epoch_00_val/val_predictions.parquet", None)},  # lineage: epoch that fed the next version
+    "L_v9": {"val": (ST / "integrated_v9_curated_peak_s2_mse_weakseg_run1/epoch_00_val/val_predictions.parquet", None)},  # lineage: epoch that fed the next version
+    "L_v11": {"val": (ST / "integrated_v11_lesionhead_run1/epoch_01_val/val_predictions.parquet", None)},  # lineage: epoch that fed the next version
+    "L_v13": {"val": (ST / "integrated_v13_unified_run1/epoch_00_val/val_predictions.parquet", None)},  # lineage: epoch that fed the next version
+    "L_v14": {"val": (ST / "integrated_v14_lesionpooler_run1/epoch_02_val/val_predictions.parquet", None)},  # lineage: epoch that fed the next version
+    "L_v15": {"val": (ST / "integrated_v15_anchor_postpci_run1/epoch_01_val/val_predictions.parquet", None)},  # lineage: epoch that fed the next version
+    "L_v16": {"val": (ST / "integrated_v16_distill_run1/epoch_02_val/val_predictions.parquet", None)},  # lineage: epoch that fed the next version
     "s2_v19+v4masks": {"val": (Path(__file__).resolve().parent / "diag/s2_new_val_predictions_scorer.parquet", None)},  # screen S2, zero training
 }
 
@@ -151,7 +161,11 @@ def metrics(C, n, idx, prow):
     for j, g in enumerate(SEGS):
         ok = np.isfinite(Y[:, j]); a.append(auroc(Y[ok, j] >= (50 if g == "left_main" else 70), bins[ok, j]))
     o["T1_macro_auroc18"] = float(np.mean(a)); o["T1_macro_auroc17"] = float(np.mean(a[:-1]))
-    o.update({f"seg_auroc_{g}": float(v) for g, v in zip(SEGS, a)})  # per segment, bootstrapped (Robert 2026-12-15: always report distal, D, OM, PDA, LVP)
+    o.update({f"seg_auroc_{g}": float(v) for g, v in zip(SEGS, a)})
+    yy, ss = [], []  # micro AUROC: all (study, segment) pairs pooled, 17 segments (LVP out, as macro17)
+    for j, g in enumerate(SEGS[:-1]):
+        ok = np.isfinite(Y[:, j]) & np.isfinite(bins[:, j]); yy.append(Y[ok, j] >= (50 if g == "left_main" else 70)); ss.append(bins[ok, j])
+    o["T1_micro_auroc17"] = auroc(np.concatenate(yy), np.concatenate(ss))  # per segment, bootstrapped (Robert 2026-12-15: always report distal, D, OM, PDA, LVP)
     # T2
     sev = p[[f"{g}_sev" for g in S17]].to_numpy(float)[idx]; IM = C["img"][idx]
     for tag, use_img in (("all", False), ("imaged", True)):
@@ -163,6 +177,7 @@ def metrics(C, n, idx, prow):
         if tag == "imaged":
             o["T2_r_imaged_per_segment"] = dict(zip(S17, map(float, rs)))
             o.update({f"seg_r_{g}": float(v) for g, v in zip(S17, rs)}); o.update({f"seg_mae_{g}": float(v) for g, v in zip(S17, maes)})
+            o["T2_r_distal3_imaged"] = float(np.nanmean([rs[S17.index(g)] for g in ("dist_lad", "dist_lcx", "dist_rca")]))  # headline distal r (goal: > .5)
     # T3 / T4
     pl = prow
     if len(pl) and "ffr_logit" in p and np.isfinite(p["ffr_logit"].to_numpy()).any():
@@ -187,6 +202,8 @@ def metrics(C, n, idx, prow):
         per = [auprc(y[obs[:, j], j], s[obs[:, j], j]) for j in range(len(SL.SEGS))]
         o[f"{l}_auprc_macro"] = float(np.mean(np.array(per)[elig])); o[f"{l}_auprc_micro"] = auprc(y[obs], s[obs])
         o.update({f"seg_{l}_auprc_{g}": float(v) if e else np.nan for g, v, e in zip(SL.SEGS, per, elig)})  # per segment (>= 10 positives)
+        pa = [auroc(y[obs[:, j], j], s[obs[:, j], j]) for j in range(len(SL.SEGS))]
+        o[f"{l}_auroc_macro"] = float(np.nanmean(np.array(pa)[elig])); o[f"{l}_auroc_micro"] = auroc(y[obs], s[obs])
         o.update({f"seg_{l}_auroc_{g}": float(auroc(y[obs[:, j], j], s[obs[:, j], j])) if e else np.nan for j, (g, e) in enumerate(zip(SL.SEGS, elig))})
     # T6 occluded (epicardial)
     occ = [f"{g}_occ" for g in OT.PRIMARY]; occ = occ if np.isfinite(p[occ].to_numpy(float)).any() else [f"{g}_cto" for g in OT.PRIMARY]
