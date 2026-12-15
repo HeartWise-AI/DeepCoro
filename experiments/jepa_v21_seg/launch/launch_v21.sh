@@ -2,7 +2,7 @@
 # v21 launcher (GOAL.md step 9). Usage: launch_v21.sh ARM DEVICE   ARM = NEW | CTL | DESC.  NOT RUN (prepared 2026-12-15).
 # REFUSES unless: v21_prep/GO exists (written only after Robert approves prereg_v21; this script never creates it);
 # the cohort (curated_v21 + its canonical cohort, for NEW / CTL) exists; the NEW warm start matches warmstart_check.json;
-# nvidia-smi shows < 2 GB used on DEVICE; the run dir does not exist.
+# DEVICE has >= 22 GB free; no v21 run of this arm is alive; the run dir does not exist.
 set -euo pipefail
 cd /volume/DeepCoro/experiments/step3
 ARM=${1:?ARM}; D=${2:?DEVICE}; V=v21_prep
@@ -21,8 +21,9 @@ if not canon.exists(): refuse("canonical cohort for curated_v21 missing (manifes
 if arm == "NEW":
     chk = json.loads((V/"warmstart/warmstart_check.json").read_text()); h = hashlib.sha256(Path(chk["out"]).read_bytes()).hexdigest()
     if not chk["pass"] or h != chk["out_sha256"]: refuse("NEW warm start bytes differ from warmstart_check.json")
-used = int(subprocess.run(["nvidia-smi", "-i", dev.split(":")[1], "--query-gpu=memory.used", "--format=csv,noheader,nounits"], capture_output=True, text=True).stdout.strip())
-if used > 2000: refuse(f"{dev} busy ({used} MiB)")
+free = int(subprocess.run(["nvidia-smi", "-i", dev.split(":")[1], "--query-gpu=memory.free", "--format=csv,noheader,nounits"], capture_output=True, text=True).stdout.strip())
+if free < 22000: refuse(f"{dev} has only {free} MiB free (needs 22,000: memory_gb 20 + margin)")
+if subprocess.run(["pgrep", "-f", f"integrated_v21_{arm}_run1"], capture_output=True).returncode == 0: refuse(f"v21 {arm} already running")
 ov = {"name": f"v21_{arm}", "rationale": "prereg_v21 (approved: see v21_prep/GO)", "selection_rule": cfg["selection_rule"],
       "overrides": {**cfg["common"], **a["overrides"], "device": dev}}
 (V/f"v21_{arm}_overrides_launch.json").write_text(json.dumps(ov, indent=1))
