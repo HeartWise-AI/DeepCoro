@@ -61,8 +61,8 @@ Distal/branch slice for T2 (where the better masks should help): dist LAD, dist 
 2. Selection score: **equal weights** across the improvement targets.
 3. FFR and iFR: **binary and continuous are both release targets** (T3, T4).
 4. **Add 2025 MHI studies to training** (cohort v21; PLAN.md Phase 0b). Most usable new-patient 2025 studies are the locked
-   temporal test (4,110 studies); which option (returning patients only / lock 2026 instead / split 2025 by time) is
-   pending Robert.
+   temporal test (4,110 studies); Robert chose (2026-12-15 ET) to put **all 2025 in train/val** and lock **2026** as the new
+   temporal test (`temporal_test_2026_v1`, built when the 2026 videos arrive).
 
 ## Constraints (unchanged, Robert)
 

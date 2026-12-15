@@ -12,7 +12,7 @@ logged (go / same / stop) in HANDOFF.md and the decision tree. GPU estimates ass
    for choosing.
 3. Reproduce v19.2's released numbers within .002 before trusting the scorer.
 
-## Phase 0b. Add 2025 to training (cohort curated_v21; before any fit) - lock choice pending Robert
+## Phase 0b. Add 2025 to training (cohort curated_v21; before any fit) - DECIDED: option 2 (Robert, 2026-12-15 ET)
 
 2025 inventory (read 2026-12-15 by a helper agent, local files + Notion "DeepCORO original reports"):
 - `/media/data1/datasets/DeepCoro/2b_CathReport_HEMO_MHI_MERGED_2025-2025_{STUDY,VIDEO}_LEVEL.parquet`: 6,426 studies /
@@ -24,7 +24,11 @@ logged (go / same / stop) in HANDOFF.md and the decision tree. GPU estimates ass
   12/year, 4 used (v16, v19.2 reference reads). 1,066 other new-patient studies have no curated video.
 - Pitfall: the `Split` column on 2025 rows of the 2017-2025 merged parquet ignores the lock. Never build training from it.
 
-So "2025 into training" and "keep the 2025 temporal test" conflict. Options (Robert decides before Phase 0b runs):
+**Decision (Robert, 2026-12-15 ET, from the menu below): option 2.** All 2025 goes to train/val by patient (returning
+patients keep their existing split; new patients split train/val, no 2025 test); `temporal_test_2025_v1` is retired as a
+test set (recorded in its LOCK/READ_LOG as superseded; reads 01-04 stay on record); **`temporal_test_2026_v1`** is built and
+locked before any v21 fit, once 2026 videos arrive. Until then v21 is tested on the original 2017-2024 test (3,194 studies)
+only, and the 2026 read follows. Options considered:
 1. **No lock change:** add only the 1,249 returning-patient studies whose patient is already in train (val / test patients
    keep their split). Small gain in data; 2025 test intact.
 2. **Full 2025 into train/val, lock 2026 instead** (`temporal_test_2026_v1`; 2026 reports exist through Nov 3, 2026 video
