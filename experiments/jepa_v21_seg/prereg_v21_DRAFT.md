@@ -1,0 +1,40 @@
+# v21 pre-registration (DRAFT, written 2026-12-15 ET; NOT approved, nothing launched)
+
+Approval needed from Robert before any fit (GOAL.md step 8). Screens S2 (decoder swap, validation) and the crop diagnostic
+are still running when this draft is written; the arms below do not depend on their numbers except where marked [S2].
+
+## 1. Arms (one change between NEW and CTL: the masks)
+
+| Arm | Warm start | Mask decoder | Crop planning | Mask-retention cache | Data |
+|---|---|---|---|---|---|
+| **NEW** | v19 e2 (= deployed v19.2, sha c26894ec...) | body = `integrated_decoder_mixed_v2` (v4 teacher), frozen as in v19 | patched catheter filter + F1 soft fallback (tau .15) | `integrated_mixed_cache_v4teacher` | curated_v21 (2017-2025) |
+| **CTL** | v19 e2 | v19's own (= mixed_v1), frozen | deployed (original filter, no fallback) | `integrated_mixed_cache_metadata_v2` (as v19) | curated_v21 |
+| DESC (descriptive only) | v19 e2 | v19's own | deployed | as v19 | curated_v16 (no 2025) |
+
+Recipe identical for all arms = v19's `run_config.json` (3 epochs x 4,000 sampled study visits, 6 encoder blocks at 2.5e-6, heads
+1e-4, occluded head and losses as v19, pressure / lesion distillation weights as v19; teacher columns are NaN on 2025 rows so
+those rows get no distillation term), seed 21, same sampling plan generator; code = `step3/v21_prep/src`. ~11 GPU-h per arm.
+DESC separates "what 2025 adds" (CTL vs DESC) from "what the masks add" (NEW vs CTL). Only NEW can be released.
+
+## 2. Validation cohort and references
+Validation = curated_v21 val (2017-2024 val unchanged + 2025 val patients). v19.2 is run once on the 2025 val studies (no
+training) so that every comparison is on the same rows. Scorer `score_v21.py` (2,000 patient bootstraps, seed 0; continuous FFR /
+iFR on values in [.40, 1.00]).
+
+## 3. Checkpoint selection (NEW; CTL and DESC use the same rule for their own epoch)
+Candidates: epochs 0, 1, 2. **Gate** (all required, vs v19.2 on validation): stenosis macro AUROC (T1), occluded AUROC and
+AUPRC (T6), thrombus AUPRC macro and micro (T8): per-model 95% CIs overlap or higher. **Score** among passing epochs: equal-weight
+mean (Robert 2026-12-15) of z = paired delta vs v19.2 / bootstrap SD of the delta, for: stenosis % imaged r (T2), FFR AUROC,
+FFR r (T3), iFR AUROC, iFR r (T4), CTO AUPRC (mean of macro and micro, T5), calcification AUPRC (mean of macro and micro, T7).
+Tie (within .05 z) -> higher imaged r. None passes -> no test read; logged as stop.
+
+## 4. Release rule (test, read once for the locked NEW, CTL, DESC, v16, v19.2, CLIP, EchoJEPA on the 3,194-study 2017-2024 test)
+NEW is releasable iff (a) at least one of the 7 score metrics improves vs v19.2 with paired 95% CI > 0, (b) T1 paired lower
+bound > -.01, and (c) no gate metric loses beyond per-model CI overlap. All targets reported, including losses. The 2026
+temporal test (`temporal_test_2026_v1`, locked before any v21 fit reads it) is read once when it exists; it confirms, it does not
+re-select. Release itself goes through model-publishing + pacs-ai-model with Robert's separate approval.
+
+## 5. Known caveats
+- ARCADE val served diagnosis and gate for the F1 fix (optimistic); ARCADE test agreed (descriptive).
+- FFR test n is 76 FFR + 199 iFR: a real FFR gain may not reach CI > 0 on this test.
+- 2025 videos were in the EchoJEPA SSL pretraining set (pixels, no labels) as was all earlier data.

@@ -1,0 +1,77 @@
+{
+ "name": "v21",
+ "status": "DRAFT - NOT approved (prereg_v21_DRAFT.md in the v21 worktree / experiments/jepa_v21_seg)",
+ "seed": 21,
+ "selection_rule": "prereg_v21_DRAFT.md section 3",
+ "common": {
+  "train_blocks": 6,
+  "encoder_lr": 2.5e-06,
+  "crop_res": 320,
+  "crops_per_group": 4,
+  "epochs": 3,
+  "steps_per_epoch": 4000,
+  "memory_gb": 20,
+  "frame_sampling": "peak_s2",
+  "severity_loss": "mse",
+  "positive_share": 0.7,
+  "positive_segments": [
+   "posterolateral",
+   "om2",
+   "D1",
+   "dist_lad",
+   "om1",
+   "dist_lcx",
+   "D2",
+   "bx"
+  ],
+  "post_share": 0.35,
+  "lesion_weight": 2.0,
+  "pressure_weight": 0.5,
+  "lesion_pooler": true,
+  "lesion_study_weight": 1.0,
+  "decoder_checkpointing": true,
+  "block_checkpoint_chunk": 16,
+  "postpci_share": 0.2,
+  "procedure_weight": 1.0,
+  "anchor_weight": 3.0,
+  "dominance_weight": 0.2,
+  "pressure_distill_weight": 0.5,
+  "lesion_distill_weight": 1.0,
+  "side_source": "/media/data1/datasets/DeepCoro/2b_CathReport_HEMO_MHI_MERGED_2017-2025_VIDEO_LEVEL.parquet",
+  "occluded_head": true,
+  "occluded_weight": 1.0,
+  "occluded_focal_gamma": 2.0,
+  "severity_loss_below_99_only": true,
+  "cto_le_occluded_weight": 0.1,
+  "occluded_oversample": 2.0
+ },
+ "arms": {
+  "NEW": {
+   "overrides": {
+    "checkpoint": "/volume/DeepCoro/experiments/step3/v21_prep/warmstart/v19e2_decoder_mixed_v2.pt",
+    "mask_manifest": "/volume/DeepCoro/experiments/step3/v4teacher_prep/integrated_mixed_cache_v4teacher/manifest.json",
+    "patched_filter": true,
+    "soft_fallback_tau": 0.15
+   },
+   "cohort": "curated_v21"
+  },
+  "CTL": {
+   "overrides": {
+    "checkpoint": "/volume/DeepCoro/experiments/step3/integrated_v19_occluded_v16e2_run1/epoch_02.pt",
+    "mask_manifest": "/volume/DeepCoro/experiments/step3/integrated_mixed_cache_metadata_v2/manifest.json",
+    "patched_filter": false,
+    "soft_fallback_tau": null
+   },
+   "cohort": "curated_v21"
+  },
+  "DESC": {
+   "overrides": {
+    "checkpoint": "/volume/DeepCoro/experiments/step3/integrated_v19_occluded_v16e2_run1/epoch_02.pt",
+    "mask_manifest": "/volume/DeepCoro/experiments/step3/integrated_mixed_cache_metadata_v2/manifest.json",
+    "patched_filter": false,
+    "soft_fallback_tau": null
+   },
+   "cohort": "curated_v16"
+  }
+ }
+}
