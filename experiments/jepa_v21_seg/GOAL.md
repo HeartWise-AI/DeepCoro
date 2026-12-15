@@ -76,3 +76,25 @@ result with CLIP, EchoJEPA, v16, v19.2 (and v4/v6/v12-v20 where computed). Times
 Report labels agree with independent readers at r ~ .5 on weak segments (HANDOFF 8.4), so T2 "> .5 on every segment" may
 be label-limited. FFR test n is 270: a +.03 AUROC change is inside the CI; expect that T3 cannot be proven on this test set
 alone (2025 temporal test cohort `cohorts/temporal_test_2025_v1` adds patients).
+
+## Stepwise plan (do in order; each step ends with "done when" and is logged in HANDOFF.md before the next)
+
+Detail and rationale per step: `PLAN.md`. GPU steps: `nvidia-smi` first, tmux + log, never a duplicate. Times in ET.
+
+| Step | What | Done when | Cost | Status |
+|---|---|---|---|---|
+| 1 | **Scorer.** Write `score_v21.py`: all targets T1-T8 incl. FFR and iFR binary + continuous (r, MAE, ICC) and stenosis MAE; patient bootstrap 2,000; paired deltas; same rows for every model | Reproduces v19.2's released test numbers within .002 (from saved predictions, no new test read) | CPU, ~half day | todo |
+| 2 | **Baselines on validation.** Score CLIP, EchoJEPA A/B, v16, v19.2 (v20 extra row) on validation with the scorer; add the missing continuous FFR / iFR and stenosis MAE numbers | Baseline table in `results/baselines_val.md`; T3/T4 continuous bars filled in this file | ~2 GPU-h | todo |
+| 3 | **Cohort curated_v21 (2025 into training).** All 2025 studies (6,426) by patient: returning patients keep their split, new patients to train/val; versioned files; retire `temporal_test_2025_v1` as test (note in its LOCK/READ_LOG); Notion Original Datasets entry | Files + sha256 written, counts by year and label checked, Notion entry live; never built from the merged parquet's `Split` column | CPU, ~1 day | todo |
+| 4 | **Lock temporal_test_2026_v1.** Build from 2026 videos + reports, patient-disjoint from curated_v21, lock with hash before any v21 fit reads anything | LOCK.json written | waits for 2026 videos | blocked (videos) |
+| 5 | **Diagnose.** v19.2 mask Dice (own decoder vs v4 vs frozen/v1) per segment; crop coverage on MHI by segment / side / view; error slices by crop present; FFR/iFR error by LAD crops; CTO misses by distal fill | One "where is the error" table; plan reranked if crops are already present on > 90% | ~1 day | todo |
+| 6 | **Fix PDA / mid RCA crops, regate.** Inspect ARCADE val 4 / 13 / 99 and worst mid RCA; try (a) no-lost-crop fallback, (b) PDA/PL min_pixels, (c) decoder retrain `mixed_v3` with RCA-branch weighting; same pre-declared gate | Gate PASS (no target segment < -.02, 5 wins kept), or logged FAIL -> step 9 runs without the decoder change | ~0.5-1 GPU-day | todo |
+| 7 | **Cheap screens (validation, frozen v19.2).** S1 v4-mask crops, zero training (descriptive); S2 decoder swap; S3 head-only v4 vs v19.2 crops (matched); S4 mask geometry into FFR/iFR and % heads; S5 distal-fill cue for CTO | Each screen: go / same / stop with validation CI vs its matched control | ~3-5 GPU-h | todo |
+| 8 | **Pre-register v21** (`prereg_v21.md`): arms NEW (v19.2 e2 warm start + fixed v4-teacher decoder + screen winners, curated_v21) and CTL (same, no mask change); selection gate T1/T6/T8 + equal-weight score (stenosis r, FFR AUROC, FFR r, iFR AUROC, iFR r, CTO AUPRC, calcification AUPRC); release rule | File dated and approved by Robert before launch | - | todo |
+| 9 | **Train** NEW and CTL (3 epochs x 4,000 studies, seed 21, W&B group v21) + descriptive v19.2-recipe-on-curated_v21 run | All epochs saved, validation scored, sentinel lines in logs | ~3 x 11 GPU-h | todo |
+| 10 | **Select on validation, lock.** Apply the rule as written; selection evidence + checkpoint sha256 | Locked checkpoint | ~4 GPU-h | todo |
+| 11 | **Test once.** Locked NEW, CTL, v16, v19.2, CLIP, EchoJEPA on the 2017-2024 test (3,194); later on temporal_test_2026_v1 | Release rule read out (met / not met) with every target, incl. losses | ~2 GPU-h | todo |
+| 12 | **Decide and log.** go / same / stop; HANDOFF, Notion handoff, decision tree, W&B; if met -> model-publishing + pacs-ai-model (separate approval) | Robert's release decision recorded | - | todo |
+
+Stop and ask Robert when: a gate fails and the only way on is to change it; a target looks label-limited; new labels or
+reader time are needed; two targets trade off.
