@@ -7,8 +7,10 @@
 # Log: v21_prep/watchdog.log (times in ET).
 S=/volume/DeepCoro/experiments/step3; V=$S/v21_prep; LOG=$V/watchdog.log
 say(){ echo "$(TZ=America/Toronto date '+%Y-%m-%d %H:%M') ET $*" >> $LOG; }
-say "watchdog started"
+oomk(){ awk '/^oom_kill /{print $2}' /sys/fs/cgroup/memory.events; }
+OOM=$(oomk); say "watchdog started (container OOM-kill counter $OOM)"
 while true; do
+  o=$(oomk); [ "$o" != "$OOM" ] && { say "container OOM-kill counter rose $OOM -> $o (kernel killed a process in this container)"; OOM=$o; }
   for A in NEW CTL DESC; do
     R=$S/integrated_v21_${A}_run1
     [ -d $R ] || continue
@@ -22,7 +24,7 @@ while true; do
     echo "=== watchdog restart $((n+1)) $(date -u) ===" >> $R/training.log
     tmux kill-session -t v21run_${A} 2>/dev/null
     tmux new-session -d -s v21run_${A} "$V/run_worker.sh $R; sleep infinity"
-    say "$A worker was dead: restart $((n+1)) from resume state (tmux v21run_${A})"
+    say "$A worker was dead: restart $((n+1)) from resume state (tmux v21run_${A}); container OOM-kill counter $(oomk)"
   done
   if [ ! -d $S/integrated_v21_DESC_run1 ]; then
     for g in 0 1 2 3; do
