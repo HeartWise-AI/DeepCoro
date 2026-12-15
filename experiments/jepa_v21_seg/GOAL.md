@@ -46,14 +46,22 @@ calcification, stenosis, both binary and continuous"). Nothing launched. Plan: `
 |---|---|---|---|---|
 | T1 | Stenosis, binary (>= 70%, LM >= 50%), 18 seg | macro AUROC | .879 | non-inferior: paired lower CI > -.01 |
 | T2 | Stenosis, continuous, 17 seg, imaged | mean Pearson r / ICC(A,1) / MAE (pp) | r .543 imaged (.519 all), ICC .440, MAE to be measured | r +.010 with CI > 0; each segment > .5 is the long-term goal |
-| T3 | FFR/iFR, binary (prox/mid LAD, n 270 test) | AUROC | .705 [.634, .771] (v16 .723) | >= .75 (goal.md); minimum: CI overlaps v16 and point >= v19.2 |
-| T4 | FFR/iFR, continuous (measured value) | Pearson r, MAE, ICC (FFR and iFR separately) | **not measured yet** (Phase 0) | set after Phase 0; report only until then |
+| T3 | FFR, binary (<= .80) and continuous (measured value), prox/mid LAD | AUROC; Pearson r, MAE, ICC | binary: pressure AUROC .705 [.634, .771] (FFR+iFR pooled; v16 .723); continuous: measured in Phase 0 | **release target, both** (Robert 2026-12-15): binary >= .75 long-term, minimum CI overlap v16 and point >= v19.2; continuous r +CI > 0 vs v19.2 |
+| T4 | iFR, binary (<= .89) and continuous, prox/mid LAD (reported separately from FFR) | AUROC; Pearson r, MAE, ICC | measured in Phase 0 | **release target, both** (Robert 2026-12-15), same rule as T3 |
 | T5 | CTO, 18 seg | AUPRC macro / micro | .136 / .172 | bar .139 / .201 (EchoJEPA B probe) |
 | T6 | Occluded (>= 99%), epicardial | AUROC / AUPRC | .949 / .461 | kept (CI overlap) |
 | T7 | Calcification, 18 seg | AUPRC macro / micro | .121 / .179 | bar .125 / .203 (EchoJEPA A) |
 | T8 | Guard rails | thrombus AUPRC .404 / .327, dominance .946, post-PCI .819, occlusion display | | no loss beyond CI overlap |
 
 Distal/branch slice for T2 (where the better masks should help): dist LAD, dist LCx, PDA, PL, D1, D2, OM1, OM2.
+
+## Decisions (Robert, 2026-12-15 ET)
+
+1. v4-teacher crop gate failure (PDA, mid RCA): **fix first, keep the gate** (no overrule). Fix in PLAN.md Phase 2b.
+2. Selection score: **equal weights** across the improvement targets.
+3. FFR and iFR: **binary and continuous are both release targets** (T3, T4).
+4. **Add 2025 MHI studies to training** (cohort v21; see PLAN.md Phase 0b). A patient-disjoint 2025 slice stays locked as
+   the temporal test, so the new data does not erase the only post-2024 test set.
 
 ## Constraints (unchanged, Robert)
 
