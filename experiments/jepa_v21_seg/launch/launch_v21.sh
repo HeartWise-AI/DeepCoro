@@ -16,7 +16,7 @@ cfg = json.loads((V/"v21_overrides.json").read_text())
 if arm not in cfg["arms"]: refuse(f"unknown arm {arm}")
 a = cfg["arms"][arm]; root = C/a["cohort"]
 if not (root/"manifest.json").exists(): refuse(f"cohort {root} not built")
-canon = C/"canonical_v1.parquet" if a["cohort"] == "curated_v16" else Path(json.loads((root/"manifest.json").read_text()).get("canonical_cohort", "MISSING"))
+canon = C/"canonical_v1.parquet" if a["cohort"] == "curated_v16" else Path(json.loads((root/"manifest.json").read_text()).get("canonical_cohort_path", "MISSING"))
 if not canon.exists(): refuse("canonical cohort for curated_v21 missing (manifest.json canonical_cohort)")
 if arm == "NEW":
     chk = json.loads((V/"warmstart/warmstart_check.json").read_text()); h = hashlib.sha256(Path(chk["out"]).read_bytes()).hexdigest()

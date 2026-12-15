@@ -51,7 +51,8 @@
     "checkpoint": "/volume/DeepCoro/experiments/step3/v21_prep/warmstart/v19e2_decoder_mixed_v2.pt",
     "mask_manifest": "/volume/DeepCoro/experiments/step3/v4teacher_prep/integrated_mixed_cache_v4teacher/manifest.json",
     "patched_filter": true,
-    "soft_fallback_tau": 0.15
+    "soft_fallback_tau": 0.15,
+    "side_source": "/volume/DeepCoro/experiments/cohorts/curated_v21/side_lookup_v21.parquet"
    },
    "cohort": "curated_v21"
   },
@@ -60,7 +61,8 @@
     "checkpoint": "/volume/DeepCoro/experiments/step3/integrated_v19_occluded_v16e2_run1/epoch_02.pt",
     "mask_manifest": "/volume/DeepCoro/experiments/step3/integrated_mixed_cache_metadata_v2/manifest.json",
     "patched_filter": false,
-    "soft_fallback_tau": null
+    "soft_fallback_tau": null,
+    "side_source": "/volume/DeepCoro/experiments/cohorts/curated_v21/side_lookup_v21.parquet"
    },
    "cohort": "curated_v21"
   },
@@ -69,7 +71,8 @@
     "checkpoint": "/volume/DeepCoro/experiments/step3/integrated_v19_occluded_v16e2_run1/epoch_02.pt",
     "mask_manifest": "/volume/DeepCoro/experiments/step3/integrated_mixed_cache_metadata_v2/manifest.json",
     "patched_filter": false,
-    "soft_fallback_tau": null
+    "soft_fallback_tau": null,
+    "side_source": "/media/data1/datasets/DeepCoro/2b_CathReport_HEMO_MHI_MERGED_2017-2024_VIDEO_LEVEL_with_status_and_split.parquet"
    },
    "cohort": "curated_v16"
   }

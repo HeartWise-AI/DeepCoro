@@ -38,3 +38,11 @@ re-select. Release itself goes through model-publishing + pacs-ai-model with Rob
 - ARCADE val served diagnosis and gate for the F1 fix (optimistic); ARCADE test agreed (descriptive).
 - FFR test n is 76 FFR + 199 iFR: a real FFR gain may not reach CI > 0 on this test.
 - 2025 videos were in the EchoJEPA SSL pretraining set (pixels, no labels) as was all earlier data.
+
+## Deviation recorded 2026-12-15 00:23 ET (after approval, before any v21 result exists)
+Section 2 said validation = 2017-2024 val + 2025 val patients. The cohort builder could not put the 2025 val patients in the
+validation file: the canonical cohort policy (load_canonical_cohort) refuses validation studies that were in the EchoJEPA SSL
+pretraining set, and all 2025 videos were. They are held out of training and validation in
+curated_v21/val_2025_heldout_studies.parquet (766 studies / 708 patients). Consequence: checkpoint selection runs on the
+2017-2024 validation set exactly as before (byte-identical to curated_v16 val); the 2025 held-out patients are scored once per
+locked model as a descriptive row. Decision rule unchanged. Robert to confirm or amend.
