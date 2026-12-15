@@ -12,18 +12,30 @@ logged (go / same / stop) in HANDOFF.md and the decision tree. GPU estimates ass
    for choosing.
 3. Reproduce v19.2's released numbers within .002 before trusting the scorer.
 
-## Phase 0b. Add 2025 to training (cohort curated_v21; before any fit)
+## Phase 0b. Add 2025 to training (cohort curated_v21; before any fit) - lock choice pending Robert
 
-- Source: 2025 MHI cath reports + videos (inventory from Notion / NAS, see HANDOFF entry of 2026-12-15). Same label
-  extraction and readability rules as curated_v16; versioned files, never overwrite; Notion Original Datasets entry
-  (skill heartwise-dataset-update).
-- Split by patient: 2025 patients who already appear in 2017-2024 follow their existing split; new 2025 patients are split
-  into train / val / **locked 2025 test**. The existing `cohorts/temporal_test_2025_v1` patients stay test-only (already read
-  for v16 / v19.2, so they remain comparable). No 2025 test patient in any fit.
-- Report counts by year and by label (stenosis, calcification, CTO, FFR, iFR with continuous values) so no year carries only
-  positives or negatives.
-- The CTL and NEW arms of Phase 3 both train on curated_v21, so the mask change is not confounded with the extra data. A
-  third, descriptive comparison (v19.2 recipe on curated_v16 vs curated_v21) shows what the 2025 data alone buys.
+2025 inventory (read 2026-12-15 by a helper agent, local files + Notion "DeepCORO original reports"):
+- `/media/data1/datasets/DeepCoro/2b_CathReport_HEMO_MHI_MERGED_2025-2025_{STUDY,VIDEO}_LEVEL.parquet`: 6,426 studies /
+  5,562 patients / 126,109 videos; stenosis %, calcification, thrombus, CTO, collateral, TIMI, FFR / iFR / CFR (2025 iFR
+  column `_IFRHYPEREMIE` = `_IFRHYPER`). DICOMs `/media/data1/ravram/DeepCORO/2025`. No Original Datasets entry yet.
+- 1,249 studies (19%) are from patients already in 2017-2024; the rest are new patients.
+- **`cohorts/temporal_test_2025_v1` (locked 2026-11-23 with Robert's OK) already holds the new-patient studies with a
+  curated readable video: 4,110 studies / 3,809 patients** (209 prox/mid LAD pressure values: 21 FFR, 188 iFR). Read budget
+  12/year, 4 used (v16, v19.2 reference reads). 1,066 other new-patient studies have no curated video.
+- Pitfall: the `Split` column on 2025 rows of the 2017-2025 merged parquet ignores the lock. Never build training from it.
+
+So "2025 into training" and "keep the 2025 temporal test" conflict. Options (Robert decides before Phase 0b runs):
+1. **No lock change:** add only the 1,249 returning-patient studies whose patient is already in train (val / test patients
+   keep their split). Small gain in data; 2025 test intact.
+2. **Full 2025 into train/val, lock 2026 instead** (`temporal_test_2026_v1`; 2026 reports exist through Nov 3, 2026 video
+   request in progress). Most data; v16 / v19.2 reference reads on 2025 become non-independent; v21 waits for 2026 videos
+   for its temporal test.
+3. **Split 2025 by time:** first ~9 months of new patients to train/val, last months locked as `temporal_test_2025_v2`
+   (reads 01-04 recorded as on v1). Pressure positives in the test shrink to roughly 50-70.
+
+Whatever the option: patient-disjoint, versioned files, Notion Original Datasets entry (heartwise-dataset-update), counts by
+year and label; both Phase 3 arms train on the same cohort; one descriptive run (v19.2 recipe, curated_v16 vs curated_v21)
+shows what the 2025 data alone buys.
 
 ## Phase 1. Diagnose (validation, ~1 day CPU/GPU)
 

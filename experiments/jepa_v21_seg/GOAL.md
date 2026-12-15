@@ -60,8 +60,9 @@ Distal/branch slice for T2 (where the better masks should help): dist LAD, dist 
 1. v4-teacher crop gate failure (PDA, mid RCA): **fix first, keep the gate** (no overrule). Fix in PLAN.md Phase 2b.
 2. Selection score: **equal weights** across the improvement targets.
 3. FFR and iFR: **binary and continuous are both release targets** (T3, T4).
-4. **Add 2025 MHI studies to training** (cohort v21; see PLAN.md Phase 0b). A patient-disjoint 2025 slice stays locked as
-   the temporal test, so the new data does not erase the only post-2024 test set.
+4. **Add 2025 MHI studies to training** (cohort v21; PLAN.md Phase 0b). Most usable new-patient 2025 studies are the locked
+   temporal test (4,110 studies); which option (returning patients only / lock 2026 instead / split 2025 by time) is
+   pending Robert.
 
 ## Constraints (unchanged, Robert)
 
