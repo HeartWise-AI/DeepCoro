@@ -37,6 +37,15 @@ REGISTRY = {  # name -> split -> (main predictions, optional separate lesion tab
     "v19": {"val": (ST / "integrated_v19_occluded_v16e2_run1/epoch_02_val/val_predictions.parquet", None),
             "test": (ST / "integrated_v19_curated_test_eval_v1/predictions/test_predictions.parquet", LES / "v19_lesion_eval_v1/test_predictions.parquet")},
     "v20": {"val": (ST / "integrated_v20_distill3_run1/epoch_02_val/val_predictions.parquet", None)},
+    "NEW_e0": {"val": (ST / "integrated_v21_NEW_run1/epoch_00_val/val_predictions.parquet", None)},  # v21 arm NEW, epoch 0
+    "NEW_e1": {"val": (ST / "integrated_v21_NEW_run1/epoch_01_val/val_predictions.parquet", None)},  # v21 arm NEW, epoch 1
+    "NEW_e2": {"val": (ST / "integrated_v21_NEW_run1/epoch_02_val/val_predictions.parquet", None)},  # v21 arm NEW, epoch 2
+    "CTL_e0": {"val": (ST / "integrated_v21_CTL_run1/epoch_00_val/val_predictions.parquet", None)},  # v21 arm CTL, epoch 0
+    "CTL_e1": {"val": (ST / "integrated_v21_CTL_run1/epoch_01_val/val_predictions.parquet", None)},  # v21 arm CTL, epoch 1
+    "CTL_e2": {"val": (ST / "integrated_v21_CTL_run1/epoch_02_val/val_predictions.parquet", None)},  # v21 arm CTL, epoch 2
+    "DESC_e0": {"val": (ST / "integrated_v21_DESC_run1/epoch_00_val/val_predictions.parquet", None)},  # v21 arm DESC, epoch 0
+    "DESC_e1": {"val": (ST / "integrated_v21_DESC_run1/epoch_01_val/val_predictions.parquet", None)},  # v21 arm DESC, epoch 1
+    "DESC_e2": {"val": (ST / "integrated_v21_DESC_run1/epoch_02_val/val_predictions.parquet", None)},  # v21 arm DESC, epoch 2
     "s2_v19+v4masks": {"val": (Path(__file__).resolve().parent / "diag/s2_new_val_predictions_scorer.parquet", None)},  # screen S2, zero training
 }
 
