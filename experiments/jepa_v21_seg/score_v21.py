@@ -160,7 +160,8 @@ def metrics(C, n, idx, prow):
         pv = np.where(kind == "FFR", col("ffr"), col("ifr"))
         o["T3T4_pressure_pooled_auroc"] = auroc(ab, lg)
         for k, t in (("FFR", "T3_ffr"), ("iFR", "T4_ifr")):
-            m = kind == k; c = cont(pv[m], val[m])
+            m = kind == k; ok = m & (val >= .40) & (val <= 1.00)  # plausibility rule for continuous metrics (2026-12-15, results/baselines_val.md)
+            c = cont(pv[ok], val[ok])
             o[f"{t}_auroc"] = auroc(ab[m], lg[m]); o[f"{t}_r"] = c["r"]; o[f"{t}_mae"] = c["mae"]; o[f"{t}_icc"] = c["icc_a1"]
     # T5 / T7 / thrombus
     for l in LESIONS:
