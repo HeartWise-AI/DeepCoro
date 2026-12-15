@@ -162,7 +162,7 @@ def metrics(C, n, idx, prow):
         o[f"T2_r17_{tag}"] = float(np.nanmean(rs)); o[f"T2_icc17_{tag}"] = float(np.nanmean(ics)); o[f"T2_mae17_{tag}"] = float(np.nanmean(maes))
         if tag == "imaged":
             o["T2_r_imaged_per_segment"] = dict(zip(S17, map(float, rs)))
-            o.update({f"seg_r_{g}": float(v) for g, v in zip(S17, rs)})
+            o.update({f"seg_r_{g}": float(v) for g, v in zip(S17, rs)}); o.update({f"seg_mae_{g}": float(v) for g, v in zip(S17, maes)})
     # T3 / T4
     pl = prow
     if len(pl) and "ffr_logit" in p and np.isfinite(p["ffr_logit"].to_numpy()).any():
@@ -175,6 +175,10 @@ def metrics(C, n, idx, prow):
             m = kind == k; ok = m & (val >= .40) & (val <= 1.00)  # plausibility rule for continuous metrics (2026-12-15, results/baselines_val.md)
             c = cont(pv[ok], val[ok])
             o[f"{t}_auroc"] = auroc(ab[m], lg[m]); o[f"{t}_r"] = c["r"]; o[f"{t}_mae"] = c["mae"]; o[f"{t}_icc"] = c["icc_a1"]
+            for pos in ("prox_lad", "mid_lad"):  # per wire position (Robert 2026-12-15: split per vessel)
+                mp = m & (pl.position.to_numpy() == pos); okp = mp & ok; cp = cont(pv[okp], val[okp])
+                o[f"{t}_auroc_{pos}"] = auroc(ab[mp], lg[mp]) if 0 < ab[mp].sum() < mp.sum() else np.nan
+                o[f"{t}_r_{pos}"] = cp["r"]; o[f"{t}_mae_{pos}"] = cp["mae"]
     # T5 / T7 / thrombus
     for l in LESIONS:
         y = C["LY"][l][idx]; s = p[[f"{g}_{l}" for g in SL.SEGS]].to_numpy(float)[idx]
@@ -182,6 +186,8 @@ def metrics(C, n, idx, prow):
         obs = np.isfinite(y); elig = np.nansum(C["LY"][l], 0) >= 10
         per = [auprc(y[obs[:, j], j], s[obs[:, j], j]) for j in range(len(SL.SEGS))]
         o[f"{l}_auprc_macro"] = float(np.mean(np.array(per)[elig])); o[f"{l}_auprc_micro"] = auprc(y[obs], s[obs])
+        o.update({f"seg_{l}_auprc_{g}": float(v) if e else np.nan for g, v, e in zip(SL.SEGS, per, elig)})  # per segment (>= 10 positives)
+        o.update({f"seg_{l}_auroc_{g}": float(auroc(y[obs[:, j], j], s[obs[:, j], j])) if e else np.nan for j, (g, e) in enumerate(zip(SL.SEGS, elig))})
     # T6 occluded (epicardial)
     occ = [f"{g}_occ" for g in OT.PRIMARY]; occ = occ if np.isfinite(p[occ].to_numpy(float)).any() else [f"{g}_cto" for g in OT.PRIMARY]
     jj = [SEGS.index(g) for g in OT.PRIMARY]; Yj = Y[:, jj]; Ij = C["img"][idx][:, [S17.index(g) for g in OT.PRIMARY]]
