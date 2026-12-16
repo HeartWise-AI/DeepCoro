@@ -41,3 +41,15 @@ Stanford FAME inference already used the correct settings per model (patched/tau
   (patched False, tau None) and NEW epoch_00 (patched True, tau .15) both reproduce their validation predictions exactly
   (max abs difference 0.0 for every segment's % and probability). Remaining before the read: prepare/lock with the v2-rebound
   test bags, then predict (~1.5 h/model) and lesion extraction.
+
+## Without-2025 run (DESC) added to the read, 2026-12-16 06:40-06:55 ET
+- Section 3 applied to its own epochs (`results/selection_evidence_v21_DESC.json`): all 3 pass the gate; scores e0 -.537, e1 -.667,
+  e2 -.555; e0 and e2 within .05 -> tie-break on imaged r -> epoch index 2 (final), sha256 abcc63e65ca2... Descriptive row only.
+- Its run is bound to canonical_v1, so it uses the original `curated_test_bags_v1/bags.json` (same 3,321-study list as the
+  v2-rebound copy used by NEW and CTL; checked).
+- 20-study validation equivalence: entrypoint 0.0 (sev and bin), lesion extraction 0.0 (54 columns).
+- Predictions and lesions run on cuda:2 (PID 3624007 for predict; tmux v21lesDESC for lesions). The chained wrapper shell was
+  stopped by PID to avoid two lesion writers on one folder; completion is checked from the predictions manifest state.
+- NEW and CTL test predictions completed 06:31 / 06:01 ET (3,321 studies each, no missing outputs; the same 5 single-pass
+  studies as v19.2, plus 1 for NEW).
+- Not yet done: the 2025 held-out descriptive row (766 studies) needs predictions for each locked model and v19.2.
