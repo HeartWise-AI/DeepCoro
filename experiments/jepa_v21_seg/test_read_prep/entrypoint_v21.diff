@@ -1,0 +1,5 @@
+534a535,538
+>     # v21 (TEST_READ_PLAN finding 1): crop planning exactly as the producer run trained and validated
+>     # (train_integrated_resumable.py sets these after load_model; the model code defaults are patched=True, tau=None).
+>     model.patched_filter = bool(config["training"].get("patched_filter", True))
+>     model.soft_fallback_tau = config["training"].get("soft_fallback_tau", None)
