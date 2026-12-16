@@ -1,0 +1,80 @@
+--- ../../v21_prep/src/integrated_study.py	2026-11-17 13:36:21.123143311 +0000
++++ integrated_study.py	2026-12-16 15:34:10.625389428 +0000
+@@ -15,6 +15,7 @@
+ """
+ from __future__ import annotations
+ 
++import re
+ import argparse
+ from contextlib import nullcontext
+ import json
+@@ -302,10 +303,21 @@
+     decoder_params = [p for n,p in model.named_parameters() if p.requires_grad and n.startswith("mask_decoder.")]
+     head_params = [p for n,p in model.named_parameters() if p.requires_grad and not n.startswith(("enc.", "mask_decoder."))]
+     parameter_groups = []
+-    for params, rate in ((encoder_params, args.encoder_lr or args.lr),
+-                         (decoder_params, args.decoder_lr or args.lr), (head_params, args.head_lr or args.lr)):
++    decay = getattr(args, "layer_decay", None)
++    if decay:  # v22: layer-wise encoder LR, encoder_lr at the top block, x decay per block below; enc.norm at the top rate
++        depth = len(model.enc.blocks); by_rate = {}
++        for n, p in model.named_parameters():
++            if not (p.requires_grad and n.startswith("enc.")):
++                continue
++            m = re.match(r"enc\.blocks\.(\d+)\.", n)
++            rate = (args.encoder_lr or args.lr) * (decay ** (depth - 1 - int(m.group(1))) if m else 1.0)
++            by_rate.setdefault(rate, []).append(p)
++        encoder_sets = sorted(by_rate.items(), reverse=True)
++    else:
++        encoder_sets = [(args.encoder_lr or args.lr, encoder_params)]
++    for rate, params in [*((r, ps) for r, ps in encoder_sets), (args.decoder_lr or args.lr, decoder_params), (args.head_lr or args.lr, head_params)]:
+         if params:
+-            parameter_groups.append({"params": params, "lr": rate})
++            parameter_groups.append({"params": params, "lr": rate, "base_lr": rate})
+     optimizer = torch.optim.AdamW(parameter_groups, weight_decay=.01)
+     return optimizer, [p for p in model.parameters() if p.requires_grad]
+ 
+--- ../../v21_prep/src/integrated_batching.py	2026-11-18 19:51:03.873263402 +0000
++++ integrated_batching.py	2026-12-16 15:34:10.626389424 +0000
+@@ -52,6 +52,11 @@
+                 if parameter.grad is not None:
+                     parameter.grad.mul_(self.optimizer_studies/self.accumulated)
+         norm = torch.nn.utils.clip_grad_norm_(self.parameters, 1.)
++        schedule = getattr(self, "lr_schedule", None)
++        if schedule is not None:  # v22: linear warm-up on the global update index (update_offset = updates before this batcher)
++            factor = schedule(getattr(self, "update_offset", 0) + self.optimizer_updates)
++            for group in self.optimizer.param_groups:
++                group["lr"] = group.get("base_lr", group["lr"]) * factor
+         self.optimizer.step()
+         self.optimizer.zero_grad(set_to_none=True)
+         self.optimizer_updates += 1
+--- ../../v21_prep/src/train_integrated_resumable.py	2026-12-15 04:59:06.573314950 +0000
++++ train_integrated_resumable.py	2026-12-16 15:34:10.626389424 +0000
+@@ -421,6 +421,9 @@
+                                                     max_studies=args.study_batch_size, optimizer_studies=args.optimizer_studies,
+                                                     severity_loss=args.severity_loss, ccc_weight=args.ccc_weight, binary_weight=args.binary_weight)
+                 local_records, local_updates = 0, 0
++                if getattr(args, "warmup_steps", 0):  # v22: all groups warm up linearly over the first warmup_steps optimizer updates
++                    accumulator.update_offset = progress["optimizer_updates_total"]
++                    accumulator.lr_schedule = lambda u, w=int(args.warmup_steps): min(1.0, (u + 1) / w)
+ 
+                 def sync_accumulator():
+                     nonlocal local_records, local_updates
+@@ -587,7 +590,7 @@
+                         recent = progress["graph_records"][-25:]
+                         update = {"train/epoch": epoch, "train/study_position": step+1,
+                                   "train/loss_recent": float(np.mean([r["loss"] for r in recent])),
+-                                  "train/unique_studies_seen": len(seen), "train/optimizer_updates": progress["optimizer_updates_total"],
++                                  "train/unique_studies_seen": len(seen), "train/optimizer_updates": progress["optimizer_updates_total"], "train/lr_head": optimizer.param_groups[-1]["lr"], "train/lr_encoder_top": optimizer.param_groups[0]["lr"],
+                                   "train/peak_allocated_gib": progress["timings"][-1]["peak_allocated_gib"]}
+                         if timi_lookup is not None:  # timi_flow_v1 stage 1 (absent otherwise: the log line is unchanged)
+                             tl = [t["timi_loss"] for t in progress["timings"][-25:] if "timi_loss" in t]
+--- ../../v21_prep/src/launch_integrated_resumable.py	2026-12-15 04:59:06.573314950 +0000
++++ launch_integrated_resumable.py	2026-12-16 15:34:23.997338535 +0000
+@@ -90,6 +90,7 @@
+                     report_align_teacher=None, report_align_weight=0.0, loader_timeout=180,
+                     timi_head=False, timi_weight=0.0, timi_labels=None, timi_slow_share=0.0,
+                     patched_filter=True, soft_fallback_tau=None,
++                    layer_decay=None, warmup_steps=0,  # v22 (defaults = previous behaviour)
+                     seed=args.seed, smoke=False, wandb=True)
+     config = {"schema": "deepcoro.resumable_joint_study.v1", "training": training,
+               "readability_root": str(readability), "cohort_manifest": str(cohort_path),

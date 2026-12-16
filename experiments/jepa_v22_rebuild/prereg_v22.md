@@ -70,8 +70,8 @@ A1. Mask decoder retrained on the v22 encoder. Measured before launch (`step3/v2
     soft-teacher cache (3,804 samples) with tokens recomputed by ej_ft_ep15 alone (`v22_prep/cache_ej_v4teacher`), the same decoder
     recipe trained from scratch for 30 epochs (the ARCADE-v1 decoder init was trained on Run 24 tokens and is refused by the
     trainer's lineage check), best epoch by ARCADE val distal Dice -> `v22_prep/integrated_decoder_ej_v4teacher`. Gate before
-    launch: in-model crop recall of the v22 init not below the v21 NEW warm start by more than .05 on any of the 13 groups with
-    >= 50 ARCADE val supports (point estimates); reported in full either way. If the gate fails: no launch; Robert decides
+    launch: in-model crop recall of the v22 init not below the v21 NEW warm start by more than .05 on any of the groups with
+    >= 50 ARCADE val supports (14 groups; '13' in commit f442cfd was a counting error) (point estimates); reported in full either way. If the gate fails: no launch; Robert decides
     (options: train the decoder jointly from step 0, or a longer decoder fit).
 A2. The decoder's spatial-layer adapters (intermediate_proj) start fresh with intermediate_gate = 0 (the trainer always learns
     these two at decoder_lr 1e-4, as in v21); the old-chain values are not copied.
@@ -82,3 +82,10 @@ A3. Layer-wise LR and warm-up did not exist in the code; added to a v22 source c
 A4. Per-epoch logging (Robert): W&B per step and per epoch (losses, learning rates, the trainer's own validation table); after
     each epoch the full scorer (score_v21.py, 500 patient bootstraps, vs v19.2) runs automatically and a per-epoch curve and table
     are updated; Robert gets each epoch's numbers. Validation predictions are kept for every epoch.
+
+## Crop gate result (A1), 2026-12-16 ~11:20 ET
+Decoder `integrated_decoder_ej_v4teacher`: 30 epochs from scratch, best epoch 22 (0-indexed 21), ARCADE val distal Dice .442
+(v4 decoder on Run 24 tokens: .459). init_v22.pt sha256 c66858fa52d1.... In-model crop recall vs v21 NEW warm start
+(`results/crop_gate/v22_init_vs_v21NEW.md`): worst of the 14 gate groups prox LCx -.039 [-.076, -.013]; all others within
+-.016..+.057 -> GATE PASSED. Outside the gate (n < 50): OM1 .747 -> .530 (-.217 [-.428, -.011], n=27), OM2 -.021 (n=18),
+D2 +.025 (n=24), ramus +.212 (n=17). The rejected plan-as-written init (`rejected_v4decoder_vs_v21NEW.md`) lost up to -.695 (D1).
