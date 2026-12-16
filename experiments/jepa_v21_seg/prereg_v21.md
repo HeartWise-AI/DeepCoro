@@ -46,3 +46,10 @@ pretraining set, and all 2025 videos were. They are held out of training and val
 curated_v21/val_2025_heldout_studies.parquet (766 studies / 708 patients). Consequence: checkpoint selection runs on the
 2017-2024 validation set exactly as before (byte-identical to curated_v16 val); the 2025 held-out patients are scored once per
 locked model as a descriptive row. Decision rule unchanged. Robert to confirm or amend.
+
+## Amendment 2026-12-15 17:18 ET (Robert, before any test read; descriptive only, selection and release rules unchanged)
+Robert: "Please always validate on the Stanford FFR/FAME data as well separately." Every locked v21 model, v19.2 and v16 are also
+scored on the Stanford FAME 3 cases available locally (50 cases, /media/data1/datasets/external_validations/DeepCoro/
+Stanford_FAME3_review50_2026-12-05). Those 50 are enriched on ensemble errors: report FFR predictions, r and absolute error
+against measured FFR and the abnormal call, all labelled descriptive and error-enriched. No role in selection or release. The full
+~680-FFR set needs Jimmy Zheng's data.

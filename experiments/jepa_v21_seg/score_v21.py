@@ -46,6 +46,10 @@ REGISTRY = {  # name -> split -> (main predictions, optional separate lesion tab
     "DESC_e0": {"val": (ST / "integrated_v21_DESC_run1/epoch_00_val/val_predictions.parquet", None)},  # v21 arm DESC, epoch 0
     "DESC_e1": {"val": (ST / "integrated_v21_DESC_run1/epoch_01_val/val_predictions.parquet", None)},  # v21 arm DESC, epoch 1
     "DESC_e2": {"val": (ST / "integrated_v21_DESC_run1/epoch_02_val/val_predictions.parquet", None)},  # v21 arm DESC, epoch 2
+    "NEW_lock": {"val": (ST / "integrated_v21_NEW_run1/epoch_00_val/val_predictions.parquet", None),
+                 "test": (ST / "integrated_v21_NEW_curated_test_eval_v1/predictions/test_predictions.parquet", LES / "v21_lesion_eval_v1/test_NEW/lesions.parquet")},
+    "CTL_lock": {"val": (ST / "integrated_v21_CTL_run1/epoch_01_val/val_predictions.parquet", None),
+                 "test": (ST / "integrated_v21_CTL_curated_test_eval_v1/predictions/test_predictions.parquet", LES / "v21_lesion_eval_v1/test_CTL/lesions.parquet")},
     "L_v3": {"val": (ST / "integrated_v3_crop320x4_run1/epoch_01_val/val_predictions.parquet", None)},  # lineage: epoch that fed the next version
     "L_v4": {"val": (ST / "integrated_v4_curated_peak_s2_run1/epoch_01_val/val_predictions.parquet", None)},  # lineage: epoch that fed the next version
     "L_v6": {"val": (ST / "integrated_v6_curated_peak_s2_mse_run1/epoch_01_val/val_predictions.parquet", None)},  # lineage: epoch that fed the next version
