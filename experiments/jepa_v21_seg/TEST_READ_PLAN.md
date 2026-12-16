@@ -34,3 +34,10 @@ Before step 3: smoke-run the protocol on 20 validation studies and check predict
 3. The entrypoint's smoke mode only accepts 3-4 TRAIN engineering bags; the 20-validation-study equivalence check needs a small
    val-mode switch in the v21 copy (predict on val bags, compare to epoch_0N_val/val_predictions.parquet).
 Stanford FAME inference already used the correct settings per model (patched/tau via code_v21new env, parity 0.0 vs code_v19).
+
+## Done 2026-12-16 ~03:30 ET (validation only)
+- v21 entrypoint copy: step3/integrated_final_eval_protocol_v21/source/infer_integrated_frozen_bags.py (diff in test_read_prep/).
+- Equivalence check on the first 20 validation studies, locked checkpoints, settings from run_config: CTL epoch_01
+  (patched False, tau None) and NEW epoch_00 (patched True, tau .15) both reproduce their validation predictions exactly
+  (max abs difference 0.0 for every segment's % and probability). Remaining before the read: prepare/lock with the v2-rebound
+  test bags, then predict (~1.5 h/model) and lesion extraction.
