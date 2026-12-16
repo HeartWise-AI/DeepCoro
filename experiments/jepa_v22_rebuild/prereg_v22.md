@@ -89,3 +89,17 @@ Decoder `integrated_decoder_ej_v4teacher`: 30 epochs from scratch, best epoch 22
 (`results/crop_gate/v22_init_vs_v21NEW.md`): worst of the 14 gate groups prox LCx -.039 [-.076, -.013]; all others within
 -.016..+.057 -> GATE PASSED. Outside the gate (n < 50): OM1 .747 -> .530 (-.217 [-.428, -.011], n=27), OM2 -.021 (n=18),
 D2 +.025 (n=24), ramus +.212 (n=17). The rejected plan-as-written init (`rejected_v4decoder_vs_v21NEW.md`) lost up to -.695 (D1).
+
+## Encoder provenance, traced to W&B (2026-12-16 ~13:10 ET, at Robert's request)
+v22 encoder = `frozen/echojepa/ej_ft_ep15_encoder.pt` = the 292 encoder tensors of
+`/media/data1/models/EchoJEPA/probes/stenosis-multihead-finetuned-ep15/best.pt` (sha256 eda40e64..., all tensors equal, audit
+`audit_20261029/checkpoint_lineage.json`), copied into `init_v22.pt` unchanged (init_v22_check.json: encoder_equals_ej_ft_ep15 true).
+- Fine-tune W&B run: https://wandb.ai/mhi_ai/echojepa-stenosis/runs/3w9j524o ("stenosis-multihead-vitl-224px-ft", started
+  2026-02-22 09:53 ET, config `jdelfrate/EchoJEPA/configs/eval/vitl/stenosis_multihead_finetune.yaml`, 20 epochs planned, 16 logged).
+  The checkpoint is its epoch 15: W&B epoch-15 val MAE 9.699791398696908 and val binary AUROC 0.8401348120441147 equal the values
+  stored in best.pt to every digit. Recipe: ViT-L, 224 px, 16 frames, 10 views/study, 18 stenosis regression + 72 binary targets,
+  partial encoder fine-tuning (encoder_lr 6.4e-6, encoder_freeze_ratio .848), train/val = multihead_train.csv / multihead_val.csv.
+- That run started from the self-supervised encoder `checkpoints/cooldown/coro_large/vjepa2_vitl_224px_16f/latest.pt`
+  (= NAS `EchoJEPA/encoders/echojepa-vitl-coro-cooldown-ep60`, sha256 a0303cae...: V-JEPA 2 ViT-L, 60-epoch cooldown on
+  pretrain_coro_large.csv, annealed from the coro_large pretrain run), loaded with checkpoint_key target_encoder.
+- Leakage: section 0 (0 of the 4,700 validation and 4,642 test studies in either training manifest).
