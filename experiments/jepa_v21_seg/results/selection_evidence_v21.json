@@ -1,0 +1,459 @@
+{
+ "rule": "Prereg \u00a73 selection (prereg_v21.md), applied exactly. Input: one score_v21.py JSON with v19 + every candidate epoch.\nGate vs v19.2 (all required): T1 stenosis macro AUROC (17 seg), T6 occluded AUROC and AUPRC, thrombus AUPRC macro and micro:\nper-model 95% CIs overlap v19.2's or are higher (fail only if candidate CI upper < v19.2 CI lower).\nScore among passing epochs: equal-weight mean of 7 items, z = paired delta / bootstrap SD of the delta:\nT2 imaged r, FFR AUROC, FFR r, iFR AUROC, iFR r, CTO AUPRC (mean of z macro, z micro), calcification AUPRC (same).\nTie within .05 z -> higher imaged r. None passes -> stop, no test read.",
+ "scores_file": "results/val_selection_all_epochs.json",
+ "n_studies": 4647,
+ "n_patients": 4052,
+ "n_bootstrap": 500,
+ "candidates": {
+  "NEW": [
+   {
+    "epoch": "NEW_e0",
+    "gate": {
+     "T1_macro_auroc17": {
+      "cand_ci": [
+       0.8586,
+       0.8704
+      ],
+      "v19_ci": [
+       0.8596,
+       0.8726
+      ],
+      "pass": true
+     },
+     "T6_occluded_auroc": {
+      "cand_ci": [
+       0.9376,
+       0.9567
+      ],
+      "v19_ci": [
+       0.9331,
+       0.9524
+      ],
+      "pass": true
+     },
+     "T6_occluded_auprc": {
+      "cand_ci": [
+       0.4249,
+       0.5093
+      ],
+      "v19_ci": [
+       0.4208,
+       0.5012
+      ],
+      "pass": true
+     },
+     "thrombus_auprc_macro": {
+      "cand_ci": [
+       0.1545,
+       0.2695
+      ],
+      "v19_ci": [
+       0.151,
+       0.2719
+      ],
+      "pass": true
+     },
+     "thrombus_auprc_micro": {
+      "cand_ci": [
+       0.0981,
+       0.2047
+      ],
+      "v19_ci": [
+       0.0926,
+       0.1942
+      ],
+      "pass": true
+     }
+    },
+    "gate_pass": true,
+    "items_z": {
+     "stenosis imaged r": -2.2641509433962264,
+     "FFR AUROC": -0.027657052548399844,
+     "FFR r": -0.5037735849056604,
+     "iFR AUROC": 0.1461736887360275,
+     "iFR r": -0.6070970500213767,
+     "CTO AUPRC": -0.23900685667402471,
+     "calcification AUPRC": 1.580411162849631
+    },
+    "score": -0.2735858051371471,
+    "imaged_r": 0.5324
+   },
+   {
+    "epoch": "NEW_e1",
+    "gate": {
+     "T1_macro_auroc17": {
+      "cand_ci": [
+       0.8598,
+       0.8724
+      ],
+      "v19_ci": [
+       0.8596,
+       0.8726
+      ],
+      "pass": true
+     },
+     "T6_occluded_auroc": {
+      "cand_ci": [
+       0.9375,
+       0.9564
+      ],
+      "v19_ci": [
+       0.9331,
+       0.9524
+      ],
+      "pass": true
+     },
+     "T6_occluded_auprc": {
+      "cand_ci": [
+       0.4247,
+       0.5057
+      ],
+      "v19_ci": [
+       0.4208,
+       0.5012
+      ],
+      "pass": true
+     },
+     "thrombus_auprc_macro": {
+      "cand_ci": [
+       0.157,
+       0.2709
+      ],
+      "v19_ci": [
+       0.151,
+       0.2719
+      ],
+      "pass": true
+     },
+     "thrombus_auprc_micro": {
+      "cand_ci": [
+       0.083,
+       0.1729
+      ],
+      "v19_ci": [
+       0.0926,
+       0.1942
+      ],
+      "pass": true
+     }
+    },
+    "gate_pass": true,
+    "items_z": {
+     "stenosis imaged r": -2.9535864978902953,
+     "FFR AUROC": 0.902945436986963,
+     "FFR r": 0.5398633257403188,
+     "iFR AUROC": -0.7849829351535836,
+     "iFR r": -1.3932980599647267,
+     "CTO AUPRC": 0.17808172219936924,
+     "calcification AUPRC": 0.9724352583275814
+    },
+    "score": -0.36264882139348187,
+    "imaged_r": 0.5302
+   },
+   {
+    "epoch": "NEW_e2",
+    "gate": {
+     "T1_macro_auroc17": {
+      "cand_ci": [
+       0.8574,
+       0.8701
+      ],
+      "v19_ci": [
+       0.8596,
+       0.8726
+      ],
+      "pass": true
+     },
+     "T6_occluded_auroc": {
+      "cand_ci": [
+       0.9354,
+       0.9552
+      ],
+      "v19_ci": [
+       0.9331,
+       0.9524
+      ],
+      "pass": true
+     },
+     "T6_occluded_auprc": {
+      "cand_ci": [
+       0.4078,
+       0.4919
+      ],
+      "v19_ci": [
+       0.4208,
+       0.5012
+      ],
+      "pass": true
+     },
+     "thrombus_auprc_macro": {
+      "cand_ci": [
+       0.1493,
+       0.2612
+      ],
+      "v19_ci": [
+       0.151,
+       0.2719
+      ],
+      "pass": true
+     },
+     "thrombus_auprc_micro": {
+      "cand_ci": [
+       0.0855,
+       0.1824
+      ],
+      "v19_ci": [
+       0.0926,
+       0.1942
+      ],
+      "pass": true
+     }
+    },
+    "gate_pass": true,
+    "items_z": {
+     "stenosis imaged r": -3.155737704918033,
+     "FFR AUROC": -0.3517364203027605,
+     "FFR r": -0.7594076891726668,
+     "iFR AUROC": -0.5604483586869496,
+     "iFR r": -1.037675606641124,
+     "CTO AUPRC": -0.5438292389737868,
+     "calcification AUPRC": -0.08246033137547121
+    },
+    "score": -0.9273279071529703,
+    "imaged_r": 0.5295
+   }
+  ],
+  "CTL": [
+   {
+    "epoch": "CTL_e0",
+    "gate": {
+     "T1_macro_auroc17": {
+      "cand_ci": [
+       0.8576,
+       0.8704
+      ],
+      "v19_ci": [
+       0.8596,
+       0.8726
+      ],
+      "pass": true
+     },
+     "T6_occluded_auroc": {
+      "cand_ci": [
+       0.9338,
+       0.9547
+      ],
+      "v19_ci": [
+       0.9331,
+       0.9524
+      ],
+      "pass": true
+     },
+     "T6_occluded_auprc": {
+      "cand_ci": [
+       0.4282,
+       0.5102
+      ],
+      "v19_ci": [
+       0.4208,
+       0.5012
+      ],
+      "pass": true
+     },
+     "thrombus_auprc_macro": {
+      "cand_ci": [
+       0.1505,
+       0.2598
+      ],
+      "v19_ci": [
+       0.151,
+       0.2719
+      ],
+      "pass": true
+     },
+     "thrombus_auprc_micro": {
+      "cand_ci": [
+       0.1002,
+       0.2036
+      ],
+      "v19_ci": [
+       0.0926,
+       0.1942
+      ],
+      "pass": true
+     }
+    },
+    "gate_pass": true,
+    "items_z": {
+     "stenosis imaged r": -3.218390804597701,
+     "FFR AUROC": 0.47853971386285155,
+     "FFR r": 0.8676954211990892,
+     "iFR AUROC": -1.0572259941804074,
+     "iFR r": 0.8154829011649756,
+     "CTO AUPRC": -0.8791235566589894,
+     "calcification AUPRC": 0.9457315342741415
+    },
+    "score": -0.29247011213372,
+    "imaged_r": 0.5316
+   },
+   {
+    "epoch": "CTL_e1",
+    "gate": {
+     "T1_macro_auroc17": {
+      "cand_ci": [
+       0.8601,
+       0.8722
+      ],
+      "v19_ci": [
+       0.8596,
+       0.8726
+      ],
+      "pass": true
+     },
+     "T6_occluded_auroc": {
+      "cand_ci": [
+       0.9371,
+       0.957
+      ],
+      "v19_ci": [
+       0.9331,
+       0.9524
+      ],
+      "pass": true
+     },
+     "T6_occluded_auprc": {
+      "cand_ci": [
+       0.4301,
+       0.5092
+      ],
+      "v19_ci": [
+       0.4208,
+       0.5012
+      ],
+      "pass": true
+     },
+     "thrombus_auprc_macro": {
+      "cand_ci": [
+       0.1455,
+       0.2542
+      ],
+      "v19_ci": [
+       0.151,
+       0.2719
+      ],
+      "pass": true
+     },
+     "thrombus_auprc_micro": {
+      "cand_ci": [
+       0.0792,
+       0.1641
+      ],
+      "v19_ci": [
+       0.0926,
+       0.1942
+      ],
+      "pass": true
+     }
+    },
+    "gate_pass": true,
+    "items_z": {
+     "stenosis imaged r": -2.487046632124352,
+     "FFR AUROC": 0.7513812154696131,
+     "FFR r": 2.5588412794206397,
+     "iFR AUROC": -0.9116279069767442,
+     "iFR r": -0.48141891891891897,
+     "CTO AUPRC": 1.0069365332523228,
+     "calcification AUPRC": 0.7649682072291213
+    },
+    "score": 0.17171911105024026,
+    "imaged_r": 0.5324
+   },
+   {
+    "epoch": "CTL_e2",
+    "gate": {
+     "T1_macro_auroc17": {
+      "cand_ci": [
+       0.856,
+       0.8689
+      ],
+      "v19_ci": [
+       0.8596,
+       0.8726
+      ],
+      "pass": true
+     },
+     "T6_occluded_auroc": {
+      "cand_ci": [
+       0.9312,
+       0.952
+      ],
+      "v19_ci": [
+       0.9331,
+       0.9524
+      ],
+      "pass": true
+     },
+     "T6_occluded_auprc": {
+      "cand_ci": [
+       0.4066,
+       0.4881
+      ],
+      "v19_ci": [
+       0.4208,
+       0.5012
+      ],
+      "pass": true
+     },
+     "thrombus_auprc_macro": {
+      "cand_ci": [
+       0.1505,
+       0.265
+      ],
+      "v19_ci": [
+       0.151,
+       0.2719
+      ],
+      "pass": true
+     },
+     "thrombus_auprc_micro": {
+      "cand_ci": [
+       0.0882,
+       0.1853
+      ],
+      "v19_ci": [
+       0.0926,
+       0.1942
+      ],
+      "pass": true
+     }
+    },
+    "gate_pass": true,
+    "items_z": {
+     "stenosis imaged r": -4.507772020725388,
+     "FFR AUROC": 0.12934879571810884,
+     "FFR r": 0.7568688439606013,
+     "iFR AUROC": -0.6467661691542288,
+     "iFR r": -1.0817307692307692,
+     "CTO AUPRC": -0.13703912554854603,
+     "calcification AUPRC": -0.07251866049942421
+    },
+    "score": -0.7942298722113781,
+    "imaged_r": 0.5285
+   }
+  ]
+ },
+ "selected": {
+  "NEW": "NEW_e0",
+  "CTL": "CTL_e1"
+ },
+ "locked_checkpoints": {
+  "NEW": {
+   "path": "/volume/DeepCoro/experiments/step3/integrated_v21_NEW_run1/epoch_00.pt",
+   "sha256": "ad70a2d4e70947a9aafa1483bf47a455062de511be7a4978bf20cde1e8470f53"
+  },
+  "CTL": {
+   "path": "/volume/DeepCoro/experiments/step3/integrated_v21_CTL_run1/epoch_01.pt",
+   "sha256": "3c9bb17ad99784cc9da7d56d24cdf82bafbf5178762b3a265eaf19f3dbdd8572"
+  }
+ }
+}
