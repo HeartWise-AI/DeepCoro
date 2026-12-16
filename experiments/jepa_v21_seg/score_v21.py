@@ -243,7 +243,9 @@ def main():
         for k, v in pt[m].items():
             if not isinstance(v, float): res[k] = v; continue
             e = {"point": round(v, 4), "ci": ci(d[k])}
-            if m != ref and k in r: e["minus_" + ref] = [round(v - pt[ref][k], 4), *ci(d[k] - r[k])]
+            if m != ref and k in r:
+                e["minus_" + ref] = [round(v - pt[ref][k], 4), *ci(d[k] - r[k])]
+                e["sd_minus_" + ref] = round(float(np.nanstd(d[k] - r[k], ddof=1)), 5)  # prereg §3 z denominator
             res[k] = e
         out["models"][m] = res
     Path(a.out).parent.mkdir(parents=True, exist_ok=True); Path(a.out).write_text(json.dumps(out, indent=1))
