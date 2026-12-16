@@ -5,8 +5,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 sys.path.insert(0, "/root/.claude/skills/heartwise-figures"); import hw_figures as hw
 R = json.load(open("results/lineage_card_val.json")); M = R["models"]
+import os
+if os.path.exists("results/lineage_card_val_latest.json"):  # later epochs scored separately, same val set and scorer
+    M.update({k: v for k, v in json.load(open("results/lineage_card_val_latest.json"))["models"].items() if k != "v19"})
 ORDER = [("L_v3", "v3"), ("L_v4", "v4"), ("L_v6", "v6"), ("L_v8", "v8"), ("L_v9", "v9"), ("L_v11", "v11"), ("L_v13", "v13"), ("L_v14", "v14"),
          ("L_v15", "v15"), ("L_v16", "v16"), ("v19", "v19.2"), ("CTL_e1", "v21 control e2"), ("NEW_e1", "v21 new e2")]
+ORDER += [(k, n) for k, n in [("CTL_e2", "v21 control final"), ("NEW_e2", "v21 new final"), ("DESC_e1", "v21 no-2025 e2"), ("DESC_e2", "v21 no-2025 final")] if k in M]
 CARD = [("T1_macro_auroc17", "Stenosis macro AUROC"), ("T1_micro_auroc17", "Stenosis micro AUROC"), ("T2_r17_imaged", "Stenosis r (17 seg)"),
         ("T2_r_distal3_imaged", "Distal r (LAD/LCx/RCA)"),
         ("cto_auroc_macro", "CTO macro AUROC"), ("cto_auroc_micro", "CTO micro AUROC"), ("thrombus_auroc_macro", "Thrombus macro AUROC"),

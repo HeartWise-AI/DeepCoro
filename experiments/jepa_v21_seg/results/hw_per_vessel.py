@@ -6,7 +6,8 @@ import matplotlib.pyplot as plt
 sys.path.insert(0, "/root/.claude/skills/heartwise-figures"); import hw_figures as hw
 res, stem, when, ctl, new = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5]
 M = res["models"]; hw.apply_style()
-names = {"v19": "v19.2 (production)", ctl: "Control: retrained, old masks", new: "New: new masks + crop fix"}
+names = {"v19": "v19.2 (production)", ctl: sys.argv[6] if len(sys.argv) > 6 else "Control: retrained, old masks",
+         new: sys.argv[7] if len(sys.argv) > 7 else "New: new masks + crop fix"}
 colors = {names["v19"]: hw.REF, names[ctl]: hw.TEAL, names[new]: hw.OURS}
 def series(keys):
     out = {}

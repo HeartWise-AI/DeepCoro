@@ -17,6 +17,8 @@ Same 4,647 studies / 4,052 patients for every version; checkpoint = the epoch th
 | v19.2 | 0.866 | 0.896 | 0.537 | 0.507 | 0.833 | 0.903 | 0.908 | 0.900 | 0.864 | 0.900 | 0.757 | 0.468 | 0.774 | 0.502 |
 | v21 control e2 | 0.866 | **0.894** | **0.532** | 0.498 | 0.836 | 0.900 | 0.910 | 0.904 | 0.867 | 0.902 | 0.771 | **0.553** | 0.765 | 0.490 |
 | v21 new e2 | 0.866 | **0.895** | **0.530** | **0.483** | 0.838 | 0.901 | 0.906 | 0.900 | 0.871 | 0.904 | 0.776 | 0.492 | 0.765 | 0.462 |
+| v21 new final | 0.864 | **0.893** | **0.529** | 0.494 | 0.831 | 0.899 | 0.904 | 0.902 | 0.859 | **0.897** | 0.750 | 0.412 | 0.767 | 0.469 |
+| v21 no-2025 e2 | **0.862** | **0.890** | **0.527** | **0.493** | 0.835 | **0.893** | **0.920** | **0.910** | 0.870 | 0.900 | 0.761 | **0.544** | 0.765 | 0.481 |
 
 ## One line per version (for Notion rows)
 
@@ -33,3 +35,5 @@ Same 4,647 studies / 4,052 patients for every version; checkpoint = the epoch th
 - v19.2: stenosis AUROC 0.866 macro / 0.896 micro, r 0.537, distal r 0.507; CTO 0.833/0.903, thrombus 0.908/0.900, calcification 0.864/0.900 (AUROC macro/micro); FFR AUROC 0.757 r 0.468, iFR AUROC 0.774 r 0.502
 - v21 control e2: stenosis AUROC 0.866 macro / 0.894 micro, r 0.532, distal r 0.498; CTO 0.836/0.900, thrombus 0.910/0.904, calcification 0.867/0.902 (AUROC macro/micro); FFR AUROC 0.771 r 0.553, iFR AUROC 0.765 r 0.490
 - v21 new e2: stenosis AUROC 0.866 macro / 0.895 micro, r 0.530, distal r 0.483; CTO 0.838/0.901, thrombus 0.906/0.900, calcification 0.871/0.904 (AUROC macro/micro); FFR AUROC 0.776 r 0.492, iFR AUROC 0.765 r 0.462
+- v21 new final: stenosis AUROC 0.864 macro / 0.893 micro, r 0.529, distal r 0.494; CTO 0.831/0.899, thrombus 0.904/0.902, calcification 0.859/0.897 (AUROC macro/micro); FFR AUROC 0.750 r 0.412, iFR AUROC 0.767 r 0.469
+- v21 no-2025 e2: stenosis AUROC 0.862 macro / 0.890 micro, r 0.527, distal r 0.493; CTO 0.835/0.893, thrombus 0.920/0.910, calcification 0.870/0.900 (AUROC macro/micro); FFR AUROC 0.761 r 0.544, iFR AUROC 0.765 r 0.481
