@@ -4,3 +4,4 @@ CTL lesion cols 54 max diff 0.0 | occluded max 0.0 | sev max 0.0
 crop planning: patched_filter=True soft_fallback_tau=0.15
 done
 NEW lesion cols 54 max diff 0.0 | occluded max 0.0 | sev max 0.0
+DESC lesion cols 54 max diff 0.0

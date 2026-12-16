@@ -20,3 +20,9 @@
  "max_abs_diff_bin": 0.0,
  "median_abs_diff_sev": 0.0
 }
+ "patched_filter": false,
+ "soft_fallback_tau": null,
+ "max_abs_diff_sev": 0.0,
+ "max_abs_diff_bin": 0.0,
+ "median_abs_diff_sev": 0.0
+}
