@@ -52,6 +52,16 @@ REGISTRY = {  # name -> split -> (main predictions, optional separate lesion tab
                  "test": (ST / "integrated_v21_CTL_curated_test_eval_v1/predictions/test_predictions.parquet", LES / "v21_lesion_eval_v1/test_CTL/lesions.parquet")},
     "DESC_lock": {"val": (ST / "integrated_v21_DESC_run1/epoch_02_val/val_predictions.parquet", None),
                   "test": (ST / "integrated_v21_DESC_curated_test_eval_v1/predictions/test_predictions.parquet", LES / "v21_lesion_eval_v1/test_DESC/lesions.parquet")},
+    "V22_e0": {"val": (ST / "integrated_v22_run1/epoch_00_val/val_predictions.parquet", None)},  # v22 epoch 1 of 10
+    "V22_e1": {"val": (ST / "integrated_v22_run1/epoch_01_val/val_predictions.parquet", None)},  # v22 epoch 2 of 10
+    "V22_e2": {"val": (ST / "integrated_v22_run1/epoch_02_val/val_predictions.parquet", None)},  # v22 epoch 3 of 10
+    "V22_e3": {"val": (ST / "integrated_v22_run1/epoch_03_val/val_predictions.parquet", None)},  # v22 epoch 4 of 10
+    "V22_e4": {"val": (ST / "integrated_v22_run1/epoch_04_val/val_predictions.parquet", None)},  # v22 epoch 5 of 10
+    "V22_e5": {"val": (ST / "integrated_v22_run1/epoch_05_val/val_predictions.parquet", None)},  # v22 epoch 6 of 10
+    "V22_e6": {"val": (ST / "integrated_v22_run1/epoch_06_val/val_predictions.parquet", None)},  # v22 epoch 7 of 10
+    "V22_e7": {"val": (ST / "integrated_v22_run1/epoch_07_val/val_predictions.parquet", None)},  # v22 epoch 8 of 10
+    "V22_e8": {"val": (ST / "integrated_v22_run1/epoch_08_val/val_predictions.parquet", None)},  # v22 epoch 9 of 10
+    "V22_e9": {"val": (ST / "integrated_v22_run1/epoch_09_val/val_predictions.parquet", None)},  # v22 epoch 10 of 10
     "L_v3": {"val": (ST / "integrated_v3_crop320x4_run1/epoch_01_val/val_predictions.parquet", None)},  # lineage: epoch that fed the next version
     "L_v4": {"val": (ST / "integrated_v4_curated_peak_s2_run1/epoch_01_val/val_predictions.parquet", None)},  # lineage: epoch that fed the next version
     "L_v6": {"val": (ST / "integrated_v6_curated_peak_s2_mse_run1/epoch_01_val/val_predictions.parquet", None)},  # lineage: epoch that fed the next version
