@@ -1,4 +1,6 @@
-# v22 pre-registration: DRAFT for Robert's approval (written 2026-12-16 ET, before any v22 fit; not approved)
+# v22 pre-registration: APPROVED by Robert 2026-12-16 ~10:15 ET ("Yes, labels only. 10 epochs please, but make sure you log the
+# performance and validation each epoch. Go for it."); written before any v22 fit. Amendments A1-A4 below were made after
+# approval and before any v22 fit, for the reasons given; they do not change the selection or release rules.
 
 Decision (Robert, 2026-12-15): start a new lineage from the plain EchoJEPA encoder with new heads, instead of continuing the
 v19.2 chain. Reason: every model v1 -> v19.2 was trained around crops placed by the old v1 masks; v21 (new v4 masks added on top
@@ -20,11 +22,11 @@ studies, 0 were in the encoder's supervised training (`supervised_exposed`), 0 i
 |---|---|
 | Encoder init | ej_ft_ep15 (above) |
 | Heads | all new, random init: stenosis (18 segments, binary + %), CTO, calcification, thrombus, total occlusion, LAD FFR/iFR, dominance, procedure |
-| Mask decoder | v4 teacher decoder (`integrated_decoder_mixed_v2`), frozen, from step 0 |
+| Mask decoder | v4 teacher decoder recipe, frozen body, from step 0 (retrained on the v22 encoder: amendment A1) |
 | Crops | v4 masks + patched catheter filter + soft fallback (tau .15) = v21 NEW's crop planning, from step 0 |
-| Mask-retention cache | `integrated_mixed_cache_v4teacher` |
+| Mask-retention cache | `integrated_mixed_cache_v4teacher` images and v4 targets; tokens from the v22 encoder (A1) |
 | Data | curated_v21 train (2017-2025), labels only |
-| Distillation from v16/v19 teachers | none (a clean restart: no targets produced by the old-mask chain) [Robert to confirm] |
+| Distillation from v16/v19 teachers | none: labels only (Robert 2026-12-16). anchor_weight 0, lesion_distill_weight 0, pressure_distill_weight 0 |
 
 Recipe = v21 NEW `run_config.json` except: no warm start; encoder blocks trained 6 -> 12 with layer-wise LR decay (encoder 1e-5 at
 the top block, x0.8 per block), heads 3e-4 with 500-step warm-up; 10 epochs x 4,000 sampled study visits; seed 22. Estimated
@@ -56,6 +58,27 @@ Test read once, next to v16, v19.2, v21 NEW and CTL, DeepCORO-CLIP and EchoJEPA.
 - All 2025 videos were in the EchoJEPA SSL set (pixels, no labels); 2025 patients are therefore not in validation (as in v21).
 - FFR test n is 76 FFR + 199 iFR; a real FFR gain may not reach CI > 0.
 
-## Open questions for Robert
-1. No distillation from the old teachers (clean restart), or keep v19's pressure/lesion distillation to help the sparse heads?
-2. 10 epochs (~37 GPU-h, ~2 days on one shared GPU) acceptable, or a shorter 6-epoch first look?
+## Answers (Robert, 2026-12-16 ~10:15 ET)
+1. Labels only (no distillation from the old chain).
+2. 10 epochs. Log performance and validation after every epoch.
+
+## Amendments after approval, before any v22 fit (2026-12-16 ET)
+A1. Mask decoder retrained on the v22 encoder. Measured before launch (`step3/v22_prep/crop_check/inmodel_table.md`, ARCADE val
+    200, in-model, patched filter): the v4 decoder as planned was trained on Run 24 (ft_all18w_c) encoder tokens; under the EchoJEPA
+    encoder its crop recall collapsed (D1 .947 -> .252, mid LAD .909 -> .550, prox LAD .973 -> .669, OM1 .747 -> .405,
+    posterolateral .955 -> .809 vs the v21 NEW warm start). The plan's intent (new masks from step 0) would not hold. Fix: same v4
+    soft-teacher cache (3,804 samples) with tokens recomputed by ej_ft_ep15 alone (`v22_prep/cache_ej_v4teacher`), the same decoder
+    recipe trained from scratch for 30 epochs (the ARCADE-v1 decoder init was trained on Run 24 tokens and is refused by the
+    trainer's lineage check), best epoch by ARCADE val distal Dice -> `v22_prep/integrated_decoder_ej_v4teacher`. Gate before
+    launch: in-model crop recall of the v22 init not below the v21 NEW warm start by more than .05 on any of the 13 groups with
+    >= 50 ARCADE val supports (point estimates); reported in full either way. If the gate fails: no launch; Robert decides
+    (options: train the decoder jointly from step 0, or a longer decoder fit).
+A2. The decoder's spatial-layer adapters (intermediate_proj) start fresh with intermediate_gate = 0 (the trainer always learns
+    these two at decoder_lr 1e-4, as in v21); the old-chain values are not copied.
+A3. Layer-wise LR and warm-up did not exist in the code; added to a v22 source copy (`v22_prep/src`, defaults = previous
+    behaviour): `layer_decay` (0.8 per block below the top) and `warmup_steps` (500 optimizer updates, linear, ALL parameter
+    groups, from the global update count so it survives resume). The plan said "heads ... with 500-step warm-up"; warm-up is
+    applied to every group because the encoder would otherwise take full-rate gradients from random heads at step 0.
+A4. Per-epoch logging (Robert): W&B per step and per epoch (losses, learning rates, the trainer's own validation table); after
+    each epoch the full scorer (score_v21.py, 500 patient bootstraps, vs v19.2) runs automatically and a per-epoch curve and table
+    are updated; Robert gets each epoch's numbers. Validation predictions are kept for every epoch.
