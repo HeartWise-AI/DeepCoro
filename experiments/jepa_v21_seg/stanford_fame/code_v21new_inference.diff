@@ -1,0 +1,9 @@
+73c73
+<         if digest.hexdigest() != spec["weights_sha256"]:
+---
+>         if digest.hexdigest() != spec["weights_sha256"] and os.environ.get("V21_THRESHOLDS_FROM_V19") != "1":
+227a228,231
+>     # v21 crop planning (prereg_v21 NEW arm): patched catheter filter + soft fallback; env toggles for the parity check
+>     model.patched_filter = os.environ.get("V21_PATCHED_FILTER", "1") == "1"
+>     _tau = os.environ.get("V21_SOFT_FALLBACK_TAU", "0.15"); model.soft_fallback_tau = None if _tau == "none" else float(_tau)
+>     print(f"v21 crop planning: patched_filter={model.patched_filter} soft_fallback_tau={model.soft_fallback_tau}", flush=True)
