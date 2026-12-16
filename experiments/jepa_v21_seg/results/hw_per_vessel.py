@@ -5,6 +5,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 sys.path.insert(0, "/root/.claude/skills/heartwise-figures"); import hw_figures as hw
 res, stem, when, ctl, new = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5]
+SPLIT = {"val": "validation", "test": "held-out test"}[res.get("split", "val")]
 M = res["models"]; hw.apply_style()
 names = {"v19": "v19.2 (production)", ctl: sys.argv[6] if len(sys.argv) > 6 else "Control: retrained, old masks",
          new: sys.argv[7] if len(sys.argv) > 7 else "New: new masks + crop fix"}
@@ -24,8 +25,8 @@ for ax, (p, t), L in zip(axes.flat, panels, "ABCDEF"):
     hw.segment_dots(ax, segs, series([p + g for g in segs]), colors=colors, xlabel=t, legend=False)
     hw.panel_label(ax, L)
 hw.shared_legend(fig, colors, y=1.0)
-fig.suptitle(f"Per-segment performance, {when}: validation, {res['n_studies']:,} studies / {res['n_patients']:,} patients (95% CI, patient bootstrap)", y=1.03)
-hw.stamp(fig, "DeepCORO-JEPA v21 | validation | thrombus/CTO scored only in segments with ≥10 positives; LVP has no % score")
+fig.suptitle(f"Per-segment performance, {when}: {SPLIT}, {res["n_studies"]:,} studies / {res['n_patients']:,} patients (95% CI, patient bootstrap)", y=1.03)
+hw.stamp(fig, f"DeepCORO-JEPA v21 | {SPLIT} | thrombus/CTO scored only in segments with ≥10 positives; LVP has no % score")
 fig.tight_layout(); hw.save(fig, stem + "_segments")
 rows = [("T3_ffr", "", "FFR, LAD"), ("T3_ffr", "_prox_lad", "FFR, prox LAD"), ("T3_ffr", "_mid_lad", "FFR, mid LAD"),
         ("T4_ifr", "", "iFR, LAD"), ("T4_ifr", "_prox_lad", "iFR, prox LAD"), ("T4_ifr", "_mid_lad", "iFR, mid LAD")]
