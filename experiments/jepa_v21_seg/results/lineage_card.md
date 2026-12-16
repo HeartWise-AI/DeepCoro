@@ -20,6 +20,7 @@ Same 4,647 studies / 4,052 patients for every version; checkpoint = the epoch th
 | v21 control final | **0.862** | **0.892** | **0.528** | 0.501 | 0.828 | 0.898 | 0.910 | 0.905 | **0.854** | **0.895** | 0.760 | 0.498 | 0.767 | 0.470 |
 | v21 new final | 0.864 | **0.893** | **0.529** | 0.494 | 0.831 | 0.899 | 0.904 | 0.902 | 0.859 | **0.897** | 0.750 | 0.412 | 0.767 | 0.469 |
 | v21 no-2025 e2 | **0.862** | **0.890** | **0.527** | **0.493** | 0.835 | **0.893** | **0.920** | **0.910** | 0.870 | 0.900 | 0.761 | **0.544** | 0.765 | 0.481 |
+| v21 no-2025 final | 0.864 | **0.894** | **0.531** | 0.506 | 0.836 | **0.897** | 0.905 | 0.901 | 0.862 | 0.898 | 0.725 | 0.484 | 0.779 | 0.509 |
 
 ## One line per version (for Notion rows)
 
@@ -39,3 +40,4 @@ Same 4,647 studies / 4,052 patients for every version; checkpoint = the epoch th
 - v21 control final: stenosis AUROC 0.862 macro / 0.892 micro, r 0.528, distal r 0.501; CTO 0.828/0.898, thrombus 0.910/0.905, calcification 0.854/0.895 (AUROC macro/micro); FFR AUROC 0.760 r 0.498, iFR AUROC 0.767 r 0.470
 - v21 new final: stenosis AUROC 0.864 macro / 0.893 micro, r 0.529, distal r 0.494; CTO 0.831/0.899, thrombus 0.904/0.902, calcification 0.859/0.897 (AUROC macro/micro); FFR AUROC 0.750 r 0.412, iFR AUROC 0.767 r 0.469
 - v21 no-2025 e2: stenosis AUROC 0.862 macro / 0.890 micro, r 0.527, distal r 0.493; CTO 0.835/0.893, thrombus 0.920/0.910, calcification 0.870/0.900 (AUROC macro/micro); FFR AUROC 0.761 r 0.544, iFR AUROC 0.765 r 0.481
+- v21 no-2025 final: stenosis AUROC 0.864 macro / 0.894 micro, r 0.531, distal r 0.506; CTO 0.836/0.897, thrombus 0.905/0.901, calcification 0.862/0.898 (AUROC macro/micro); FFR AUROC 0.725 r 0.484, iFR AUROC 0.779 r 0.509
