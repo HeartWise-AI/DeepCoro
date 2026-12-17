@@ -30,6 +30,9 @@ for f in ["val_selection_all_epochs.json", "val_selection_desc_epochs.json"]:
 v22 = []
 for f in sorted((R / "epoch_scores").glob("V22_e*.json"), key=lambda f: int(f.stem.split("_e")[1])):
     M = json.load(open(f))["models"]; k = [m for m in M if m != "v19"][0]; v22.append((4000 * (int(k.split("_e")[1]) + 1), M[k]))
+v23 = []  # v23 starts from v22 epoch 4 (16,000 visits) and adds 13,000 visits per epoch
+for f in sorted((R / "epoch_scores").glob("V23_e*.json"), key=lambda f: int(f.stem.split("_e")[1])):
+    M = json.load(open(f))["models"]; k = [m for m in M if m != "v19"][0]; v23.append((16000 + 13000 * (int(k.split("_e")[1]) + 1), M[k]))
 
 def get(m, key):
     if key == "distal_auroc":
@@ -58,10 +61,13 @@ for i, (ax, (k, t)) in enumerate(zip(axes.flat, P)):
                                    label="v21 arms (from v19.2)" if arm == "NEW" else None)
     if v22:
         ax.plot([p[0] for p in v22], [get(m, k) for _, m in v22], "o-", color=hw.OURS, lw=2, ms=4.5, label="v22 (restart from EchoJEPA)")
+    if v23:
+        ax.plot([16000] + [p[0] for p in v23], [get(v22[3][1], k) if len(v22) > 3 else np.nan] + [get(m, k) for _, m in v23], "D-",
+                color="#7a1f2b", lw=2, ms=4, label="v23 (v22 epoch 4 continued, full passes)")
     ax.axhline(get(L["v19"], k), color="k", ls=":", lw=.9, label="v19.2 (production)")
     if k in CLIP:  # DeepCORO-CLIP deployed checkpoint, scored on OUR TEST set (3,194 studies); it has no read on this validation set
         ax.axhline(CLIP[k], color="#8a8a8a", ls="--", lw=1, label="DeepCORO-CLIP (test set, 3,194 studies)")
-    ax.set_xscale("log"); ax.set_xlim(3000, 200000); ax.set_title(t, fontsize=8.5); hw.panel_label(ax, "ABCDEFGH"[i])
+    ax.set_xscale("log"); ax.set_xlim(3000, 300000); ax.set_title(t, fontsize=8.5); hw.panel_label(ax, "ABCDEFGH"[i])
     if i >= 4: ax.set_xlabel("Training study visits (log scale)")
 h, l = axes.flat[0].get_legend_handles_labels()  # panel A carries every series incl. CLIP
 fig.legend(h, l, loc="upper center", ncol=5, frameon=False, fontsize=8, bbox_to_anchor=(.5, 1.0))
@@ -71,4 +77,5 @@ fig.tight_layout(); hw.save(fig, str(R / "scaling_curve"))
 rows = ["| Model | Visits | " + " | ".join(t for _, t in P) + " |", "|" + "---|" * (len(P) + 2)]
 for n, a, m in lin: rows.append(f"| {n} | {a:,} | " + " | ".join(f"{get(m, k):.3f}" for k, _ in P) + " |")
 for a, m in v22: rows.append(f"| v22 e{a // 4000} | {a:,} | " + " | ".join(f"{get(m, k):.3f}" for k, _ in P) + " |")
+for a, m in v23: rows.append(f"| v23 e{(a - 16000) // 13000} | {a:,} | " + " | ".join(f"{get(m, k):.3f}" for k, _ in P) + " |")
 (R / "scaling_curve.md").write_text("\n".join(rows) + "\n"); print("\n".join(rows))

@@ -49,3 +49,4 @@ print("\n".join(L))
 # all models, every epoch, side by side (Robert 2026-12-16): results/epochs_all_models.{md,png,pdf}, mirrored to Notion
 import subprocess; subprocess.run([sys.executable, str(Path(__file__).parent / "epochs_all.py")], check=False, stdout=subprocess.DEVNULL)
 subprocess.run([sys.executable, str(Path(__file__).parent / "scaling_curve.py")], check=False, stdout=subprocess.DEVNULL)  # scaling view (Robert 2026-12-17)
+subprocess.run([sys.executable, str(Path(__file__).parent / "v23_curve.py")], check=False, stdout=subprocess.DEVNULL)  # v23 table/figure

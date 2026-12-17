@@ -62,6 +62,15 @@ REGISTRY = {  # name -> split -> (main predictions, optional separate lesion tab
     "V22_e7": {"val": (ST / "integrated_v22_run1/epoch_07_val/val_predictions.parquet", None)},  # v22 epoch 8 of 10
     "V22_e8": {"val": (ST / "integrated_v22_run1/epoch_08_val/val_predictions.parquet", None)},  # v22 epoch 9 of 10
     "V22_e9": {"val": (ST / "integrated_v22_run1/epoch_09_val/val_predictions.parquet", None)},  # v22 epoch 10 of 10
+    "V23_e0": {"val": (ST / "integrated_v23_run1/epoch_00_val/val_predictions.parquet", None)},  # v23 epoch 1 of 9
+    "V23_e1": {"val": (ST / "integrated_v23_run1/epoch_01_val/val_predictions.parquet", None)},  # v23 epoch 2 of 9
+    "V23_e2": {"val": (ST / "integrated_v23_run1/epoch_02_val/val_predictions.parquet", None)},  # v23 epoch 3 of 9
+    "V23_e3": {"val": (ST / "integrated_v23_run1/epoch_03_val/val_predictions.parquet", None)},  # v23 epoch 4 of 9
+    "V23_e4": {"val": (ST / "integrated_v23_run1/epoch_04_val/val_predictions.parquet", None)},  # v23 epoch 5 of 9
+    "V23_e5": {"val": (ST / "integrated_v23_run1/epoch_05_val/val_predictions.parquet", None)},  # v23 epoch 6 of 9
+    "V23_e6": {"val": (ST / "integrated_v23_run1/epoch_06_val/val_predictions.parquet", None)},  # v23 epoch 7 of 9
+    "V23_e7": {"val": (ST / "integrated_v23_run1/epoch_07_val/val_predictions.parquet", None)},  # v23 epoch 8 of 9
+    "V23_e8": {"val": (ST / "integrated_v23_run1/epoch_08_val/val_predictions.parquet", None)},  # v23 epoch 9 of 9
     "L_v3": {"val": (ST / "integrated_v3_crop320x4_run1/epoch_01_val/val_predictions.parquet", None)},  # lineage: epoch that fed the next version
     "L_v4": {"val": (ST / "integrated_v4_curated_peak_s2_run1/epoch_01_val/val_predictions.parquet", None)},  # lineage: epoch that fed the next version
     "L_v6": {"val": (ST / "integrated_v6_curated_peak_s2_mse_run1/epoch_01_val/val_predictions.parquet", None)},  # lineage: epoch that fed the next version
