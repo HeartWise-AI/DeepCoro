@@ -46,3 +46,5 @@ if rows:
     hw.stamp(fig, "DeepCORO-JEPA v22 | validation 4,647 studies | points only; CIs in results/epoch_scores"); fig.tight_layout()
     hw.save(fig, str(R / "v22_epochs"))
 print("\n".join(L))
+# all models, every epoch, side by side (Robert 2026-12-16): results/epochs_all_models.{md,png,pdf}, mirrored to Notion
+import subprocess; subprocess.run([sys.executable, str(Path(__file__).parent / "epochs_all.py")], check=False, stdout=subprocess.DEVNULL)
