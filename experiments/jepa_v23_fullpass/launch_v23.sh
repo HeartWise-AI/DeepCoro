@@ -1,6 +1,6 @@
 #!/bin/bash
 # v23 launcher (prereg_v23). Usage: launch_v23.sh DEVICE [SMOKE_STEPS]. REFUSES unless v23_prep/GO exists, v22 is no longer running,
-# integrated_v22_run1/epoch_09.pt exists and matches v23_prep/init_v23.sha256, DEVICE has >= MEM_GB+2 GB free, no v23 run is alive
+# integrated_v22_run1/epoch_03.pt exists and matches v23_prep/init_v23.sha256, DEVICE has >= MEM_GB+2 GB free, no v23 run is alive
 # and the run dir does not exist.
 set -euo pipefail
 cd /volume/DeepCoro/experiments/step3

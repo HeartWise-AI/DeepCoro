@@ -1,4 +1,4 @@
-# v23 pre-registration: v22 trained to convergence on the whole training set (DRAFT, not approved)
+# v23 pre-registration: v22 trained to convergence on the whole training set (APPROVED 2026-12-17 ~16:15 ET, with amendment B1)
 
 Written 2026-12-17 ~10:45 ET, before any v23 code ran and before v22 epoch 4 (the first v22 candidate) was scored.
 Direction approved by Robert Avram 2026-12-17 ~10:40 ET ("Yes ok") after this proposal: train from the EchoJEPA line on
@@ -78,3 +78,20 @@ sent and the Notion page "DeepCORO-JEPA: validation after every epoch, all model
   26,743 (62%). v23 adds 117,000 visits on top.
 - EchoJEPA ft ep15 (W&B 3w9j524o) splits vs DeepCoro: its train (20,023 studies) has 0 DeepCoro val/test studies; its val
   (4,297) contributes 4,104 of DeepCoro's 4,647 val studies; its test (4,219) is inside DeepCoro test (4,828).
+
+## Amendment B1 (2026-12-17 ~16:15 ET, before v22 epoch 4 was scored; approved by Robert)
+
+Robert, 2026-12-17 ~16:05 ET: "Maybe u restart after epoch 4 with 2 GPUs and larger [batch]". Proposal back (single GPU, because
+the trainer has no multi-GPU code and no second GPU is free): stop v22 after its epoch 4 is validated and scored, start v23 from
+v22 epoch 4, speed-test a larger study batch first. Robert, ~16:15 ET: "Ok" (verbatim in `v23_prep/GO`).
+
+- **Init:** `integrated_v22_run1/epoch_03.pt` (v22 epoch 4, 16,000 visits) instead of epoch_09.pt. sha256 recorded in
+  `v23_prep/init_v23.sha256` after v22 is stopped.
+- **v22:** stopped by PID after `EPOCH_SCORED 4`. v22 epochs 1-4 stay on record (descriptive). Its prereg section 3 selection and
+  epoch-7 futility are not applied (deviation, caused by this amendment). v23 section 5 governs selection, futility and release.
+- **Batch:** a short speed test on GPU 2 compares study_batch_size 2 (v22) with 4 (graph view budget scaled to 24). Larger is kept
+  only if >= 15% faster per study and fits in memory_gb + headroom. optimizer_studies stays 8, so the optimizer batch and learning
+  rates do not change.
+- Budget, schedule, data, seed, selection, futility and release otherwise as sections 3-5. Total from EchoJEPA: 16,000 + 117,000
+  visits. Expected end ~Dec 24 ET at v22 speed.
+- Two GPUs: not in this amendment. It needs multi-GPU trainer code and a free second GPU (GPU 0 holds another session's job).

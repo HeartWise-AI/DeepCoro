@@ -1,6 +1,6 @@
 {
  "name": "v23",
- "status": "DRAFT (needs v23_prep/GO)",
+ "status": "APPROVED (v23_prep/GO), amendment B1",
  "seed": 23,
  "cohort": "curated_v21",
  "selection_rule": "prereg_v23.md section 5",
@@ -48,7 +48,7 @@
   "head_lr": 0.0003,
   "layer_decay": 0.8,
   "warmup_steps": 200,
-  "checkpoint": "/volume/DeepCoro/experiments/step3/integrated_v22_run1/epoch_09.pt",
+  "checkpoint": "/volume/DeepCoro/experiments/step3/integrated_v22_run1/epoch_03.pt",
   "mask_manifest": "/volume/DeepCoro/experiments/step3/v22_prep/cache_ej_v4teacher/manifest.json",
   "patched_filter": true,
   "soft_fallback_tau": 0.15,

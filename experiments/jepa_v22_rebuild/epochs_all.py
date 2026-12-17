@@ -19,15 +19,16 @@ for f in ["val_selection_all_epochs.json", "val_selection_desc_epochs.json"]:
     for k, v in M.items():
         if k == "v19": ref = v; continue
         arm, e = k.split("_e"); models.setdefault(f"v21 {arm}", {})[int(e) + 1] = v
-for f in sorted((R / "epoch_scores").glob("V22_e*.json")):
-    M = json.load(open(f))["models"]; k = [m for m in M if m != "v19"][0]
-    models.setdefault("v22", {})[int(k.split("_e")[1]) + 1] = M[k]
+for tag in ("V22", "V23"):  # v23 = v22 epoch 4 continued (prereg_v23 amendment B1); its epochs are numbered 1-9 within v23
+    for f in sorted((R / "epoch_scores").glob(f"{tag}_e*.json")):
+        M = json.load(open(f))["models"]; k = [m for m in M if m != "v19"][0]
+        models.setdefault(tag.lower(), {})[int(k.split("_e")[1]) + 1] = M[k]
 HEAD = [("T1_macro_auroc17", "Sten. AUROC"), ("T2_r17_imaged", "Sten. % r"), ("T2_r_distal3_imaged", "Distal r"),
         ("cto_auroc_macro", "CTO AUROC"), ("calcif_auroc_macro", "Calcif. AUROC"), ("thrombus_auroc_macro", "Thromb. AUROC"),
         ("T6_occluded_auroc", "Occl. AUROC"), ("T3_ffr_auroc", "FFR AUROC"), ("T3_ffr_r", "FFR r"), ("T4_ifr_auroc", "iFR AUROC"), ("T4_ifr_r", "iFR r")]
 SEGS = [("dist_lad", "dist LAD"), ("dist_lcx", "dist LCx"), ("dist_rca", "dist RCA"), ("D1", "D1"), ("D2", "D2"), ("om1", "OM1"),
         ("om2", "OM2"), ("pda", "PDA"), ("posterolateral", "PL"), ("lvp", "LVP")]
-order = ["v21 NEW", "v21 CTL", "v21 DESC", "v22"]
+order = ["v21 NEW", "v21 CTL", "v21 DESC", "v22", "v23"]
 
 def table(cols):
     L = ["| Model | Epoch | " + " | ".join(c[1] for c in cols) + " |", "|" + "---|" * (len(cols) + 2),
@@ -50,7 +51,7 @@ hw.apply_style()
 P = [("T1_macro_auroc17", "Stenosis AUROC"), ("T2_r17_imaged", "Stenosis % correlation"), ("T2_r_distal3_imaged", "Distal segments correlation"),
      ("cto_auroc_macro", "CTO AUROC"), ("calcif_auroc_macro", "Calcification AUROC"), ("thrombus_auroc_macro", "Thrombus AUROC"),
      ("T3_ffr_auroc", "FFR AUROC (LAD)"), ("T4_ifr_auroc", "iFR AUROC (LAD)")]
-col = {"v22": hw.OURS, "v21 NEW": hw.TEAL, "v21 CTL": hw.SLATE, "v21 DESC": "#9aa5b1"}
+col = {"v23": "#7a1f2b", "v22": hw.OURS, "v21 NEW": hw.TEAL, "v21 CTL": hw.SLATE, "v21 DESC": "#9aa5b1"}
 fig, axes = plt.subplots(2, 4, figsize=(hw.WIDTHS["double"] * 1.5, 5.4))
 for i, (ax, (c, t)) in enumerate(zip(axes.flat, P)):
     for m in order:
