@@ -14,7 +14,9 @@ rose .833 -> .844 -> .847 (v19.2 .866). Part of the gap is plausibly training bu
 
 ## 2. Data (unchanged from v21/v22; no new dataset version)
 
-- Train: `cohorts/curated_v21` train, 39,034 studies / 22,809 patients / 201,593 videos. This already includes **4,139
+- Train: `cohorts/curated_v21` train, 39,034 rows / 22,809 patients / 201,593 videos = **26,743 unique studies** plus
+  7,467 post-PCI, 3,618 lesion and 1,543 pressure rows of the same studies (corrected 2026-12-17 11:15 ET; earlier text said
+  39,034 studies). This already includes **4,139
   studies from 2025** (Robert, 2026-12-15: all 2025 MHI studies into train/val by patient; temporal_test_2025_v1 retired).
   Correction to the 2026-12-17 chat proposal: there is no further pool of 2025 returning-patient studies to add; the
   returning-patient 2025 studies (529 train + 141 report-only) are already in train.
@@ -68,3 +70,11 @@ sent and the Notion page "DeepCORO-JEPA: validation after every epoch, all model
   checkpoint `integrated_v22_run1/epoch_09.pt`.
 - `launch_v23.sh DEVICE [SMOKE]`: refuses unless `v23_prep/GO` exists, v22 has finished (no live v22 process, `epoch_09.pt`
   present), the init checkpoint matches its recorded sha256, and the device has room.
+
+## 7. Coverage facts (measured 2026-12-17 11:15 ET, sampled_study_order.json of each run)
+
+- Each version v3-v21 saw ~9,500-10,200 unique studies per run. Across the v3 -> v19 chain (planned visits, 156,000), 22,080
+  unique studies were visited, i.e. ~98% of the 22,604 pre-2025 training studies. v22's 10-epoch plan visits 16,471 of the
+  26,743 (62%). v23 adds 117,000 visits on top.
+- EchoJEPA ft ep15 (W&B 3w9j524o) splits vs DeepCoro: its train (20,023 studies) has 0 DeepCoro val/test studies; its val
+  (4,297) contributes 4,104 of DeepCoro's 4,647 val studies; its test (4,219) is inside DeepCoro test (4,828).
