@@ -42,6 +42,9 @@ P = [("T1_macro_auroc17", "Stenosis macro AUROC"), ("T2_mae17_imaged", "Stenosis
      ("T2_r17_imaged", "Stenosis % Pearson r"), ("distal_auroc", "Distal LAD/LCx/RCA AUROC (mean)"),
      ("T2_r_distal3_imaged", "Distal LAD/LCx/RCA Pearson r"), ("cto_auroc_macro", "CTO macro AUROC"),
      ("thrombus_auroc_macro", "Thrombus macro AUROC"), ("calcif_auroc_macro", "Calcification macro AUROC")]
+# DeepCORO-CLIP (published model, deployed checkpoint) on the curated test set, HANDOFF 2026-11-15 v15 TEST table:
+# stenosis macro AUROC 17 seg .846, mean r 17 seg .333. Test-set values, drawn as reference lines only (v19.2 on the same test: .879 18-seg, r .543).
+CLIP = {"T1_macro_auroc17": .846, "T2_r17_imaged": .333}
 hw.apply_style()
 fig, axes = plt.subplots(2, 4, figsize=(hw.WIDTHS["double"] * 1.6, 6.0))
 for i, (ax, (k, t)) in enumerate(zip(axes.flat, P)):
@@ -56,10 +59,12 @@ for i, (ax, (k, t)) in enumerate(zip(axes.flat, P)):
     if v22:
         ax.plot([p[0] for p in v22], [get(m, k) for _, m in v22], "o-", color=hw.OURS, lw=2, ms=4.5, label="v22 (restart from EchoJEPA)")
     ax.axhline(get(L["v19"], k), color="k", ls=":", lw=.9, label="v19.2 (production)")
+    if k in CLIP:  # DeepCORO-CLIP deployed checkpoint, scored on OUR TEST set (3,194 studies); it has no read on this validation set
+        ax.axhline(CLIP[k], color="#8a8a8a", ls="--", lw=1, label="DeepCORO-CLIP (test set, 3,194 studies)")
     ax.set_xscale("log"); ax.set_xlim(3000, 200000); ax.set_title(t, fontsize=8.5); hw.panel_label(ax, "ABCDEFGH"[i])
     if i >= 4: ax.set_xlabel("Training study visits (log scale)")
-h, l = axes.flat[0].get_legend_handles_labels()
-fig.legend(h, l, loc="upper center", ncol=4, frameon=False, fontsize=8, bbox_to_anchor=(.5, 1.0))
+h, l = axes.flat[0].get_legend_handles_labels()  # panel A carries every series incl. CLIP
+fig.legend(h, l, loc="upper center", ncol=5, frameon=False, fontsize=8, bbox_to_anchor=(.5, 1.0))
 fig.suptitle("Validation metrics vs training exposure (same 4,647 validation studies)", y=1.05)
 hw.stamp(fig, "Lineage x counts visits from v3 on only (pre-v3 Runs 9-24 not counted); lesion heads start at v11. 4,000 visits = 1 v22 epoch")
 fig.tight_layout(); hw.save(fig, str(R / "scaling_curve"))
