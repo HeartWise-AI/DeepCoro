@@ -21,7 +21,7 @@ want = (V/"init_v23.sha256").read_text().split()[0] if (V/"init_v23.sha256").exi
 if want is None or hashlib.sha256(init.read_bytes()).hexdigest() != want: refuse("init checkpoint sha256 not recorded or differs (write v23_prep/init_v23.sha256 after v22 ends)")
 ov = dict(cfg["overrides"]); ov["device"] = dev
 if smoke: ov.update(epochs=1, steps_per_epoch=int(smoke), wandb=False)
-if batch: ov.update(study_batch_size=int(batch), graph_view_budget=6 * int(batch), memory_gb=max(ov["memory_gb"], 13 * int(batch)))  # amendment B1 speed test; optimizer_studies stays 8
+if batch: ov.update(study_batch_size=int(batch), graph_view_budget=6 * int(batch), memory_gb=min(44, max(ov["memory_gb"], 13 * int(batch))))  # amendment B1 speed test; optimizer_studies stays 8
 need = ov["memory_gb"] * 1024 + 2048
 free = int(subprocess.run(["nvidia-smi", "-i", dev.split(":")[1], "--query-gpu=memory.free", "--format=csv,noheader,nounits"], capture_output=True, text=True).stdout.strip())
 if free < need: refuse(f"{dev} has only {free} MiB free (needs {need})")

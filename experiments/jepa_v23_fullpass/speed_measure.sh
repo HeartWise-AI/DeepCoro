@@ -6,4 +6,4 @@ until [ "$(pos)" -ge 100 ] 2>/dev/null; do sleep 10; done; t0=$(date +%s); p0=$(
 until [ "$(pos)" -ge 400 ] 2>/dev/null; do m=$(nvidia-smi -i 2 --query-gpu=memory.used --format=csv,noheader,nounits); [ $m -gt $peak ] && peak=$m; sleep 10; done
 t1=$(date +%s); p1=$(pos)
 echo "bs=$B studies $p0->$p1 in $((t1-t0)) s: $(python3 -c "print(round(($t1-$t0)/($p1-$p0),3))") s/study; peak GPU2 $peak MiB; $(TZ=America/Toronto date '+%H:%M ET')" | tee $OUT
-PID=$(pgrep -f "integrated_v23_smoke_bs$B/source/train_integrated_resumable" | head -1); [ -n "$PID" ] && kill -TERM $PID; echo "stopped $PID" >> $OUT
+PID=$(nvidia-smi --query-compute-apps=gpu_uuid,pid --format=csv,noheader | grep "$(nvidia-smi -i 2 --query-gpu=uuid --format=csv,noheader)" | cut -d, -f2 | tr -d " " | head -1); [ -n "$PID" ] && kill -TERM $PID; echo "stopped $PID" >> $OUT
