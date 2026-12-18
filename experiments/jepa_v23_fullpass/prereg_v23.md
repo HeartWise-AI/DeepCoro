@@ -95,3 +95,12 @@ v22 epoch 4, speed-test a larger study batch first. Robert, ~16:15 ET: "Ok" (ver
 - Budget, schedule, data, seed, selection, futility and release otherwise as sections 3-5. Total from EchoJEPA: 16,000 + 117,000
   visits. Expected end ~Dec 24 ET at v22 speed.
 - Two GPUs: not in this amendment. It needs multi-GPU trainer code and a free second GPU (GPU 0 holds another session's job).
+
+### B1 speed test result and launch (2026-12-17 ET)
+- Study batch 2: 4.147 s/study (studies 100-400), peak 24.6 GB. Study batch 4: 3.947 s/study (studies 500-800), peak 39.3 GB.
+  Batch 4 is 4.8% faster, below the 15% bar, so v23 keeps study_batch_size 2 (identical recipe to v22).
+- v23 launched 2026-12-17 19:58 ET on cuda:2: step3/integrated_v23_run1, PID 1301515, W&B mhi_ai/deepcoro-segmentation/e71ce0e3,
+  init integrated_v22_run1/epoch_03.pt (sha256 6c38215e...40e8), 9 epochs x 13,000 visits, warm-up 200, cosine floor 0.1, seed 23.
+  Expected ~17.7 h per epoch (15 h train + 2.7 h validation): epoch 1 scored ~Dec 18 13:45 ET, end ~Dec 24 evening ET.
+- Speed-test notes: the smoke runs were stopped by PID; the batch-4 smoke was re-run directly after a monitoring mistake
+  (no effect on v23).

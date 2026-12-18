@@ -1,0 +1,2 @@
+bs=2 studies 100->400 in 1244 s: 4.147 s/study; peak GPU2 24636 MiB; 17:42 ET
+stopped 1078852
