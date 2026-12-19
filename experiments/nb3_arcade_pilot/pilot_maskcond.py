@@ -16,10 +16,11 @@ results): arms X = frame + atlas (maskcond/atlas.png, build_atlas.py: 9 ARCADE-t
 import base64, json, os, sys, time, concurrent.futures as cf, io, requests, numpy as np, pandas as pd
 from PIL import Image, ImageDraw
 H = "/volume/DeepCoro/experiments/nb3_arcade_pilot"; sys.path.insert(0, H); from segments25 import PAL, CATS, prompt_side, allowed_cats
-OUT = f"{H}/maskcond"; R = "/media/data1/datasets/DeepCoro_CLIP/arcade/syntax"
-ann = json.load(open(f"{R}/test/annotations/test.json")); IM = sorted(ann["images"], key=lambda i: i["id"]); IDX = list(range(50)); ims = IM[:50]
+SPLIT = os.environ.get("SPLIT", "test"); NI = int(os.environ.get("N", "50"))
+OUT = f"{H}/maskcond" + ("" if SPLIT == "test" else f"/{SPLIT}"); R = "/media/data1/datasets/DeepCoro_CLIP/arcade/syntax"
+ann = json.load(open(f"{R}/{SPLIT}/annotations/{SPLIT}.json")); IM = sorted(ann["images"], key=lambda i: i["id"]); IDX = list(range(NI)); ims = IM[:NI]
 AV = pd.read_csv(f"{H}/arcade_views_pred_jepa_all.csv").set_index(["split", "file_name"])
-V4 = np.load(f"{H}/seg_train/official_arcade/v4_raw26_test.npy")  # order = sorted by id, same as IM
+V4 = np.load(f"{H}/seg_train/official_arcade/v4_raw26_{SPLIT}.npy")  # order = sorted by id, same as IM
 KEY = open(os.path.expanduser("~/.nanobanana3_key")).read().strip()
 URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-nano-banana-3:generateContent"
 GUIDE = (" A SECOND image is attached: a draft segmentation of this same frame made by another model, in exactly the same colour code. "
@@ -41,12 +42,12 @@ def ref_for(side, view):
     return a, np.array(m)
 REFT = (" Two more images follow: a worked example from ANOTHER patient with the same injection side and a similar projection - an angiogram "
         "and its expert segmentation in exactly this colour code. Follow the same naming conventions and drawing style. Output only the map for the first image.")
-ATLAS = np.array(Image.open(f"{OUT}/atlas.png").convert("RGB"))
+ATLAS = np.array(Image.open(f"{H}/maskcond/atlas.png").convert("RGB"))
 ATT = (" The LAST image is an anatomy atlas, not the frame to segment: hand-annotated left and right coronary angiograms in standard "
        "projections (projection written on each panel), every segment painted in exactly this colour code with its SYNTAX number. Use it to "
        "name the segments of the first image for its projection. Output only the map for the first image.")
 def info(i):
-    r = AV.loc[("test", ims[i]["file_name"])]; view = None if r.view_class == "Other" else r.view_class
+    r = AV.loc[(SPLIT, ims[i]["file_name"])]; view = None if r.view_class == "Other" else r.view_class
     return r.side, view, (float(r.primary_angle), float(r.secondary_angle))
 def png(a):
     b = io.BytesIO(); Image.fromarray(a).save(b, format="PNG"); return base64.b64encode(b.getvalue()).decode()
@@ -58,7 +59,7 @@ def call(a):
     arm, i = a; stem = f"{OUT}/{arm}/{i:03d}"
     if os.path.exists(stem + ".png"): return
     side, view, ang = info(i); txt = prompt_side(side, "unknown", view, ang) + (GUIDE if "M" in arm else "") + (REFT if "A" in arm else "") + (ATT if "X" in arm else "")
-    im = np.array(Image.open(f"{R}/test/images/{ims[i]['file_name']}").convert("L").resize((512, 512)))
+    im = np.array(Image.open(f"{R}/{SPLIT}/images/{ims[i]['file_name']}").convert("L").resize((512, 512)))
     parts = [{"text": txt}, {"inline_data": {"mime_type": "image/png", "data": png(im)}}]
     if "M" in arm: parts.append({"inline_data": {"mime_type": "image/png", "data": png(maskimg(i))}})
     if "A" in arm:
@@ -97,7 +98,7 @@ if __name__ == "__main__":
         print("calls done", sum(os.path.exists(f"{OUT}/{a}/{i:03d}.png") for a in ARMS for i in IDX))
     else:
         rd = decoder(); BR = [9, 10, 15, 24, 16, 17, 20, 4, 21, 22, 23]; NAME = {c: n for c, n, _ in CATS}
-        AR = [a for a in ("P", "M", "A", "MA", "X", "MX") if os.path.isdir(f"{OUT}/{a}")]; D = {a: np.full((50, 26), np.nan) for a in AR + ["v4"]}
+        AR = [a for a in ("P", "M", "A", "MA", "X", "MX") if os.path.isdir(f"{OUT}/{a}")]; D = {a: np.full((NI, 26), np.nan) for a in AR + ["v4"]}
         for i in IDX:
             G = gt(i); side = info(i)[0]
             preds = {"v4": V4[i].astype(int)}
@@ -118,14 +119,15 @@ if __name__ == "__main__":
         allc = list(range(1, 26))
         for a in D: res[a] = {"macro_all": float(summ(D[a], allc)), "macro_branch": float(summ(D[a], BR)),
                              "per_class": {NAME[c]: (None if np.isnan(D[a][:, c]).all() else round(float(np.nanmean(D[a][:, c])), 3)) for c in allc}}
-        for arm in [a for a in AR if a != "P"]:
+        REF = "P" if "P" in AR else "v4"
+        for arm in [a for a in AR + ["v4"] if a != REF]:
           for nm, cols in (("branch", BR), ("all", allc)):
             bs = []
             for _ in range(2000):
-                s = rng.integers(0, 50, 50); bs.append(summ(D[arm][s], cols) - summ(D["P"][s], cols))
-            res[f"{arm}_minus_P_{nm}"] = [float(summ(D[arm], cols) - summ(D["P"], cols)), float(np.nanpercentile(bs, 2.5)), float(np.nanpercentile(bs, 97.5))]
+                s = rng.integers(0, NI, NI); bs.append(summ(D[arm][s], cols) - summ(D[REF][s], cols))
+            res[f"{arm}_minus_{REF}_{nm}"] = [float(summ(D[arm], cols) - summ(D[REF], cols)), float(np.nanpercentile(bs, 2.5)), float(np.nanpercentile(bs, 97.5))]
         json.dump(res, open(f"{OUT}/pilot_score.json", "w"), indent=1)
         for a in D: print(a, "macro all %.3f branch %.3f" % (res[a]["macro_all"], res[a]["macro_branch"]))
-        for arm in [a for a in AR if a != "P"]: print(arm, "-P branch", [round(x, 3) for x in res[f"{arm}_minus_P_branch"]], "all", [round(x, 3) for x in res[f"{arm}_minus_P_all"]])
+        for arm in [a for a in AR + ["v4"] if a != REF]: print(arm, "-", REF, "branch", [round(x, 3) for x in res[f"{arm}_minus_{REF}_branch"]], "all", [round(x, 3) for x in res[f"{arm}_minus_{REF}_all"]])
         print("class", AR + ["v4"])
         for c in NAME.values(): print(c, [res[a]["per_class"][c] for a in AR + ["v4"]])
