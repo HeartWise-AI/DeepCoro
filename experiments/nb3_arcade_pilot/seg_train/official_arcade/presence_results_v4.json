@@ -1,0 +1,10 @@
+{
+ "arm": "v4",
+ "val_oof_best": 0.4757175248141565,
+ "threshold": 0.89,
+ "test_fast": 0.4363250963039516,
+ "test_official": 0.4363250963039516,
+ "val_oof_auc_note": "pooled over classes",
+ "val_oof_auroc": 0.9763807560331054,
+ "test_auroc": 0.9733233019381476
+}
