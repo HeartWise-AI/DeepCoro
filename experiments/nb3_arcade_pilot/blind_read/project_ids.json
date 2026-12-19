@@ -1,0 +1,10 @@
+{
+ "dataset_id": "cmxuq30wg00ou0738bpz2c4zg",
+ "ontology_id": "cmxuq3occ4att072i54a6czez",
+ "project_id": "cmxuq3omy4aw0072ia5z90v7o",
+ "batches": {
+  "round1": "240e0df0-fbd6-11f1-b073-8512712d3ab8",
+  "round2": "2462e4b0-fbd6-11f1-8a1d-f51ecef1285e"
+ },
+ "mal": "ac37ce58-4fb6-0948-77dd-fc475f057684"
+}
