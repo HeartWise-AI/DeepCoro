@@ -14,7 +14,7 @@ D = Path("/media/data1/datasets/external_validations/DeepCoro/Stanford_FAME3_rev
 M5 = H.parent / "ffr_hillclimb_m5"
 MODELS = {"v16.1": M5 / "pred_v16_{s}.csv", "v19.2 (production)": H / "pred_v19_{s}.csv",
           "v21 control, epoch 2": H / "pred_ctl_e1_{s}.csv", "v21 new masks, epoch 1": H / "pred_new_e0_{s}.csv",
-          "v22 epoch 4": H2 / "pred_v22_e3_{s}.csv", "v23 epoch 1": H2 / "pred_v23_e0_{s}.csv", "v23 epoch 2": H2 / "pred_v23_e1_{s}.csv"}
+          "v22 epoch 4": H2 / "pred_v22_e3_{s}.csv", "v23 epoch 1": H2 / "pred_v23_e0_{s}.csv", "v23 epoch 2": H2 / "pred_v23_e1_{s}.csv", "v23 epoch 3": H2 / "pred_v23_e2_{s}.csv"}
 lab = pd.read_csv(D / "labels.csv")
 rng = np.random.default_rng(0)
 
@@ -51,7 +51,7 @@ for n, d in out["models"].items():
 (H2 / "fame_v23.md").write_text("\n".join(L) + "\n"); print("\n".join(L))
 
 hw.apply_style()
-cols = {"v16.1": hw.SLATE, "v19.2 (production)": hw.REF, "v21 control, epoch 2": hw.TEAL, "v21 new masks, epoch 1": "#9aa5b1", "v22 epoch 4": "#e8a0a0", "v23 epoch 1": "#c97b84", "v23 epoch 2": hw.OURS}
+cols = {"v16.1": hw.SLATE, "v19.2 (production)": hw.REF, "v21 control, epoch 2": hw.TEAL, "v21 new masks, epoch 1": "#9aa5b1", "v22 epoch 4": "#e8a0a0", "v23 epoch 1": "#c97b84", "v23 epoch 2": "#b05a68", "v23 epoch 3": hw.OURS}
 names = [n for n in MODELS if n in out["models"] and "left" in out["models"][n]]
 fig, axes = plt.subplots(1, len(names), figsize=(3.2 * len(names), 3.6), sharex=True, sharey=True)
 for ax, n, L_ in zip(np.atleast_1d(axes), names, "ABCDEF"):
@@ -63,5 +63,5 @@ for ax, n, L_ in zip(np.atleast_1d(axes), names, "ABCDEF"):
     ax.set_xlabel("Measured FFR"); hw.panel_label(ax, L_)
 np.atleast_1d(axes)[0].set_ylabel("Predicted FFR")
 fig.suptitle("Stanford FAME 3, 50 review cases (error-enriched, descriptive), left-coronary cines", y=1.03)
-hw.stamp(fig, "v21 locked, v22 epoch 4, v23 epochs 1-2 (not selected) | 2026-12-19 ET | no AUROC or calibration on an error-enriched set")
+hw.stamp(fig, "v21 locked, v22 epoch 4, v23 epochs 1-3 (not selected) | 2026-12-20 ET | no AUROC or calibration on an error-enriched set")
 fig.tight_layout(); hw.save(fig, str(H2 / "fame_v23"))
