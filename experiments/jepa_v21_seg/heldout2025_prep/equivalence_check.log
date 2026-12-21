@@ -1,0 +1,6 @@
+{"run": "integrated_v21_CTL_run1", "epoch": 1, "checkpoint_sha256": "3c9bb17ad997", "set": "val", "studies": 20, "patched_filter": false, "soft_fallback_tau": null}
+{"check": "val_equivalence", "studies": 20, "max_abs_diff_all_columns": 0.0}
+{"run": "integrated_v21_NEW_run1", "epoch": 0, "checkpoint_sha256": "ad70a2d4e709", "set": "val", "studies": 20, "patched_filter": true, "soft_fallback_tau": 0.15}
+{"check": "val_equivalence", "studies": 20, "max_abs_diff_all_columns": 0.0}
+{"run": "integrated_v19_occluded_v16e2_run1", "epoch": 2, "checkpoint_sha256": "c26894ec6eb7", "set": "val", "studies": 20, "patched_filter": true, "soft_fallback_tau": null}
+{"check": "val_equivalence", "studies": 20, "max_abs_diff_all_columns": 0.0}

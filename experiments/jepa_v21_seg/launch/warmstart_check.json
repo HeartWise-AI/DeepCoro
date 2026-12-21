@@ -1,0 +1,10 @@
+{
+ "out": "/volume/DeepCoro/experiments/step3/v21_prep/warmstart/v19e2_decoder_mixed_v2.pt",
+ "out_sha256": "d1cb03048a083d8bf07292894ffce002eeb8992846c33349cd43f9d40d68cd91",
+ "n_tensors": 506,
+ "changed_keys": 30,
+ "changed_keys_are_exactly_the_30_body_tensors": true,
+ "unchanged_body_tensors": [],
+ "same_key_set": true,
+ "pass": true
+}
