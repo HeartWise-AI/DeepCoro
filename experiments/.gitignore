@@ -1,0 +1,17 @@
+# Outputs (masks, features, checkpoints, figures, W&B) stay out of git.
+*.parquet
+*.npz
+*.pt
+*.png
+*.csv
+logs/
+frozen/
+ft_runs/
+sten_runs/
+arcade_*/
+pilot_masks/
+smoke*/
+feats_*/
+heads_out*/
+figs/
+wandb/
