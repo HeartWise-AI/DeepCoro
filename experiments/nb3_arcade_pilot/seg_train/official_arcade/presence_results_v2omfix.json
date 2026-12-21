@@ -1,0 +1,10 @@
+{
+ "arm": "v2omfix",
+ "val_oof_best": 0.4687692361286889,
+ "threshold": 0.88,
+ "test_fast": 0.41527831019750994,
+ "test_official": 0.41527831019751,
+ "val_oof_auc_note": "pooled over classes",
+ "val_oof_auroc": 0.9726923834440951,
+ "test_auroc": 0.9653056151847248
+}

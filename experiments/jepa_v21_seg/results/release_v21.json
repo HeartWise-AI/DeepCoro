@@ -1,0 +1,59 @@
+{
+ "rule": "Apply prereg_v21.md section 4 (release rule) to the one test read, as written, and print every target incl. losses.\nNEW is releasable iff (a) at least one of the 7 score metrics improves vs v19.2 with paired 95% CI > 0, (b) T1 paired lower\nbound > -.01, (c) no gate metric loses beyond per-model CI overlap. CTL and DESC get the same read-out (CTL is the control arm;\nDESC is descriptive only). Interpretation stated here, before the result is read: the two composite items (CTO AUPRC, calcification\nAUPRC = mean of macro and micro) have no paired CI of their own, so (a) is reported both ways: strict = both macro and micro CI > 0,\nlenient = either. T1 is checked on the 18-segment macro AUROC (GOAL.md T1) and on the 17-segment version used by the gate.\nUsage: release_v21.py results/test_read_v21.json results/release_v21.json",
+ "n_studies": 3194,
+ "n_patients": 2941,
+ "n_bootstrap": 2000,
+ "models": {
+  "NEW_lock": {
+   "a_improved_strict": [],
+   "a_improved_lenient": [],
+   "b_T1_lower": {
+    "T1_macro_auroc18": -0.0033,
+    "T1_macro_auroc17": 0.0002
+   },
+   "c_gate_overlap": {
+    "T1_macro_auroc17": true,
+    "T6_occluded_auroc": true,
+    "T6_occluded_auprc": true,
+    "thrombus_auprc_macro": true,
+    "thrombus_auprc_micro": true
+   },
+   "releasable_strict": false,
+   "releasable_lenient": false
+  },
+  "CTL_lock": {
+   "a_improved_strict": [],
+   "a_improved_lenient": [],
+   "b_T1_lower": {
+    "T1_macro_auroc18": -0.0027,
+    "T1_macro_auroc17": -0.0017
+   },
+   "c_gate_overlap": {
+    "T1_macro_auroc17": true,
+    "T6_occluded_auroc": true,
+    "T6_occluded_auprc": true,
+    "thrombus_auprc_macro": true,
+    "thrombus_auprc_micro": true
+   },
+   "releasable_strict": false,
+   "releasable_lenient": false
+  },
+  "DESC_lock": {
+   "a_improved_strict": [],
+   "a_improved_lenient": [],
+   "b_T1_lower": {
+    "T1_macro_auroc18": -0.0074,
+    "T1_macro_auroc17": -0.002
+   },
+   "c_gate_overlap": {
+    "T1_macro_auroc17": true,
+    "T6_occluded_auroc": true,
+    "T6_occluded_auprc": true,
+    "thrombus_auprc_macro": true,
+    "thrombus_auprc_micro": true
+   },
+   "releasable_strict": false,
+   "releasable_lenient": false
+  }
+ }
+}

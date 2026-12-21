@@ -1,0 +1,41 @@
+diff -u -x __pycache__ ../v4teacher_prep/src/integrated_model.py src/integrated_model.py
+--- ../v4teacher_prep/src/integrated_model.py	2026-12-15 00:17:57.949094297 +0000
++++ src/integrated_model.py	2026-12-15 04:59:06.572314954 +0000
+@@ -767,7 +767,12 @@
+                 if v18 and self.side_gating and not bool(side_allowed(group, sides[vi:vi+1])[0]):
+                     continue  # v18 A: pass-2 crops only on runs of the segment's side
+                 m = np.isin(labels[vi], SEGMENT_CLASSES[group])
+-                boxes = _tracked_boxes(m, tuple(raw.shape[-2:]), min_pixels, labels=labels[vi])  # v4teacher_prep patched filter
++                tau = getattr(self, "soft_fallback_tau", None)  # v21 step 6 F1 (None = unchanged behaviour)
++                if tau is not None:
++                    h, w = raw.shape[-2:]; rh, rw = m.shape[-2:]
++                    if m.sum() * (h * w / (rh * rw)) < min_pixels:  # argmax mask too small for a box in this view
++                        m = (prob[vi, :, list(SEGMENT_CLASSES[group]), :, :].sum(1) >= tau).cpu().numpy()
++                boxes = _tracked_boxes(m, tuple(raw.shape[-2:]), min_pixels, labels=labels[vi] if getattr(self, "patched_filter", True) else None)  # v4teacher_prep patched filter; v21: patched_filter=False = deployed filter
+                 if boxes is not None:
+                     candidates.append(CropSpec(vi, gi, torch.from_numpy(boxes).to(dev), float(m.sum())))
+             specs.extend(sorted(candidates, key=lambda s: -s.mass)[:crops_per_group])
+diff -u -x __pycache__ ../v4teacher_prep/src/launch_integrated_resumable.py src/launch_integrated_resumable.py
+--- ../v4teacher_prep/src/launch_integrated_resumable.py	2026-12-12 05:11:25.019476154 +0000
++++ src/launch_integrated_resumable.py	2026-12-15 04:59:06.573314950 +0000
+@@ -89,6 +89,7 @@
+                     segment_pooler=False, segment_pooler_trainable=False,
+                     report_align_teacher=None, report_align_weight=0.0, loader_timeout=180,
+                     timi_head=False, timi_weight=0.0, timi_labels=None, timi_slow_share=0.0,
++                    patched_filter=True, soft_fallback_tau=None,
+                     seed=args.seed, smoke=False, wandb=True)
+     config = {"schema": "deepcoro.resumable_joint_study.v1", "training": training,
+               "readability_root": str(readability), "cohort_manifest": str(cohort_path),
+diff -u -x __pycache__ ../v4teacher_prep/src/train_integrated_resumable.py src/train_integrated_resumable.py
+--- ../v4teacher_prep/src/train_integrated_resumable.py	2026-12-15 00:24:49.648085753 +0000
++++ src/train_integrated_resumable.py	2026-12-15 04:59:06.573314950 +0000
+@@ -314,6 +314,9 @@
+         model.enable_visibility_head()  # v18 C: per-segment visibility logit
+     if getattr(args, "occluded_head", False) and model.occluded_head is None:
+         model.enable_occluded_head()  # v19 A: per-segment occluded hurdle logit
++    # v21 (step3/v21_prep): crop-planning switches; defaults reproduce this src's previous behaviour (patched filter, no fallback)
++    model.patched_filter = bool(getattr(args, "patched_filter", True))
++    model.soft_fallback_tau = getattr(args, "soft_fallback_tau", None)
+     if getattr(args, "segment_pooler", False) and model.segment_pooler is None:
+         # segment_token_pooler_v1: zero-gated joint token pooler; C0 = frozen (trainable False), P = trainable
+         model.enable_segment_pooler(trainable=bool(getattr(args, "segment_pooler_trainable", False)))

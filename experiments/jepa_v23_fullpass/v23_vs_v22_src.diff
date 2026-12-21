@@ -1,0 +1,29 @@
+diff -ru /volume/DeepCoro/experiments/step3/v22_prep/src/launch_integrated_resumable.py /volume/DeepCoro/experiments/step3/v23_prep/src/launch_integrated_resumable.py
+--- /volume/DeepCoro/experiments/step3/v22_prep/src/launch_integrated_resumable.py	2026-12-16 15:34:23.997338535 +0000
++++ /volume/DeepCoro/experiments/step3/v23_prep/src/launch_integrated_resumable.py	2026-12-17 15:33:17.014378428 +0000
+@@ -90,7 +90,7 @@
+                     report_align_teacher=None, report_align_weight=0.0, loader_timeout=180,
+                     timi_head=False, timi_weight=0.0, timi_labels=None, timi_slow_share=0.0,
+                     patched_filter=True, soft_fallback_tau=None,
+-                    layer_decay=None, warmup_steps=0,  # v22 (defaults = previous behaviour)
++                    layer_decay=None, warmup_steps=0, cosine_floor=None,  # v22 (defaults = previous behaviour)
+                     seed=args.seed, smoke=False, wandb=True)
+     config = {"schema": "deepcoro.resumable_joint_study.v1", "training": training,
+               "readability_root": str(readability), "cohort_manifest": str(cohort_path),
+diff -ru /volume/DeepCoro/experiments/step3/v22_prep/src/train_integrated_resumable.py /volume/DeepCoro/experiments/step3/v23_prep/src/train_integrated_resumable.py
+--- /volume/DeepCoro/experiments/step3/v22_prep/src/train_integrated_resumable.py	2026-12-16 15:34:10.626389424 +0000
++++ /volume/DeepCoro/experiments/step3/v23_prep/src/train_integrated_resumable.py	2026-12-17 15:33:17.013378432 +0000
+@@ -424,6 +424,13 @@
+                 if getattr(args, "warmup_steps", 0):  # v22: all groups warm up linearly over the first warmup_steps optimizer updates
+                     accumulator.update_offset = progress["optimizer_updates_total"]
+                     accumulator.lr_schedule = lambda u, w=int(args.warmup_steps): min(1.0, (u + 1) / w)
++                    if getattr(args, "cosine_floor", None) is not None:  # v23: warm-up, then cosine decay to cosine_floor x peak at the last update
++                        import math
++                        total = max(1, (args.epochs*args.steps_per_epoch)//args.optimizer_studies)
++                        def _sched(u, w=int(args.warmup_steps), T=total, f=float(args.cosine_floor)):
++                            if u < w: return (u + 1) / w
++                            t = min(1.0, (u - w) / max(1, T - w)); return f + (1 - f) * 0.5 * (1 + math.cos(math.pi * t))
++                        accumulator.lr_schedule = _sched
+ 
+                 def sync_accumulator():
+                     nonlocal local_records, local_updates

@@ -1,0 +1,28 @@
+  self.gen = func(*args, **kwds)
+{
+ "run": "integrated_v21_CTL_run1",
+ "epoch": 1,
+ "studies": 20,
+ "patched_filter": false,
+ "soft_fallback_tau": null,
+ "max_abs_diff_sev": 0.0,
+ "max_abs_diff_bin": 0.0,
+ "median_abs_diff_sev": 0.0
+}
+  self.gen = func(*args, **kwds)
+{
+ "run": "integrated_v21_NEW_run1",
+ "epoch": 0,
+ "studies": 20,
+ "patched_filter": true,
+ "soft_fallback_tau": 0.15,
+ "max_abs_diff_sev": 0.0,
+ "max_abs_diff_bin": 0.0,
+ "median_abs_diff_sev": 0.0
+}
+ "patched_filter": false,
+ "soft_fallback_tau": null,
+ "max_abs_diff_sev": 0.0,
+ "max_abs_diff_bin": 0.0,
+ "median_abs_diff_sev": 0.0
+}
