@@ -1,6 +1,6 @@
-# v25 pre-registration (DRAFT, 2026-12-21 ET): train on the diagnostic runs chosen by the v2 phase model
+# v25 pre-registration (plan approved 2026-12-22 ET; not launched): train on the diagnostic runs chosen by the v2 phase model
 
-Status: DRAFT. Nothing launched. Launch needs Robert's OK on this file (written verbatim to `step3/v25_prep/GO`). Only Robert amends it.
+Status: plan approved by Robert 2026-12-22 (section 9). Nothing launched. Launch still needs Robert's OK on this file (written verbatim to `step3/v25_prep/GO`). Only Robert amends it.
 
 ## 1. Hypothesis
 v3-v23 chose videos with the production classifier (stent / contrast / side flags plus a "nothing after a stent" cascade). Against the cath reports that
@@ -11,17 +11,17 @@ stenosis %, distal and branch segments and LAD physiology without losing any gat
 ## 2. One change: the video selection
 | | DIAG | CTL |
 |---|---|---|
-| Cohort | `cohorts/curated_v25` | `cohorts/curated_v21` |
+| Cohort | `cohorts/curated_v25_split21` | `cohorts/curated_v21` |
 | Init | v23 checkpoint selected by prereg_v23 section 5 | same file, same sha256 |
 | Recipe | v23 overrides (cosine to 10%, warm-up 200, study batch 2, mask cache, losses) | same |
 | Budget, seed | 4 epochs x 13,000 visits, seed 25 | same |
 Post-PCI rows (7,467) are identical in both arms and stay a separate 20% stream.
-2025 split (OPEN, Robert decides): the V2 file gives new 2025 patients a random 70/15/15 split; v21-v23 used Robert's 2026-12-15 rule (all 2025 in train / val).
+2025 split (DECIDED: option B, Robert, 2026-12-22 ET, "Yes please" to keeping v23's training / validation split): the V2 file gives new 2025 patients a random 70/15/15 split; v21-v23 used Robert's 2026-12-15 rule (all 2025 in train / val).
 559 of v23's 2025 training studies are "test" in the file and 551 are "val", so they can never serve as a test set for v23 or its descendants.
 Option A `curated_v25`: file Split as is. Option B `curated_v25_split21` (recommended): 2025 studies keep the curated_v21 assignment, so only the videos change.
 Both keep v23's validation and 2017-2024 test studies.
-Known deviations from "one change", reported with every result: DIAG also has studies that had no usable run before, and lacks studies whose V2-file
-split is val / test (numbers in curated_v25/README.md). The init has already trained on the latter.
+Known deviations from "one change", reported with every result: DIAG also has studies that had no usable run before, and lacks studies with no run left under the new rule
+or whose patient is reserved (numbers in curated_v25_split21/README.md). The init has already trained on most of the latter.
 
 ## 3. Step 0, no training (runs first, about 6 GPU-hours)
 The selected v23 checkpoint is run on two kinds of validation bags: v23's original bags and the v2-selected bags. Same studies, labels and scoring
@@ -44,7 +44,7 @@ and the separate Stanford FAME 3 row (descriptive).
 - Release: prereg_v21 section 4 rule vs v19.2, unchanged. Test set: read once, for one locked checkpoint, only with Robert's OK.
 
 ## 6. Compute (one GPU, arms one after the other; from v23's measured 15 h training + 2.7 h validation per 13,000-visit epoch)
-@@COMPUTE@@
+Per arm: 4 x 17.7 h = 71 GPU-hours. Both arms: 142 GPU-hours, about 6 days on one GPU, plus step 0 (6 h). End date: set at launch (launch + 6.2 days).
 
 ## 7. Data and deployment
 - Label check before launch: 50 runs that production calls stented and v2 calls diagnostic (25,679 such runs in 2017-2024; stratified by year and position in the study), reviewed by a reader. Robert decides on the upload.
@@ -53,3 +53,12 @@ and the separate Stanford FAME 3 row (descriptive).
 
 ## 8. Relation to v24
 v24 (better branch masks: segmentation teacher v5, decoder) is a different change and is not mixed into v25. If both help, combining them is a later version.
+
+## 9. Amendment A1 (2026-12-22 ET; approved by Robert before any v24 or v25 fit)
+Robert: "can we run 24 and 25 in parallel from the same checkpoint?" and, to the three-run plan, "I approve it. Go."
+- Three arms from the same v23 checkpoint (prereg_v23 selection), same budget (4 x 13,000 visits) and seed 25: DIAG (= v25), V24 (`../jepa_v24_decoder/prereg_v24.md`) and one shared CTL.
+- CTL serves both comparisons. v25 minus CTL: as in section 5, on the v2-selected bags. v24 minus CTL: on the original bags. CTL's epoch is picked separately on each kind of bag.
+- The two comparisons test different hypotheses; both are always reported, whatever the result, and no arm is dropped because another one looks better.
+- V24 and DIAG are not compared head to head as a claim (two things differ). Combining them is a later version.
+- Compute: 3 x 71 = 213 GPU-hours (3 days on three GPUs, 6 on two), plus step 0 (6 h) and the v24 decoder (about 2 h).
+- Label check: Robert's Labelbox answers are accepted as the reader's (AI-assisted, 2026-12-22 "It can be trusted"); 27 of 50 in, all diagnostic.
