@@ -17,3 +17,4 @@
 {"id": "v24", "parent": "v23", "idea": "new masks and decoder", "kind": "safe", "status": "plan", "plan": "jepa_v24_decoder/prereg_v24.md"}
 {"id": "v25", "parent": "v23", "idea": "videos chosen by the new view classifier", "kind": "safe", "status": "plan", "plan": "jepa_v25_diagbags/prereg_v25.md"}
 {"id": "control", "parent": "v23", "idea": "same training, nothing new", "kind": "safe", "status": "plan", "plan": "jepa_v25_diagbags/prereg_v25.md"}
+{"id": "v19.2+network-masks", "parent": "v19.2", "idea": "segmentation network places the crops, no training", "kind": "audit", "status": "stop", "plan": "../jepa_v24_decoder/direct_masks/prereg_direct_masks.md", "val": "0.534", "diff": "-0.003 [-0.009, 0.003]", "why": "branches -0.009 [-0.021, 0.003]; iFR value and occlusion worse; no training, so a gain after training is not ruled out", "evidence": "../jepa_v24_decoder/direct_masks/result.json"}

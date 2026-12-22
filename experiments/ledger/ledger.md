@@ -19,3 +19,4 @@
 | v24 | v23 | new masks and decoder | safe | plan |  |  |  |  |  |  |  |
 | v25 | v23 | videos chosen by the new view classifier | safe | plan |  |  |  |  |  |  |  |
 | control | v23 | same training, nothing new | safe | plan |  |  |  |  |  |  |  |
+| v19.2+network-masks | v19.2 | segmentation network places the crops, no training | audit | stop | 0.534 |  |  |  | -0.003 [-0.009, 0.003] | branches -0.009 [-0.021, 0.003]; iFR value and occlusion worse; no training, so a gain after training is not ruled out | ../jepa_v24_decoder/direct_masks/result.json |

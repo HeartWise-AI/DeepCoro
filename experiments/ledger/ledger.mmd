@@ -18,6 +18,7 @@ N15["v23<br/>rebuild, 9 full passes over the data<br/>val 0.502"]:::run
 N16["v24<br/>new masks and decoder<br/>plan"]
 N17["v25<br/>videos chosen by the new view classifier<br/>plan"]
 N18["control<br/>same training, nothing new<br/>plan"]
+N19["v19.2+network-masks<br/>segmentation network places the crops, no training<br/>val 0.534"]:::stop
 N0 --> N1
 N1 --> N2
 N1 --> N3
@@ -36,6 +37,7 @@ N14 --> N15
 N15 --> N16
 N15 --> N17
 N15 --> N18
+N9 --> N19
 classDef go fill:#b7e1b0,color:#111
 classDef same fill:#fff3a0,color:#111
 classDef stop fill:#f4a6a6,color:#111

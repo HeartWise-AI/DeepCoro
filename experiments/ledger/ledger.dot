@@ -21,6 +21,7 @@ N15 [label="v23\nrebuild, 9 full passes over the data\nval 0.502", fillcolor="#b
 N16 [label="v24\nnew masks and decoder\nplan", fillcolor="#eeeeee", color="#757575"];
 N17 [label="v25\nvideos chosen by the new view classifier\nplan", fillcolor="#eeeeee", color="#757575"];
 N18 [label="control\nsame training, nothing new\nplan", fillcolor="#eeeeee", color="#757575"];
+N19 [label="v19.2+network-masks\nsegmentation network places the crops, no training\nval 0.534", fillcolor="#f4a6a6", color="#c62828"];
 N0 -> N1;
 N1 -> N2;
 N1 -> N3;
@@ -39,4 +40,5 @@ N14 -> N15;
 N15 -> N16;
 N15 -> N17;
 N15 -> N18;
+N9 -> N19;
 }
