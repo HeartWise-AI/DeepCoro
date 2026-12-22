@@ -61,4 +61,8 @@ Robert: "can we run 24 and 25 in parallel from the same checkpoint?" and, to the
 - The two comparisons test different hypotheses; both are always reported, whatever the result, and no arm is dropped because another one looks better.
 - V24 and DIAG are not compared head to head as a claim (two things differ). Combining them is a later version.
 - Compute: 3 x 71 = 213 GPU-hours (3 days on three GPUs, 6 on two), plus step 0 (6 h) and the v24 decoder (about 2 h).
-- Label check: Robert's Labelbox answers are accepted as the reader's (AI-assisted, 2026-12-22 "It can be trusted"); 27 of 50 in, all diagnostic.
+- Label check DONE (2026-12-22 ET; AI-assisted answers, trusted by Robert, "It can be trusted"): 50 of 50 runs read as diagnostic (exact 95% CI 93-100%). Artery: 29 left, 20 right, 1 unsure;
+  the 49 with an answer all match classifier 2.0.0.
+- Runs after stenting (the reader could not judge this): checked against the procedure data. 11 of 50 had a PCI reported on the same artery, all 11 filmed before the first device run on it.
+  The other 39 have no PCI reported on that artery. None was filmed at or after a device run on the same artery.
+- Weak spots, kept as is: 1 run has an unengaged catheter and no coronary filling (2%, exact 95% CI 0-11%); 6 are grainy, so a thin wire could be missed (none of the 6 has a PCI reported on that artery).
