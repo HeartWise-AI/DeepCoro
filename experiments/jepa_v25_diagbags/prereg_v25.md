@@ -20,6 +20,12 @@ Post-PCI rows (7,467) are identical in both arms and stay a separate 20% stream.
 559 of v23's 2025 training studies are "test" in the file and 551 are "val", so they can never serve as a test set for v23 or its descendants.
 Option A `curated_v25`: file Split as is. Option B `curated_v25_split21` (recommended): 2025 studies keep the curated_v21 assignment, so only the videos change.
 Both keep v23's validation and 2017-2024 test studies.
+
+**Split, settled (2026-12-22 18:21 ET; Robert's decision, relayed by session 229_DEEPCORO_VIEWCLASSIFIER, and consistent with the 2026-12-22 decision above):**
+- 2025 studies keep the train / val assignment v23 used (`curated_v21`). The V2 archive file's `Split` column is not used for 2025.
+- Test: only the original 2017-2024 test set. No 2025 study is used for testing.
+- Checked on `curated_v25_split21` (study lists only, no test result read): 27,832 train and 4,526 val studies, no overlap; 0 v25 train studies in v23's val and 0 v25 val studies in v23's train; the 3,321 test studies are all from 2017-2024 and none is in v25 train or val.
+- This settles the split only. Launching v25, reading the test set and changing the v23 plan each still need Robert's own OK.
 Known deviations from "one change", reported with every result: DIAG also has studies that had no usable run before, and lacks studies with no run left under the new rule
 or whose patient is reserved (numbers in curated_v25_split21/README.md). The init has already trained on most of the latter.
 
