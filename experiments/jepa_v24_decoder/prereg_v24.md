@@ -1,5 +1,7 @@
 # v24 pre-registration (2026-12-22 ET): better segment masks inside DeepCORO
 
+> **ON HOLD, Robert 2026-12-22 (18:20 ET recorded):** test 1 did not meet its rule (r .537 to .534). Do not launch without a new go-ahead.
+
 Status: plan approved by Robert 2026-12-22 ("I approve it. Go.", three-run plan). Not launched; launch needs Robert's final OK (`step3/v24v25_prep/GO`). Only Robert amends it.
 Replaces prereg_v24_DRAFT.md. Changes from the draft: no larger frame extraction (decoder screen, Robert 2026-12-22); teacher v4 or v5 decided by the teacher swap test, not on ARCADE TEST;
 decoder gate on ARCADE VAL, so ARCADE TEST stays unread; shared control and seed 25 with v25.
