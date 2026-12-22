@@ -15,7 +15,7 @@
 | v21 control | v19.2 | same training, old masks | safe | stop |  | 0.542 | 0.531-0.554 | 3194 | -0.001 [-0.005, 0.004] | r -.001 n.s. | ../jepa_v21_seg/results/test_read_v21.json |
 | readers | v19.2 | how well do cardiologists agree with the report? | audit | run |  |  |  |  |  |  | /volume/DeepCoro/experiments/step3/reader_study_v1/README.md 34 of 2,000 reads on 2026-12-22 |
 | v22 | v19.2 | rebuild from EchoJEPA with fresh heads | wild | same | 0.486 |  |  |  | -0.051 [-0.059, -0.044] | stopped after 4 epochs, continued as v23 | ../jepa_v22_rebuild/results/epoch_scores/V22_e3.json |
-| v23 | v22 | rebuild, 9 full passes over the data | wild | run | 0.502 |  |  |  | -0.035 [-0.043, -0.027] |  | ../jepa_v22_rebuild/results/epoch_scores/V23_e4.json (epoch 5 of 9) |
+| v23 | v22 | rebuild, 9 full passes over the data | wild | run | 0.502 |  |  |  | -0.035 [-0.043, -0.027] | epochs 1-6 all behind production; epoch 3 still best; epoch 6 fails the gate | ../jepa_v22_rebuild/results/epoch_scores/V23_e4.json (epoch 5 of 9) |
 | v24 | v23 | new masks and decoder | safe | plan |  |  |  |  |  | on hold (Robert, 2026-12-22): better masks alone did not improve v19.2; needs a new go-ahead |  |
 | v25 | v23 | videos chosen by the new view classifier | safe | plan |  |  |  |  |  |  |  |
 | control | v23 | same training, nothing new | safe | plan |  |  |  |  |  |  |  |
