@@ -5,14 +5,14 @@ import ctypes; ctypes.CDLL(None).prctl(41, 1, 0, 0, 0)
 import argparse, json, sys
 from pathlib import Path
 from types import SimpleNamespace
-p = argparse.ArgumentParser(); [p.add_argument(x) for x in ("run", "ckpt", "bags", "sides", "out", "dev")]; p.add_argument("--limit", type=int); p.add_argument("--check"); a = p.parse_args()
+p = argparse.ArgumentParser(); [p.add_argument(x) for x in ("run", "ckpt", "bags", "sides", "out", "dev")]; p.add_argument("--limit", type=int); p.add_argument("--check"); p.add_argument("--memory-gb", type=float, default=18); a = p.parse_args()
 SRC = Path(a.run) / "source"; sys.path[:0] = [str(SRC)]
 import numpy as np, pandas as pd, torch
 import train_integrated_resumable as T
 from experiment_protocol import file_sha256
 def main():
     cfg = json.loads((Path(a.run) / "run_config.json").read_text()); args = SimpleNamespace(**cfg["training"])
-    args.device, args.checkpoint, args.side_source, args.wandb, args.memory_gb = a.dev, a.ckpt, a.sides, False, 12
+    args.device, args.checkpoint, args.side_source, args.wandb, args.memory_gb = a.dev, a.ckpt, a.sides, False, a.memory_gb
     val = pd.read_parquet("/volume/DeepCoro/experiments/cohorts/curated_v21/val_studies.parquet"); bags = {str(r["StudyInstanceUID"]): r["FileNames"] for r in json.loads(Path(a.bags).read_text())["studies"]}
     extra = set(bags) - set(val.uid.astype(str)); assert not extra, f"{len(extra)} studies outside validation: refused"
     rows = val[val.uid.astype(str).isin(bags)].copy(); rows["files"] = rows.uid.astype(str).map(bags); rows = rows.reset_index(drop=True)
