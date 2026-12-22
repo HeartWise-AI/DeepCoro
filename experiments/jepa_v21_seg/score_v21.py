@@ -141,11 +141,13 @@ def cont(x, y):
 
 
 # ---------------- cohort ----------------
-def build(split, names):
+def build(split, names, common_bags=None):
     labels = B.read_labels(B.DEFAULT_LABELS); canon = B.load_canonical_cohort(*CANON)
     frozen = json.load(open(BAGS[split]))["studies"]
     expected = [str(r["StudyInstanceUID"]) for r in frozen if str(r["StudyInstanceUID"]) in canon.index
                 and canon.loc[str(r["StudyInstanceUID"]), f"eligible_corrected_{split}"]]
+    if common_bags:  # v25: score every model on the studies that also have a bag in this file (same studies, same imaged / CABG accounting)
+        keep = {str(r["StudyInstanceUID"]) for r in json.load(open(common_bags))["studies"]}; expected = [u for u in expected if u in keep]
     preds, paths = {}, {}
     for n in names:
         preds[n], paths[n] = load_model(n, split)
@@ -241,10 +243,10 @@ def metrics(C, n, idx, prow):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--split", required=True, choices=["val", "test"]); ap.add_argument("--out", required=True)
-    ap.add_argument("--boot", type=int, default=2000); ap.add_argument("--test-ok", action="store_true"); ap.add_argument("models", nargs="+")
+    ap.add_argument("--boot", type=int, default=2000); ap.add_argument("--common-bags", help="restrict the cohort to studies present in this bags json"); ap.add_argument("--test-ok", action="store_true"); ap.add_argument("models", nargs="+")
     a = ap.parse_args()
     if a.split == "test" and not a.test_ok: sys.exit("test read requires --test-ok (locked models only)")
-    t0 = time.time(); C = build(a.split, a.models); n = len(C["uids"])
+    t0 = time.time(); C = build(a.split, a.models, a.common_bags); n = len(C["uids"])
     rows_of = {}
     for i, r in enumerate(C["pl"].row.to_numpy()): rows_of.setdefault(r, []).append(i)
     full = np.arange(n); pt = {m: metrics(C, m, full, C["pl"]) for m in a.models}
