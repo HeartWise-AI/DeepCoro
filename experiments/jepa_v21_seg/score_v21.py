@@ -25,8 +25,8 @@ from scipy.stats import rankdata
 E = Path("/volume/DeepCoro/experiments"); ST = E / "step3"; LES = E / "lesions_v1"
 sys.path[:0] = [str(ST), str(ST / "v17_prep"), str(ST / "occlusion_template_v1"), str(LES)]
 import benchmark_study as B, imaged_mask, common as OT, score_lesions as SL
+import labels_2017_2024 as L1724  # 2017-2024 label rows; the original parquet was deleted 2026-12-21
 
-META = "/media/data1/datasets/DeepCoro/2b_CathReport_HEMO_MHI_MERGED_2017-2024_VIDEO_LEVEL_with_status_and_split.parquet"
 CANON = (E / "cohorts/canonical_v1.parquet", "dae79cfa55bccc143f2cd136fec894ba02ad6793c3f15a46cf43d4823b16e648")
 BAGS = {"test": ST / "curated_test_bags_v1/bags.json", "val": E / "cohorts/curated_v17/val_bags.json"}
 SEGS = list(B.STENOSIS_SEGMENTS); S17 = [g for g in SEGS if g != "lvp"]
@@ -157,7 +157,7 @@ def build(split, names):
     pid = c.drop_duplicates("uid").set_index("uid").patient_id_anon.astype(str).reindex(uids).to_numpy()
     img = imaged_mask.build(bags=str(BAGS[split])).reindex(uids)[S17].fillna(True).astype(bool).to_numpy()
     # CABG (occluded_test rule on the bag videos)
-    m = pd.read_parquet(META, columns=["FileName", "StudyInstanceUID", "CABG", "PONTAGES", "main_structure_name"])
+    m = L1724.read(["FileName", "StudyInstanceUID", "CABG", "PONTAGES", "main_structure_name"])
     m = m[m.FileName.astype(str).str.len() > 0]; mf = m.drop_duplicates("FileName").set_index("FileName")
     graft = set(m.loc[m.main_structure_name.eq("Graft"), "StudyInstanceUID"])
     ex = pd.DataFrame([(str(s["StudyInstanceUID"]), f) for s in frozen for f in s["FileNames"]], columns=["uid", "FileName"]).join(
