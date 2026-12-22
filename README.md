@@ -148,3 +148,14 @@ Labrecque Langlais, E., Corbin, D., Tastet, O., Hayek, A., Doolub, G., Mrad, S.,
   year={2023}
 }
 ```
+
+## Data safety
+
+This repository is public. DICOM files, patient-level results and partner data stay on the NAS; only summary results go here.
+`scripts/data_guard.py` checks every commit of a pull request for them. To run the same check before each commit, once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+The check cannot recognise patient-level data drawn in a figure, so look at every figure before committing it.
