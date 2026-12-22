@@ -1,0 +1,42 @@
+flowchart TB
+N0["v4<br/>curated videos, frames at peak filling<br/>test 0.500"]:::go
+N1["v6<br/>squared-error loss on % narrowing<br/>test 0.536"]:::go
+N2["v12<br/>FFR/iFR trained with narrowing<br/>test 0.543"]:::same
+N3["v13<br/>one model for narrowing, lesions, FFR (via v8, v9, v11)<br/>test 0.547"]:::go
+N4["crops<br/>does the zoomed-in second look matter?<br/>go"]:::go
+N5["v15<br/>post-stent and dominance outputs<br/>test 0.531"]:::go
+N6["v16<br/>copy the average of 3 earlier models<br/>test 0.543"]:::go
+N7["v17<br/>repair 15% missing branch labels<br/>test 0.546"]:::same
+N8["v18<br/>left/right-aware attention<br/>stop"]:::stop
+N9["v19.2<br/>100% occluded output<br/>test 0.543"]:::go
+N10["v20<br/>copy the average of v16, v17, v19<br/>test 0.543"]:::same
+N11["v21 masks<br/>new segmentation teacher<br/>test 0.545"]:::stop
+N12["v21 control<br/>same training, old masks<br/>test 0.542"]:::stop
+N13["readers<br/>how well do cardiologists agree with the report?<br/>run"]:::run
+N14["v22<br/>rebuild from EchoJEPA with fresh heads<br/>val 0.486"]:::same
+N15["v23<br/>rebuild, 9 full passes over the data<br/>val 0.502"]:::run
+N16["v24<br/>new masks and decoder<br/>plan"]
+N17["v25<br/>videos chosen by the new view classifier<br/>plan"]
+N18["control<br/>same training, nothing new<br/>plan"]
+N0 --> N1
+N1 --> N2
+N1 --> N3
+N3 --> N4
+N3 --> N5
+N5 --> N6
+N6 --> N7
+N7 --> N8
+N6 --> N9
+N9 --> N10
+N9 --> N11
+N9 --> N12
+N9 --> N13
+N9 --> N14
+N14 --> N15
+N15 --> N16
+N15 --> N17
+N15 --> N18
+classDef go fill:#b7e1b0,color:#111
+classDef same fill:#fff3a0,color:#111
+classDef stop fill:#f4a6a6,color:#111
+classDef run fill:#bcd7f5,color:#111
