@@ -9,3 +9,8 @@ models/
 *.pt
 *.pth
 *.safetensors
+
+# Patient data never goes in this public repository (see scripts/data_guard.py)
+*.dcm
+*.dicom
+*.parquet
