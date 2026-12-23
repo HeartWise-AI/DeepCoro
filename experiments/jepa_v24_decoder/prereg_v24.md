@@ -1,6 +1,7 @@
 # v24 pre-registration (2026-12-22 ET): better segment masks inside DeepCORO
 
 > **OFF HOLD, Robert 2026-12-22 (~22:20 ET):** "The full mask training (v24) is off hold. I want to run it" and "If the plan leaves nothing for me to choose, start it as soon as a GPU has room." Covers V24 and its control CTL (about 142 GPU-h), not v25. Conditions: do not stop or slow v23 or anyone's job, GPU 0 untouched, test set unread. (It was on hold from 18:20 ET after test 1, r .537 to .534.)
+> Start confirmed, Robert 2026-12-23: wait for v23 to finish, as in section 2 (starting early from epoch 3 was offered and declined).
 > Order: V24 first, then CTL. Teacher: names40_A3 (names test B), or the 80-frame network if it meets prereg_names80.md before the decoder is taught.
 
 Status: plan approved by Robert 2026-12-22 ("I approve it. Go.", three-run plan). Not launched; launch needs Robert's final OK (`step3/v24v25_prep/GO`). Only Robert amends it.
