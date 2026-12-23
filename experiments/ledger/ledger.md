@@ -16,7 +16,7 @@
 | readers | v19.2 | how well do cardiologists agree with the report? | audit | run |  |  |  |  |  |  | /volume/DeepCoro/experiments/step3/reader_study_v1/README.md 34 of 2,000 reads on 2026-12-22 |
 | v22 | v19.2 | rebuild from EchoJEPA with fresh heads | wild | same | 0.486 |  |  |  | -0.051 [-0.059, -0.044] | stopped after 4 epochs, continued as v23 | ../jepa_v22_rebuild/results/epoch_scores/V22_e3.json |
 | v23 | v22 | rebuild, 9 full passes over the data | wild | run | 0.502 |  |  |  | -0.035 [-0.043, -0.027] | epochs 1-6 all behind production; epoch 3 still best; epoch 6 fails the gate | ../jepa_v22_rebuild/results/epoch_scores/V23_e4.json (epoch 5 of 9) |
-| v24 | v23 | new masks and decoder | safe | plan |  |  |  |  |  | on hold (Robert, 2026-12-22): better masks alone did not improve v19.2; needs a new go-ahead |  |
+| v24 | v23 | new masks and decoder | safe | plan |  |  |  |  |  | off hold (Robert, 2026-12-22 evening): starts from v23's selected epoch once v23 ends and a GPU has room; its control follows |  |
 | v25 | v23 | videos chosen by the new view classifier | safe | plan |  |  |  |  |  |  |  |
 | control | v23 | same training, nothing new | safe | plan |  |  |  |  |  |  |  |
 | v19.2+network-masks | v19.2 | segmentation network places the crops, no training | audit | stop | 0.534 |  |  |  | -0.003 [-0.009, 0.003] | branches -0.009 [-0.021, 0.003]; iFR value and occlusion worse; no training, so a gain after training is not ruled out | ../jepa_v24_decoder/direct_masks/result.json |
