@@ -15,7 +15,7 @@
 | v21 control | v19.2 | same training, old masks | safe | stop |  | 0.542 | 0.531-0.554 | 3194 | -0.001 [-0.005, 0.004] | r -.001 n.s. | ../jepa_v21_seg/results/test_read_v21.json |
 | readers | v19.2 | how well do cardiologists agree with the report? | audit | run |  |  |  |  |  |  | /volume/DeepCoro/experiments/step3/reader_study_v1/README.md 34 of 2,000 reads on 2026-12-22 |
 | v22 | v19.2 | rebuild from EchoJEPA with fresh heads | wild | same | 0.486 |  |  |  | -0.051 [-0.059, -0.044] | stopped after 4 epochs, continued as v23 | ../jepa_v22_rebuild/results/epoch_scores/V22_e3.json |
-| v23 | v22 | rebuild, 9 full passes over the data | wild | run | 0.502 |  |  |  | -0.035 [-0.044, -0.027] | epochs 1-7 all behind production; epoch 3 still best (combined score -1.29); epoch 7 -2.67 | ../jepa_v22_rebuild/results/epoch_scores/V23_e6.json (epoch 7 of 9) |
+| v23 | v22 | rebuild, 9 full passes over the data | wild | stop | 0.502 |  |  |  | -0.035 [-0.044, -0.027] | stopped by Robert in epoch 8 of 9: behind production at every epoch, score falling since epoch 3 (-1.29) | ../jepa_v22_rebuild/results/epoch_scores/V23_e6.json (epoch 7 of 9) |
 | v24 | v23 | new masks and decoder | safe | plan |  |  |  |  |  | off hold (Robert, 2026-12-22 evening): starts from v23's selected epoch once v23 ends and a GPU has room; its control follows |  |
 | v25 | v23 | videos chosen by the new view classifier | safe | plan |  |  |  |  |  |  |  |
 | control | v23 | same training, nothing new | safe | plan |  |  |  |  |  |  |  |
