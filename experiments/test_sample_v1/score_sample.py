@@ -5,10 +5,11 @@ from pathlib import Path
 sys.dont_write_bytecode = True; sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jepa_v21_seg"))
 import numpy as np, pandas as pd, score_v21 as S, score_heldout2025 as H25
 O = S.ST / "test_sample_20261225"; out_f, nb = sys.argv[1], int(sys.argv[2]); mods = {k: (v.split(",") * 2)[:2] for k, v in (m.split("=", 1) for m in sys.argv[3:])}
-ids = {k: [str(r["StudyInstanceUID"]) for r in json.loads((O / f"bags_{k}.json").read_text())["studies"]] for k in ("test", "y2025")}; NEW = list(mods); M = ["v19", *NEW]; tmp = {}
+ids = {k: [str(r["StudyInstanceUID"]) for r in json.loads((O / f"bags_{k}.json").read_text())["studies"]] for k in ("test", "y2025")}; NEW = list(mods); M = ["v19", *NEW]; tmp = {}; half = {}
 base = S.ST / "v21_heldout2025/out_v19/predictions.parquet"
 for m, (a, b) in mods.items():
-    if m not in S.REGISTRY or "test" not in S.REGISTRY[m]: S.REGISTRY[m] = {"test": (Path(a), None)}
+    if m not in S.REGISTRY or "test" not in S.REGISTRY[m]:  # the test scorer has no 2025 metadata: give it the 2017-2024 half only
+        t = pd.read_parquet(a); t.index = t.index.astype(str); half[m] = O / f"half_{m}.parquet"; t.loc[t.index.isin(ids["test"])].rename_axis("StudyInstanceUID").to_parquet(half[m]); S.REGISTRY[m] = {"test": (half[m], None)}
     q = pd.read_parquet(b); q.index = q.index.astype(str); full = pd.read_parquet(base).index.astype(str); assert set(ids["y2025"]) <= set(q.index)
     tmp[m] = O / f"pad_{m}.parquet"; q.reindex(full).rename_axis("StudyInstanceUID").to_parquet(tmp[m])
 A = S.build("test", M, common_bags=str(O / "bags_test.json")); reg = dict(S.REGISTRY); B = H25.build({"v19": base, **tmp})
@@ -31,4 +32,4 @@ for c, C in CS.items():
     for m in M:
         o["models"][m] = {k: dict(point=round(v, 4), ci=ci([r[m][k] for r in R]), **({} if m == "v19" else {f"minus_{x}": [round(v - pt[x][k], 4), *ci([r[m][k] - r[x][k] for r in R])] for x in M[:M.index(m)]})) for k, v in pt[m].items() if isinstance(v, float) and np.isfinite(v)}
     out[c] = o
-Path(out_f).write_text(json.dumps(out, indent=1)); [f.unlink() for f in tmp.values()]; print("SAMPLE_SCORED", {c: o["n"] for c, o in out.items()})
+Path(out_f).write_text(json.dumps(out, indent=1)); [f.unlink() for f in (*tmp.values(), *half.values())]; print("SAMPLE_SCORED", {c: o["n"] for c, o in out.items()})
