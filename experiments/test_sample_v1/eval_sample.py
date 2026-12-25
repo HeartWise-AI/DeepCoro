@@ -8,11 +8,12 @@ run, ck, mode, out, dev = Path(sys.argv[1]), sys.argv[2], sys.argv[3], Path(sys.
 import numpy as np, pandas as pd, torch
 import train_integrated_resumable as T
 from experiment_protocol import file_sha256
-O = Path("/volume/DeepCoro/experiments/step3/test_sample_20261225")
+SEGS = "prox_rca mid_rca dist_rca pda posterolateral left_main prox_lad mid_lad dist_lad D1 D2 prox_lcx mid_lcx dist_lcx om1 om2 bx lvp".split(); O = Path("/volume/DeepCoro/experiments/step3/test_sample_20261225")
 def main():
     a = SimpleNamespace(**json.loads((run / "run_config.json").read_text())["training"]); a.device, a.checkpoint, a.wandb, a.memory_gb = dev, ck, False, 18
     if mode == "check20": v = pd.read_parquet("/volume/DeepCoro/experiments/cohorts/curated_v21/val_studies.parquet"); rows = v[v.files.map(len) > 0].iloc[:20][["uid", "files"]].reset_index(drop=True)
     else: rows = pd.DataFrame([(str(r["StudyInstanceUID"]), list(r["FileNames"])) for k in ("test", "y2025") for r in json.loads((O / f"bags_{k}.json").read_text())["studies"]], columns=["uid", "files"]); assert len(rows) == 1000
+    rows = rows.assign(patient_id_anon="blank", **{f"{g}_stenosis": np.nan for g in SEGS})  # the loader needs these columns; labels stay blank
     import os; rows = rows.iloc[:int(os.environ.get("SMOKE", len(rows)))]
     torch.set_num_threads(a.threads); T.memory_limit(dev, 18); model, *_ = T.load_model(a); model.patched_filter = bool(a.patched_filter); model.soft_fallback_tau = a.soft_fallback_tau; model.decoder_checkpointing = False
     pred, _ = T.resumable_validation(model, rows, a, out, file_sha256(ck), T.json_fingerprint({"set": mode, "uids": rows.uid.astype(str).tolist()})); pred.to_parquet(out / "predictions.parquet")
