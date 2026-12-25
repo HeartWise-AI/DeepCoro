@@ -40,9 +40,9 @@ REGISTRY = {  # name -> split -> (main predictions, optional separate lesion tab
     "NEW_e0": {"val": (ST / "integrated_v21_NEW_run1/epoch_00_val/val_predictions.parquet", None)},  # v21 arm NEW, epoch 0
     "NEW_e1": {"val": (ST / "integrated_v21_NEW_run1/epoch_01_val/val_predictions.parquet", None)},  # v21 arm NEW, epoch 1
     "NEW_e2": {"val": (ST / "integrated_v21_NEW_run1/epoch_02_val/val_predictions.parquet", None)},  # v21 arm NEW, epoch 2
-    "CTL_e0": {"val": (ST / "integrated_v21_CTL_run1/epoch_00_val/val_predictions.parquet", None)},  # v21 arm CTL, epoch 0
-    "CTL_e1": {"val": (ST / "integrated_v21_CTL_run1/epoch_01_val/val_predictions.parquet", None)},  # v21 arm CTL, epoch 1
-    "CTL_e2": {"val": (ST / "integrated_v21_CTL_run1/epoch_02_val/val_predictions.parquet", None)},  # v21 arm CTL, epoch 2
+    "V21CTL_e0": {"val": (ST / "integrated_v21_CTL_run1/epoch_00_val/val_predictions.parquet", None)},  # v21 arm CTL, epoch 0
+    "V21CTL_e1": {"val": (ST / "integrated_v21_CTL_run1/epoch_01_val/val_predictions.parquet", None)},  # v21 arm CTL, epoch 1
+    "V21CTL_e2": {"val": (ST / "integrated_v21_CTL_run1/epoch_02_val/val_predictions.parquet", None)},  # v21 arm CTL, epoch 2
     "DESC_e0": {"val": (ST / "integrated_v21_DESC_run1/epoch_00_val/val_predictions.parquet", None)},  # v21 arm DESC, epoch 0
     "DESC_e1": {"val": (ST / "integrated_v21_DESC_run1/epoch_01_val/val_predictions.parquet", None)},  # v21 arm DESC, epoch 1
     "DESC_e2": {"val": (ST / "integrated_v21_DESC_run1/epoch_02_val/val_predictions.parquet", None)},  # v21 arm DESC, epoch 2
