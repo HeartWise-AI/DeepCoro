@@ -1,4 +1,4 @@
-"""Score merged recipes against v19.2 on validation (prereg_merge.md). Usage: score_merge.py early|full A [B]"""
+"""Score merged recipes against v19.2 on validation (prereg_merge.md). 2026-12-25: agreed score uses nanstd(ddof=1), as score_v21.py does; np.std gave NaN when a draw had no positives. Usage: score_merge.py early|full A [B]"""
 import json, multiprocessing as mp, sys
 from pathlib import Path
 sys.dont_write_bytecode = True; sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jepa_v21_seg"))
@@ -25,8 +25,8 @@ for j, m in enumerate(M):
     if not j: out[m] = {k: v for k, v in pt[m].items() if isinstance(v, float)}; continue
     d = {k: [b[j][k] - b[0][k] for b in B] for k, v in pt[m].items() if isinstance(v, float) and isinstance(pt["v19"].get(k), float)}
     e = {k: dict(point=pt[m][k], diff=pt[m][k] - pt["v19"][k], ci95=q(d[k], 5), ci975=q(d[k], 2.5)) for k in d}; f = [fx(b[j], b[0]) for b in B]
-    fixed = dict(point=fx(pt[m], pt["v19"]), ci95=q(f, 5), ci975=q(f, 2.5)); agreed = sum(WT[k] * e[k]["diff"] / np.std(d[k]) for k in SD) / 7
+    fixed = dict(point=fx(pt[m], pt["v19"]), ci95=q(f, 5), ci975=q(f, 2.5)); agreed = sum(WT[k] * e[k]["diff"] / np.nanstd(d[k], ddof=1) for k in SD) / 7
     gate = {k: bool(q([b[j][k] for b in B], 5)[1] >= q([b[0][k] for b in B], 5)[0]) for k in GATE}; L = lambda k: e[k]["ci975"][0]
     c = dict(r=e["T2_r17_imaged"]["diff"] >= .004 and L("T2_r17_imaged") > 0, fixed=fixed["point"] >= .4 and fixed["ci975"][0] > 0, agreed=agreed > 0, gate=all(gate.values()), occlusion=L("T6_occluded_auprc") > -.03, auroc=L("T1_macro_auroc17") > -.005, pressure=L("T3T4_pressure_pooled_auroc") > -.03)
     out[m] = dict(fixed=fixed, agreed=float(agreed), gate=gate, checks={k: bool(v) for k, v in c.items()}, PASS=bool(all(c.values())), metrics=e); print(m, "PASS" if out[m]["PASS"] else "NO", c, "fixed", fixed, "agreed", round(float(agreed), 2))
-(O / "full.json").write_text(json.dumps(out, indent=1)); print("SCORE_DONE")
+print("empty draws", {m: {k: int(np.isnan([b[j][k] for b in B]).sum()) for k in SD} for j, m in enumerate(M)}); (O / "full.json").write_text(json.dumps(out, indent=1)); print("SCORE_DONE")
