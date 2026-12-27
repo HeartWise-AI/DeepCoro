@@ -1,0 +1,3 @@
+#!/bin/sh
+# Turn on once per clone: git config core.hooksPath .githooks
+exec python3 "$(git rev-parse --show-toplevel)/scripts/data_guard.py" --staged
