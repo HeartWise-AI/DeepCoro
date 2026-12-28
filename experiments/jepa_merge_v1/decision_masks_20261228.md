@@ -3,3 +3,10 @@ Robert, 2026-12-28, after the interim table at 2,100 of 4,647 validation studies
 - Recorded as a provisional choice of the NEW version (merge_A_newmasks.pt, sha256 f168fd18...). prereg_mask_reading.md stays as written and is still applied to all 4,647 studies; if its recommendation differs, that is reported beside the choice, not changed.
 - Label-free test predictions of NEW are made now, same cohort file and tool. Scoring stays held (no GO_SCORE) until Robert confirms one version after the full validation result.
 - Interim at that time, new minus old: distal AUROC +.009 [-.007, .026]; blocked artery AUPRC -.067 [-.109, -.026]. The locked test rule needs blocked artery AUPRC against v19.2 above -.03 at the lower limit.
+
+## Blocked arteries no longer count in the mask decision (2026-12-28 17:29 ET, no test label read, final validation result not yet available)
+Robert, 2026-12-28: "I dont care about blocked arteries its not even CTO idk how we use that label but maybe we need ro retrain it".
+- The blocked artery AUPRC condition is dropped from the old vs new mask decision. It is still reported. Made after the interim looks at 900, 2,100 and 3,100 studies, where this condition was failing.
+- The other conditions of prereg_mask_reading.md stay. At 3,100 studies, new minus old masks: stenosis r lower limit -.010 (needs above -.005) and common-scale combined score -.60 (needs 0 or more), so both are still missed; macro AUROC and pooled FFR/iFR are met.
+- The locked test rule (prereg_test_read.md) also has a blocked artery condition. It is unchanged until Robert says so.
+- Label: segment stenosis of 99% or more in the cath report, chronic or acute. The head uses the mask size of the segment and its parent as input, so it was fitted to the old masks. Retraining is a proposal, not started.
