@@ -29,6 +29,7 @@ Adopted if all are met:
 - Common-scale combined score at or above the old masks, and above v19.2 with its 95% interval above 0.
 Blocked arteries: reported, not in the rule (Robert). The three retrained parts are adopted or rejected together; no part is swapped back after seeing the result.
 If not adopted: old masks for the readings, new masks as the shown output, unless Robert decides otherwise.
+(2026-12-28, before any retrained result: Robert decided otherwise. If not adopted: new masks without the retrained parts. The adoption rule itself is unchanged.)
 
 ## Known limits
 - The image encoder already saw these training rows, so the saved inputs look cleaner than on new patients. This can make the refit overconfident; the set-aside patients have the same problem.

@@ -10,3 +10,10 @@ Robert, 2026-12-28: "I dont care about blocked arteries its not even CTO idk how
 - The other conditions of prereg_mask_reading.md stay. At 3,100 studies, new minus old masks: stenosis r lower limit -.010 (needs above -.005) and common-scale combined score -.60 (needs 0 or more), so both are still missed; macro AUROC and pooled FFR/iFR are met.
 - The locked test rule (prereg_test_read.md) also has a blocked artery condition. It is unchanged until Robert says so.
 - Label: segment stenosis of 99% or more in the cath report, chronic or acute. The head uses the mask size of the segment and its parent as input, so it was fitted to the old masks. Retraining is a proposal, not started.
+
+## Robert keeps the new masks; the rule is not changed (2026-12-28 18:06 ET, no test label read, full validation result not yet available)
+Robert, 2026-12-28, after the interim look at 4,300 of 4,647 studies: "Yes, please keep the rule. I would keep the new masks."
+- The rule in prereg_mask_reading.md stays as written (blocked arteries reported only, his earlier decision). Its result will be reported as it comes out, even if it says remove.
+- The new masks are kept by Robert's decision, not by the rule. At that look the rule said remove, on two conditions: stenosis r lower limit -.0057 (needs above -.005) and common-scale score -.42 against the old masks (needs 0 or more). Any report of this model must say so.
+- What this settles: plan_retrain_heads.md falls back to the old masks if the retrained parts are not adopted, "unless Robert decides otherwise". He has: the fallback is now the new masks without retraining.
+- Test read: still held. The version (new masks with or without the retrained parts) is known only after the retraining result. Its checksum goes into prereg_test_read.md before scoring.
