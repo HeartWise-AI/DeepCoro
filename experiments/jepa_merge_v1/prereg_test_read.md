@@ -1,6 +1,6 @@
 # Single test read of merged model A: LOCKED 2026-12-28 12:50 ET (drafted 2026-12-27; no test prediction or result of this model exists yet)
 
-Approved by Robert Avram on 2026-12-28, after the lock, these rules and the single read were put to him: "Go", then "GO and if it works move to nas". A pass therefore also allows a copy to the lab NAS. It does not allow Hugging Face, PACS-AI or any other release step.
+Approved by Robert Avram on 2026-12-28, after the lock, these rules and the single read were put to him: "Go", then "GO and if it works move to nas". A pass therefore also allows a copy to the lab NAS. Later the same day, before any result: "Yes and PACs ai / hugginface too but privat". A pass therefore also allows a private Hugging Face upload and the PACS-AI release steps (container change reviewed as usual). Nothing public.
 
 ## Locked model
 merge_A = equal weight average of v16 epoch 3, v17 epoch 3 and v19.2 (prereg_merge.md). sha256 4dd48330cb6c2ddd986255ecfa5b60a2f749b72613e517c1e406e23de61eda42.
@@ -22,7 +22,7 @@ Every target, both combined scores, distal LAD / LCx / RCA, D1, D2, OM1, OM2, PD
 ## Known before the read
 - The expected stenosis r gain is small. From validation (+.005, interval .002 to .008), a clear r gain on 2,148 studies has roughly a 70% chance if the validation gain is real in full, and roughly 25% if it is half real (normal approximation). That is why CTO and calcification are named too.
 - This follows more than 50 checkpoints scored on validation, so the validation gain is optimistic.
-- Read once. No second model, threshold or epoch is chosen from it. A pass makes merged model A eligible for the release steps; release (beyond the NAS copy) needs a separate yes.
+- Read once. No second model, threshold or epoch is chosen from it. A pass makes merged model A eligible for the release steps; the release steps allowed after a pass are listed at the top.
 - This changes the release rule of prereg_v21 section 4 for this model (three named measures instead of any of seven); approved with the rest on 2026-12-28.
 
 ## Procedure fixed before the read
