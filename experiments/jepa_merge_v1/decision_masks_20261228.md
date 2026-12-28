@@ -17,3 +17,11 @@ Robert, 2026-12-28, after the interim look at 4,300 of 4,647 studies: "Yes, plea
 - The new masks are kept by Robert's decision, not by the rule. At that look the rule said remove, on two conditions: stenosis r lower limit -.0057 (needs above -.005) and common-scale score -.42 against the old masks (needs 0 or more). Any report of this model must say so.
 - What this settles: plan_retrain_heads.md falls back to the old masks if the retrained parts are not adopted, "unless Robert decides otherwise". He has: the fallback is now the new masks without retraining.
 - Test read: still held. The version (new masks with or without the retrained parts) is known only after the retraining result. Its checksum goes into prereg_test_read.md before scoring.
+
+## Full validation result (4,647 studies, 2,000 draws, 2026-12-28 6:23 PM ET): the rule says REMOVE
+Met: macro AUROC lower limit (+.0011, needs above -.005), pooled FFR/iFR AUROC (-.0006, needs above -.03). Missed, four conditions:
+- stenosis r, new minus old, lower limit -.0058 (needs above -.005);
+- common-scale score, new minus old, -.47 [-.93, .03] (needs 0 or more);
+- stenosis r against v19.2, +.0053 [-.0005, .0114] (needs an interval above 0);
+- common-scale score against v19.2, +.23 [-.28, .79] (needs an interval above 0; old masks +.69 [.43, .95]).
+Reported only: blocked artery AUPRC -.055 [-.082, -.028]. Robert's decision to keep the new masks was made before this result; he has been shown it and asked to confirm.
