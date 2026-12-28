@@ -1,6 +1,6 @@
-# DRAFT: single test read of merged model A (written 2026-12-27 ET; NOT approved, no test result opened)
+# Single test read of merged model A: LOCKED 2026-12-28 12:50 ET (drafted 2026-12-27; no test prediction or result of this model exists yet)
 
-Needs Robert's explicit yes to (1) lock merged model A, (2) these rules, (3) the read itself. Until then the test set stays unread.
+Approved by Robert Avram on 2026-12-28, after the lock, these rules and the single read were put to him: "Go", then "GO and if it works move to nas". A pass therefore also allows a copy to the lab NAS. It does not allow Hugging Face, PACS-AI or any other release step.
 
 ## Locked model
 merge_A = equal weight average of v16 epoch 3, v17 epoch 3 and v19.2 (prereg_merge.md). sha256 4dd48330cb6c2ddd986255ecfa5b60a2f749b72613e517c1e406e23de61eda42.
@@ -22,5 +22,11 @@ Every target, both combined scores, distal LAD / LCx / RCA, D1, D2, OM1, OM2, PD
 ## Known before the read
 - The expected stenosis r gain is small. From validation (+.005, interval .002 to .008), a clear r gain on 2,148 studies has roughly a 70% chance if the validation gain is real in full, and roughly 25% if it is half real (normal approximation). That is why CTO and calcification are named too.
 - This follows more than 50 checkpoints scored on validation, so the validation gain is optimistic.
-- Read once. No second model, threshold or epoch is chosen from it. A pass makes merged model A eligible for the release steps; release needs a separate yes.
-- This changes the release rule of prereg_v21 section 4 for this model (three named measures instead of any of seven); Robert to confirm or amend.
+- Read once. No second model, threshold or epoch is chosen from it. A pass makes merged model A eligible for the release steps; release (beyond the NAS copy) needs a separate yes.
+- This changes the release rule of prereg_v21 section 4 for this model (three named measures instead of any of seven); approved with the rest on 2026-12-28.
+
+## Procedure fixed before the read
+- Both models are run now with the same tool (v19.2's own frozen source, curated_test_bags_v1 bags, side_lookup_v21, peak_s2 frames). The comparison uses this v19.2 rerun. The v19.2 predictions saved on 2026-11-20 are only a cross-check: mean absolute stenosis difference below 0.1 points, checked without labels before scoring; otherwise stop and report.
+- Both models must have a finite prediction for every cohort study before scoring starts. Labels are joined only in the scoring step.
+- score_test.py is checked on validation first (it must reproduce result_validation.json). Bootstrap: patients, 2,000 draws, seed = draw number. 98.33% interval = percentiles 0.833 and 99.167.
+- Thrombus rule: the upper 95% limit of merged model A is at or above the lower 95% limit of v19.2, for macro and micro.
