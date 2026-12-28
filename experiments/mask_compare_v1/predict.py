@@ -3,7 +3,7 @@ import ctypes; ctypes.CDLL(None).prctl(41, 1, 0, 0, 0)
 import sys, json, numpy as np, torch
 from types import SimpleNamespace
 S3 = "/volume/DeepCoro/experiments/step3"; O = f"{S3}/mask_compare_20261228"; nm, D = sys.argv[1:3]
-RUN, CK = {"production": ("integrated_v19_occluded_v16e2_run1", "epoch_02.pt"), "merged_A": ("integrated_v19_occluded_v16e2_run1", f"{S3}/merge_v1/merge_A.pt"), "v24": ("integrated_v24_run1", "epoch_03.pt"), "comparison": ("integrated_v24v25_ctl_run1", "epoch_03.pt")}[nm]
+RUN, CK = {"production": ("integrated_v19_occluded_v16e2_run1", "epoch_02.pt"), "merged_A": ("integrated_v19_occluded_v16e2_run1", f"{S3}/merge_v1/merge_A.pt"), "merged_A_new": ("integrated_v19_occluded_v16e2_run1", f"{S3}/merge_v1/merge_A_newmasks.pt"), "v24": ("integrated_v24_run1", "epoch_03.pt"), "comparison": ("integrated_v24v25_ctl_run1", "epoch_03.pt")}[nm]
 sys.path[:0] = [f"{S3}/{RUN}/source"]; sys.path.append("/volume/EchoJEPA"); torch.set_num_threads(2); torch.cuda.set_per_process_memory_fraction(8 / 48, D)
 from integrated_study import load_model
 tr = json.load(open(f"{S3}/{RUN}/run_config.json"))["training"]; ck = CK if CK.startswith("/") else f"{S3}/{RUN}/{CK}"; model, *_ = load_model(SimpleNamespace(**{**tr, "checkpoint": ck, "device": D})); model.eval()
