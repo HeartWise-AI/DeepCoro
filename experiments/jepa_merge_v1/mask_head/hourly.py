@@ -1,0 +1,18 @@
+"""Compact table and figure from interim.json. hourly.py DIR"""
+import json, sys, subprocess; from pathlib import Path; import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+X = Path(sys.argv[1]); o = json.load(open(X / "interim.json")); R = o["rows"]; now = subprocess.run(["date", "+%b %d, %Y, %-I:%M %p ET"], env={"TZ": "America/Toronto", "PATH": "/usr/bin:/bin"}, capture_output=True, text=True).stdout.strip()
+T = [("T1_macro_auroc17", "Stenosis AUROC, 17 segments"), ("distal_auroc", "Stenosis AUROC, distal"), ("branch_auroc", "Stenosis AUROC, branches"), ("T2_r17_imaged", "% stenosis r, 17 segments"), ("distal_r", "% stenosis r, distal"), ("branch_r", "% stenosis r, branches"), ("T3_ffr_auroc", "FFR AUROC"), ("T4_ifr_auroc", "iFR AUROC"), ("T3T4_pressure_pooled_auroc", "FFR + iFR AUROC"), ("cto_auroc_micro", "CTO AUROC"), ("calcif_auroc_micro", "Calcification AUROC"), ("thrombus_auroc_micro", "Thrombus AUROC"), ("T6_occluded_auroc", "Blocked artery AUROC"), ("cto_auprc_micro", "CTO AUPRC"), ("calcif_auprc_micro", "Calcification AUPRC"), ("thrombus_auprc_micro", "Thrombus AUPRC"), ("T6_occluded_auprc", "Blocked artery AUPRC")]
+print(f"{now}: {o['n']} of {o['of']} studies, {o['pressure_rows']} FFR/iFR measurements\n\n| | v19.2 | A old | A new | new - old (95% interval) |\n|---|---|---|---|---|")
+for k, n in T:
+    if k in R: r = R[k]; print(f"| {n} | {r['v19']:.3f} | {r['A_old']:.3f} | {r['A_new']:.3f} | {r['new_minus_old']:+.3f} ({r['ci95'][0]:+.3f} to {r['ci95'][1]:+.3f}) |")
+S = [("left_main", "Left main"), ("prox_lad", "Proximal LAD"), ("mid_lad", "Mid LAD"), ("dist_lad", "Distal LAD"), ("D1", "First diagonal"), ("D2", "Second diagonal"), ("bx", "Ramus"), ("prox_lcx", "Proximal LCx"), ("mid_lcx", "Mid LCx"), ("dist_lcx", "Distal LCx"), ("om1", "First marginal"), ("om2", "Second marginal"), ("prox_rca", "Proximal RCA"), ("mid_rca", "Mid RCA"), ("dist_rca", "Distal RCA"), ("pda", "PDA"), ("posterolateral", "Right posterolateral"), ("lvp", "Left posterolateral")]
+fig, ax = plt.subplots(1, 2, figsize=(13, 7.8), gridspec_kw=dict(wspace=.42)); A = [s for s in S if f"seg_auroc_{s[0]}" in R]
+for i, (g, n) in enumerate(A):
+    r = R[f"seg_auroc_{g}"]; ax[0].plot([r["A_old"], r["A_new"]], [i, i], color="#dddddd", lw=3, zorder=1)
+    for k, c, m, l in (("v19", "#8a8a8a", "o", "Production v19.2"), ("A_old", "#2a5caa", "D", "Model A, old masks"), ("A_new", "#d1742c", "s", "Model A, new masks")): ax[0].scatter(r[k], i, color=c, marker=m, s=44, zorder=3, label=l if i == 0 else None)
+ax[0].set_yticks(range(len(A)), [n for _, n in A]); ax[0].invert_yaxis(); ax[0].set_xlabel("AUROC, significant stenosis (1 = perfect)"); ax[0].set_title("Stenosis AUROC by segment", fontsize=11)
+B = [t for t in T if t[0] in R]
+for i, (k, n) in enumerate(B): r = R[k]; ax[1].plot(r["ci95"], [i, i], color="#d1742c", lw=2); ax[1].scatter(r["new_minus_old"], i, color="#d1742c", marker="s", s=44, zorder=3)
+ax[1].axvline(0, color="#444444", lw=1); ax[1].set_yticks(range(len(B)), [n for _, n in B]); ax[1].invert_yaxis(); ax[1].set_xlabel("New masks minus old masks (right of 0 = new masks better)"); ax[1].set_title("Difference with 95% interval", fontsize=11)
+for x in ax: x.spines[["top", "right"]].set_visible(False); x.grid(axis="x", alpha=.25)
+h, l = ax[0].get_legend_handles_labels(); fig.legend(h, l, loc="lower center", ncol=3, frameon=False); fig.suptitle(f"DeepCORO merged model A, old vs new masks. INTERIM validation, {o['n']:,} of {o['of']:,} studies, {now}\nNew mask part fitted on 9,590 images; v19.2 trained on 34,145 studies; model A is an average of 3 trained models", fontsize=11); fig.subplots_adjust(left=.13, right=.98, top=.88, bottom=.12); fig.savefig(X / "interim.png", dpi=130)
