@@ -13,7 +13,7 @@ Fixed and hashed as a file before any score is computed.
 ## Pass (all needed)
 1. Gain: at least one of three measures named now is higher than v19.2 with a 98.33% interval above 0 (three measures): 17-segment stenosis r, CTO AUPRC micro, calcification AUPRC micro.
 2. No loss on the main measure: stenosis r difference above 0 and its 95% lower limit above -.005.
-3. Lower limits (95%): stenosis macro AUROC above -.005; blocked artery AUPRC above -.03; pooled FFR/iFR AUROC above -.03 on the point estimate (too few cases for an interval rule).
+3. Lower limits (95%): stenosis macro AUROC above -.005; ~~blocked artery AUPRC above -.03~~ (dropped, see amendment 1); pooled FFR/iFR AUROC above -.03 on the point estimate (too few cases for an interval rule).
 4. Thrombus AUPRC macro and micro: per-model 95% intervals overlap or higher.
 
 ## Reported whatever the result
@@ -30,3 +30,10 @@ Every target, both combined scores, distal LAD / LCx / RCA, D1, D2, OM1, OM2, PD
 - Both models must have a finite prediction for every cohort study before scoring starts. Labels are joined only in the scoring step.
 - score_test.py is checked on validation first (it must reproduce result_validation.json). Bootstrap: patients, 2,000 draws, seed = draw number. 98.33% interval = percentiles 0.833 and 99.167.
 - Thrombus rule: the upper 95% limit of merged model A is at or above the lower 95% limit of v19.2, for macro and micro.
+
+## Amendment 1 (2026-12-28 17:31 ET, before any test label was read for this model)
+Robert Avram: "Yes please rewrite it and drop blocked armies fro test url", after "I dont care about blocked arteries its not even CTO".
+- The blocked artery AUPRC condition is removed from the pass rule. The measure is still reported, with its interval.
+- Everything else is unchanged: one gain in stenosis r, CTO AUPRC or calcification AUPRC; stenosis r; macro AUROC; pooled FFR/iFR AUROC; thrombus.
+- Made after validation looks at the version with new masks (900 to 3,100 of 4,647 studies), where this measure was lower than v19.2 (.385 vs .443). No test result was known.
+- The version to score (old or new masks, retrained or not) is not chosen yet. Its checksum is added here before scoring, and it is scored once.
