@@ -1,0 +1,9 @@
+# Merged model A: old masks vs new masks for the readings (written 2026-12-28 13:06 ET, before the new mask part is fitted and before any score)
+Robert, 2026-12-28: "just use the new mask as the reading", "Compare model A merged with old masks and new masks". This replaces the second-output plan of prereg_mask_head.md; the fit itself is the same.
+- OLD = locked merge_A.pt. NEW = the same weights with the mask decoder body refitted on merged model A's encoder (v24 recipe, images and teacher masks; intermediate gate 0, as in v24). Nothing else changes and no reading head is retrained.
+- Validation, 4,647 studies, same tool, bags, frames and scorer; paired patient bootstrap, 2,000 draws. Masks alone: the 270 human-labelled images of mask_compare_v1.
+- NEW is recommended for the readings if, against OLD: stenosis r 95% lower limit above -.005; stenosis macro AUROC lower limit above -.005; blocked artery AUPRC lower limit above -.03; pooled FFR/iFR AUROC point above -.03; common-scale combined score point at or above 0. And NEW still beats v19.2 on the merge rules' main items: stenosis r and common-scale score, both 95% intervals above 0.
+- Otherwise OLD stays recommended for the readings, and the new masks can be added as a second output only.
+- Reported whatever the result: distal LAD / LCx / RCA, both diagonals, both marginals, ramus, PDA, posterolateral, LVP, FFR / iFR, CTO, calcification, thrombus.
+- The single test read is held (scoring needs the file GO_SCORE). It is spent on ONE version, after Robert has seen this comparison. Test predictions of OLD and v19.2 are being computed without labels. Validation chose between versions, so its numbers are optimistic.
+- Known before: v19.2 with better masks and no retraining gave no gain (2026-12-22: stenosis r -.003, iFR value r -.076, blocked artery AUPRC -.085).

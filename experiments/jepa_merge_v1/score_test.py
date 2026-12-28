@@ -4,6 +4,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True; sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jepa_v21_seg"))
 import numpy as np, pandas as pd, score_v21 as S
 split, outf, nb = sys.argv[1], Path(sys.argv[2]), int(sys.argv[3]); G = S.ST / "merge_v1"; O = G / "test_read"; assert not outf.exists(), "already scored"
+if split == "test" and not (O / "GO_SCORE").exists(): sys.exit("HELD: old or new masks is decided on validation first (prereg_mask_reading.md); no test label read")
 if split == "val": S.REGISTRY["A"] = {"val": (G / "A_full_predictions.parquet", None)}; bags, N = None, 4647
 else:
     for m in ("v19", "A"): S.REGISTRY[m] = {"test": (O / f"{m}_test/predictions.parquet", None)}
