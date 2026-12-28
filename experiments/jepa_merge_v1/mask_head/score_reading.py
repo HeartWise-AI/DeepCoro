@@ -20,5 +20,6 @@ for a, b in (("N", "A"), ("N", "v19"), ("A", "v19")):
     for k in K: d = np.array([x[i][k] - x[j][k] for x in B]); e[k] = dict(diff=pt[a][k] - pt[b][k], ci95=ci(d), sd=float(np.nanstd(d, ddof=1)))
     out[f"{a}-{b}"] = dict(common_scale=dict(point=fx(pt[a], pt[b]), ci95=ci([fx(x[i], x[j]) for x in B])), agreed=float(sum(WT[k] * e[k]["diff"] / e[k]["sd"] for k in SD) / 7), metrics=e)
 d, v = out["N-A"], out["N-v19"]; L = lambda k: d["metrics"][k]["ci95"][0]
-c = dict(r=L("T2_r17_imaged") > -.005, auroc=L("T1_macro_auroc17") > -.005, blocked=L("T6_occluded_auprc") > -.03, pressure=d["metrics"]["T3T4_pressure_pooled_auroc"]["diff"] > -.03, common=d["common_scale"]["point"] >= 0, r_vs_v19=v["metrics"]["T2_r17_imaged"]["ci95"][0] > 0, common_vs_v19=v["common_scale"]["ci95"][0] > 0)
-out["checks"] = {k: bool(x) for k, x in c.items()}; out["new_masks_recommended"] = bool(all(c.values())); (H / "result_reading.json").write_text(json.dumps(out, indent=1)); print("READING_SCORED", out["new_masks_recommended"], out["checks"])
+c = dict(r=L("T2_r17_imaged") > -.005, auroc=L("T1_macro_auroc17") > -.005, pressure=d["metrics"]["T3T4_pressure_pooled_auroc"]["diff"] > -.03, common=d["common_scale"]["point"] >= 0, r_vs_v19=v["metrics"]["T2_r17_imaged"]["ci95"][0] > 0, common_vs_v19=v["common_scale"]["ci95"][0] > 0)
+out["checks"] = {k: bool(x) for k, x in c.items()}; out["reported_only"] = dict(blocked_artery_lower_above_minus_03=bool(L("T6_occluded_auprc") > -.03));  # Robert 2026-12-28: not part of the decision
+out["new_masks_recommended"] = bool(all(c.values())); (H / "result_reading.json").write_text(json.dumps(out, indent=1)); print("READING_SCORED", out["new_masks_recommended"], out["checks"])
