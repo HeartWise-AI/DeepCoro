@@ -6,7 +6,7 @@ print(f"{now}: {o['n']} of {o['of']} studies, {o['pressure_rows']} FFR/iFR measu
 for k, n in T:
     if k in R: r = R[k]; print(f"| {n} | {r['v19']:.3f} | {r['A_old']:.3f} | {r['A_new']:.3f} | {r['new_minus_old']:+.3f} ({r['ci95'][0]:+.3f} to {r['ci95'][1]:+.3f}) |")
 S = [("left_main", "Left main"), ("prox_lad", "Proximal LAD"), ("mid_lad", "Mid LAD"), ("dist_lad", "Distal LAD"), ("D1", "First diagonal"), ("D2", "Second diagonal"), ("bx", "Ramus"), ("prox_lcx", "Proximal LCx"), ("mid_lcx", "Mid LCx"), ("dist_lcx", "Distal LCx"), ("om1", "First marginal"), ("om2", "Second marginal"), ("prox_rca", "Proximal RCA"), ("mid_rca", "Mid RCA"), ("dist_rca", "Distal RCA"), ("pda", "PDA"), ("posterolateral", "Right posterolateral"), ("lvp", "Left posterolateral")]
-fig, ax = plt.subplots(1, 2, figsize=(13, 7.8), gridspec_kw=dict(wspace=.42)); A = [s for s in S if f"seg_auroc_{s[0]}" in R]
+fig, ax = plt.subplots(1, 2, figsize=(14.5, 7.8), gridspec_kw=dict(wspace=.6)); A = [s for s in S if f"seg_auroc_{s[0]}" in R]
 for i, (g, n) in enumerate(A):
     r = R[f"seg_auroc_{g}"]; ax[0].plot([r["A_old"], r["A_new"]], [i, i], color="#dddddd", lw=3, zorder=1)
     for k, c, m, l in (("v19", "#8a8a8a", "o", "Production v19.2"), ("A_old", "#2a5caa", "D", "Model A, old masks"), ("A_new", "#d1742c", "s", "Model A, new masks")): ax[0].scatter(r[k], i, color=c, marker=m, s=44, zorder=3, label=l if i == 0 else None)
