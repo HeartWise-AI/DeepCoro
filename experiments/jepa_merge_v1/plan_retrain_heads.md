@@ -45,3 +45,10 @@ If not adopted: old masks for the readings, new masks as the shown output, unles
 ## Log
 - 2026-12-28 5:53 PM ET: rows fixed (12,647: 7,195 to fit, 805 set aside of which 415 diagnostic, 4,647 validation); no overlap by patient or study with any excluded set. Reproduction check on 6 rows: cached run equals the saved validation predictions; outputs rebuilt from the saved inputs within .001 on average (CTO 3e-5 in full precision, blocked artery 0 and FFR/iFR 4e-4 in bfloat16, as the model runs them). Side of each video from curated_v21/side_lookup_v21.parquet (100% found) because the older table was deleted on 2026-12-21.
 - Known launch fault: the model load sometimes crashes in the random weight initialization (rare, cause not found, before any computation). The worker retries and resumes.
+- 2026-12-29 12:07 AM ET **RESULT: NOT ADOPTED** (4,647 validation studies, 2,000 draws; retrain_heads/result_fit.json; seed 21 kept). Four of six checks missed:
+  - CTO AUPRC, retrained minus new masks: +.005 [-.009, .019] (needs an interval above 0): missed. Retrained .151, old masks .172 (needs at least the old value): missed (-.022 [-.041, -.004]).
+  - Common-scale score, retrained minus old masks: -.33 [-.85, .21] (needs 0 or more): missed. Against v19.2: +.36 [-.15, .93] (needs an interval above 0): missed.
+  - Pooled FFR/iFR AUROC .776 (old .767): met. iFR r .505 (old .499): met.
+  - Reported only: blocked artery AUPRC .483 (old .459, new .404), retrained minus new +.080 [.056, .102].
+  - Stenosis outputs were frozen, so every stenosis number equals the new masks version.
+  - The three parts are adopted or rejected together, so the FFR/iFR and blocked artery gains are not taken alone. Step 4 (same refit on the old masks) is not run: it was conditional on a pass.
