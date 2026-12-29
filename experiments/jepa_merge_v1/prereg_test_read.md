@@ -37,3 +37,12 @@ Robert Avram: "Yes please rewrite it and drop blocked armies fro test url", afte
 - Everything else is unchanged: one gain in stenosis r, CTO AUPRC or calcification AUPRC; stenosis r; macro AUROC; pooled FFR/iFR AUROC; thrombus.
 - Made after validation looks at the version with new masks (900 to 3,100 of 4,647 studies), where this measure was lower than v19.2 (.385 vs .443). No test result was known.
 - The version to score (old or new masks, retrained or not) is not chosen yet. Its checksum is added here before scoring, and it is scored once.
+
+## Amendment 2 (2026-12-29 09:51 ET, before any test label was read for this model)
+Robert Avram, 2026-12-29: "Yes severe first; then deplyo this new mdoel to PACs-a i pealse", then "The AUROC is better so u can fine tune the threshold to improve sever stenosis".
+- Version to score: merged A crops-only (prereg_mixed_masks.md), one file merge_A_crops_only.pt, sha256 222c68a31d3260002d765b1375e0dcf94a73371d4f28e3812aed6a638230a737. It replaces merge_A.pt in the comparison with v19.2. Same weights as the locked model except the mask part: new mask decoder for the crops, old one for the full views.
+- The pass rule is unchanged (as amended on 2026-12-28).
+- Added, reported only, not part of the pass: severe lesion flag with thresholds fixed on validation (../severe_first/thresholds_severe_crops_only.json, one per segment, production's own rule, file sha256 55ba8995c52be431578c8ab20b67b2d8085e14ca6b76cd958f371ca43ecf5300), against v19.2 with its production thresholds: severe segments found, false alarms, both with 95% intervals.
+- Known before the read: on validation, held-out patients, the flag finds 82.1% of severe segments with 3.5 false alarms per exam; production's flag 81.3% and 3.4. The gain is in the marginals and mid LAD.
+- Scoring starts only after Robert's last go (file test_read/GO_SCORE).
+- Also reported only: what the live PACS-AI report (container 2.2.14) shows as severe. Its rule (lowest cut per segment with at least half of the calls right on validation) refitted for crops-only, cuts in the same file. On validation, held-out patients: 54.1% of severe segments shown against 53.4% for v19.2, 0.8 false alarms per exam for both, so little change is expected here.

@@ -1,13 +1,13 @@
-"""Score merged model A against v19.2 (prereg_test_read.md). Usage: score_test.py {val|test} OUT.json N_DRAWS   (val = tool check only)"""
+"""Score merged model A crops-only against v19.2 (prereg_test_read.md, amendment 2; "A" in the output = crops-only). Usage: score_test.py {val|test} OUT.json N_DRAWS   (val = tool check only)"""
 import json, multiprocessing as mp, sys
 from pathlib import Path
 sys.dont_write_bytecode = True; sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jepa_v21_seg"))
 import numpy as np, pandas as pd, score_v21 as S
 split, outf, nb = sys.argv[1], Path(sys.argv[2]), int(sys.argv[3]); G = S.ST / "merge_v1"; O = G / "test_read"; assert not outf.exists(), "already scored"
-if split == "test" and not (O / "GO_SCORE").exists(): sys.exit("HELD: old or new masks is decided on validation first (prereg_mask_reading.md); no test label read")
-if split == "val": S.REGISTRY["A"] = {"val": (G / "A_full_predictions.parquet", None)}; bags, N = None, 4647
+if split == "test" and not (O / "GO_SCORE").exists(): sys.exit("HELD: waiting for the last go; no test label read")
+if split == "val": S.REGISTRY["A"] = {"val": (G / "why_masks/mixed_full_predictions.parquet", None)}; bags, N = None, 4647
 else:
-    for m in ("v19", "A"): S.REGISTRY[m] = {"test": (O / f"{m}_test/predictions.parquet", None)}
+    for m, f in (("v19", "v19"), ("A", "C")): S.REGISTRY[m] = {"test": (O / f"{f}_test/predictions.parquet", None)}
     bags, N = str(O / "bags.json"), 2148
 SD = dict(T2_r17_imaged=.00395, T3_ffr_auroc=.0525, T3_ffr_r=.0736, T4_ifr_auroc=.0231, T4_ifr_r=.0447, cto_auprc_macro=.0132, cto_auprc_micro=.0126, calcif_auprc_macro=.00945, calcif_auprc_micro=.00716); WT = {k: .5 if "auprc" in k else 1. for k in SD}
 M = ["v19", "A"]; C = S.build(split, M, common_bags=bags); n = len(C["uids"]); assert n == N, n
@@ -31,4 +31,10 @@ c = dict(rule1_gain=any(gain.values()), rule2_stenosis_r=e["T2_r17_imaged"]["dif
 thr = np.array([50 if g == "left_main" else 70 for g in S.SEGS]); pos = {g: int((C["Y"][:, j] >= thr[j]).sum()) for j, g in enumerate(S.SEGS)}
 out = dict(split=split, n_studies=n, n_patients=len(up), draws=nb, FFR=int((pl.kind == "FFR").sum()), iFR=int((pl.kind == "iFR").sum()), positives=dict(segments=pos, **{l: int(np.nansum(y)) for l, y in C["LY"].items()}), agreed_score=float(agreed), common_scale=dict(point=float(fx(pt["A"], pt["v19"])), ci95=q(f, 5)), gain={k: bool(v) for k, v in gain.items()}, checks={k: bool(v) for k, v in c.items()}, reported_only=dict(blocked_artery_lower_above_minus_03=bool(L("T6_occluded_auprc") > -.03))  # amendment 1, not part of PASS
           , PASS=bool(all(c.values())), metrics=e)
+TH = json.loads((Path(__file__).resolve().parents[1] / "severe_first/thresholds_severe_crops_only.json").read_text()); G17 = [g for g in S.SEGS if g != "lvp"]; J = [S.SEGS.index(g) for g in G17]; Y = C["Y"][:, J]; ok = np.isfinite(Y); sv = ok & (Y >= thr[J]); ns = ok & ~sv; pi = np.searchsorted(up, pid)  # severe flag, reported only (amendment 2)
+CUT = lambda k: np.array([np.inf if TH[k][g] is None else TH[k][g] for g in G17]); W = np.stack([np.bincount(np.random.default_rng(b).integers(0, len(up), len(up)), minlength=len(up)) for b in range(nb)]).astype(float)
+def fr(num, den): a, b = np.bincount(pi, num.sum(1), len(up)), np.bincount(pi, den.sum(1), len(up)); return dict(value=float(a.sum() / b.sum()), ci95=q((W @ a) / (W @ b), 5))
+for tag, kv, ka in (("severe_flag_reported_only", "production_v19_2", "crops_only"), ("shown_severe_reported_only", "shown_severe_production_v19_2", "shown_severe_crops_only")):
+    FL = {m: C["P"][m][[f"{g}_bin" for g in G17]].to_numpy(float) > CUT(k) for m, k in (("v19", kv), ("A", ka))}
+    out[tag] = {nm: dict(v19=fr(FL["v19"] & x, x), crops_only=fr(FL["A"] & x, x), diff=fr((FL["A"] & x).astype(float) - (FL["v19"] & x), x)) for nm, x in (("found", sv), ("false_alarms", ns))}; out[tag]["n_severe"] = int(sv.sum())
 outf.write_text(json.dumps(out, indent=1)); print("SCORE_TEST_DONE", split, "PASS" if out["PASS"] else "NO PASS", out["checks"])
