@@ -1,6 +1,6 @@
 """Every threshold and display file of a DeepCORO-JEPA release, validation only, same rules as v19.2 (v19 dossier: derive_thresholds.py, fit_display_mapping.py, ppv50 severe cuts, docs/calibration/fit_severe_chance.py, stent_guard_v19). No test data is opened.
 Usage: fit_release.py VAL.parquet POST.parquet|csv OUT_DIR   (run on v19.2 outputs it must reproduce the live files: check_release.py)"""
-import hashlib, json, sys
+import hashlib, json, os, sys
 from pathlib import Path
 import numpy as np, pandas as pd
 ST = Path("/volume/DeepCoro/experiments/step3"); V19 = Path("/media/data1/models/DeepCoro_Integrated/v19/evaluation"); sys.path[:0] = [str(ST), "/volume/DeepCoro/experiments/lesions_v1"]
@@ -13,7 +13,8 @@ J = Path("/volume/wt/pab-jepa-two-mask/inference-models/DeepCORO-JEPA"); from sk
 Q = {"np": np, "IsotonicRegression": IsotonicRegression}; exec(part(J / "docs/calibration/fit_severe_chance.py", "MIN_BLOCK = 50", "segments, pooled_flag"), Q)
 sig = lambda x: 1 / (1 + np.exp(-np.asarray(x, float))); EPI = ["left_main", "prox_lad", "mid_lad", "dist_lad", "prox_lcx", "mid_lcx", "dist_lcx", "prox_rca", "mid_rca", "dist_rca", "pda", "posterolateral"]; NULL = ("D2", "dist_lcx", "om1", "bx")
 def ppv50(s, t):
-    o = np.argsort(-s, kind="stable"); s, t = s[o], t[o]; c, k = np.cumsum(t), np.arange(1, len(s) + 1); ok = np.flatnonzero(np.r_[s[1:] != s[:-1], True] & (k >= 10) & (c / k >= .5)); return None if not len(ok) else float(s[ok[-1]]) - 1e-9
+    # v26: equal probabilities stay together, so at least half of the displays really were severe. LIVE_TIES=1 splits them as the live v19 cuts did (their PPV can be 49.9%); used only by check_release.py.
+    live = os.environ.get("LIVE_TIES") == "1"; o = np.argsort(-s) if live else np.argsort(-s, kind="stable"); s, t = s[o], t[o]; c, k = np.cumsum(t), np.arange(1, len(s) + 1); ok = np.flatnonzero((live | np.r_[s[1:] != s[:-1], True]) & (k >= 10) & (c / k >= .5)); return None if not len(ok) else float(s[ok[-1]]) - 1e-9
 def fit(val, post):
     vs = pd.read_parquet("/volume/DeepCoro/experiments/cohorts/curated_unified_v13/val_studies.parquet"); vs = vs[~vs.uid.str.contains("::")].set_index("uid").reindex(val.index); v16 = pd.read_parquet("/volume/DeepCoro/experiments/cohorts/curated_v16/val_studies.parquet"); v16 = v16[~v16.uid.str.contains("::")].set_index("uid"); T = {}
     for k, cut in (("ffr", .80), ("ifr", .89)):

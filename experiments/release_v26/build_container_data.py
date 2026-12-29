@@ -1,0 +1,24 @@
+"""Writes the three display files of container 2.3.0 (model v26) from fit.json, with the v19 files as templates.
+Usage: build_container_data.py FIT.json OUT_DIR [MODEL]   (rules, structure and null segments are those of v19)"""
+import json, re, sys
+from pathlib import Path
+J = Path("/volume/wt/pab-jepa-two-mask/inference-models/DeepCORO-JEPA/data"); r = json.load(open(sys.argv[1])); O = Path(sys.argv[2]); O.mkdir(parents=True, exist_ok=True)
+load = lambda f: json.loads((J / f).read_text(encoding="utf-8")); DATE = "2026-12-29"; M = "v26"
+SRC = "v26_val_predictions.parquet (exports/ of the v26 release dossier; outputs of the container code on all 4,647 validation studies)"
+def dump(f, t):
+    s = json.dumps(t, indent=1 if "severe" in f else 2, ensure_ascii=False)
+    s = re.sub(r"\[\s*((?:-?[\d.eE+-]+,\s*)*-?[\d.eE+-]+)\s*\]", lambda m: "[" + ", ".join(x.strip() for x in m[1].split(",")) + "]", s); (O / f).write_text(s + "\n", encoding="utf-8")
+d = r["display"]; t = load("stenosis_display_v19.json"); k = [d["T0"], *d["knots"], 100]; g = lambda x: f"{x:g}"; cuts = list(zip(*d["cv_cuts"][0])) if d["cv_cuts"] else []
+allc = [c for seed in d["cv_cuts"] for c in seed]; rng = [f"{min(c[i] for c in allc):g} to {max(c[i] for c in allc):g}" for i in range(4)]
+t["model_version"] = M; t["description"] = t["description"].replace("for model v19.", "for model v26.").replace("in v19. The mappings of v15 and v13", "from v19 on. The mappings of v19, v15 and v13"); t["zero_below_pct"] = d["T0"]; t["knots"]["estimate_pct"] = k
+t["rules"] = [x.replace("exactly 23.5, 33.5 and 42.5", f"exactly {g(k[1])}, {g(k[2])} and {g(k[3])}").replace("not shown as 100% in v19", "not shown as 100%").replace("cal1 (2.2.0, 2.2.1, or 2.2.2 with Display.severe_anchor off; stored results keep the values they were returned with): no anchor", "cal1 (Display.severe_anchor off): no anchor") for x in t["rules"]]
+p = t["provenance"]; n = f"{d['n']:,}"
+p.update(date=DATE, model="DeepCORO-JEPA v26 (equal-weight average of v16, v17 and v19.2, with a second mask decoder for the crops)", source=f"fit.json of the v26 release dossier (evaluation/fit_release.py, which gives the live v19 mapping when run on the v19.2 outputs); {SRC}", dataset_short=f"the MHI validation split of model v26 ({n} segment readings of 17 segments; posterior LV branch excluded from the fit)", dataset=f"MHI validation split only, no test data: {n} segment readings of the served v26 weights (all validation segments except LVP, including segments labelled 100%), with the angiography report stenosis. The model estimate was clipped to 0-100 as the container does.",
+ method=f"cal1 refitted on v26 (as for v13, v15 and v19). T0 {g(k[0])} and knots {g(k[1])} / {g(k[2])} / {g(k[3])} on all validation rows; 5-fold cross-validation grouped by patient, 3 seeds: T0 {rng[0]} and knots {rng[1]} / {rng[2]} / {rng[3]} across folds.",
+ validation_metrics_full_fit={"n": d["n"], **d["full_fit"]}, validation_metrics_cross_validated={"n": d["n"], "folds": "5 folds grouped by patient, 3 seeds", **d["cv"]}, validation_metrics_with_flag_rule={"n": d["n"], **d["with_flag_rule"]}, validation_metrics_raw_display={"n": d["n"], **d["raw"]})
+a = t["anchor"]; a["severe_thresholds"] = "severe_display_thresholds.json"; a["decision"] += " v26 (2026-12-29): same rule, thresholds refitted on the v26 validation outputs."; dump("stenosis_display.json", t)
+s = load("severe_display_thresholds_v19.json"); s["version"] = "ppv50-2"; s["model_version"] = M; s["description"] = s["description"].replace("DeepCORO-JEPA v19", "DeepCORO-JEPA v26"); s["approved"] += "; same rule refitted on v26, the four null segments kept null"
+s["threshold_note"] += " From v26, segments with the same probability are kept or left out together, so at least half of the displays above each threshold were severe on validation; the v19 file split such ties."; s["provenance"].update(source=SRC, split="validation only (no test data)", script="evaluation/fit_release.py of the v26 release dossier, 2026-12-29"); s["segments"] = {q: r["severe"][q] for q in s["segments"]}; dump("severe_display_thresholds.json", s)
+c = load("severe_chance_calibration_v19.json"); c["version"] = "cir2"; c["model_version"] = M; c["description"] = c["description"].replace("DeepCORO-JEPA v19", "DeepCORO-JEPA v26"); c["method"] = c["method"].split(" The 50-segment minimum")[0] + " Method and block size were chosen on v19 (severe_chance_calibration_v19.json) and kept."
+c["provenance"].update(source=SRC, split="validation only (no test data)", script="evaluation/fit_release.py of the v26 release dossier, 2026-12-29"); c["reliability_possible_pooled"] = r["reliability"]; c["segments"] = {q: r["chance"][q] for q in c["segments"]}; dump("severe_chance_calibration.json", c)
+print("DATA_DONE", O, k, {q: v["severe_threshold"] for q, v in s["segments"].items()})
