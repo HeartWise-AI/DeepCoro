@@ -46,3 +46,6 @@ Robert Avram, 2026-12-29: "Yes severe first; then deplyo this new mdoel to PACs-
 - Known before the read: on validation, held-out patients, the flag finds 82.1% of severe segments with 3.5 false alarms per exam; production's flag 81.3% and 3.4. The gain is in the marginals and mid LAD.
 - Scoring starts only after Robert's last go (file test_read/GO_SCORE).
 - Also reported only: what the live PACS-AI report (container 2.2.14) shows as severe. Its rule (lowest cut per segment with at least half of the calls right on validation) refitted for crops-only, cuts in the same file. On validation, held-out patients: 54.1% of severe segments shown against 53.4% for v19.2, 0.8 false alarms per exam for both, so little change is expected here.
+
+## Result (read once, 2026-12-29 11:39 ET, after Robert Avram's "Go please, and then let's deploy it to the new Pax AI.")
+PASS, all checks. 2,148 studies, 2,048 patients. Stenosis r .5478 -> .5598, +.0120 [+.0030, +.0208], 98.33% [+.0010, +.0227]. CTO AUPRC micro +.0120 [-.0089, +.0333] and calcification AUPRC micro +.0128 (98.33% [-.0013, +.0290]) did not reach the bar for a gain. Macro AUROC +.0105 [+.0061, +.0147]. Pooled FFR/iFR AUROC +.0157 [-.0169, +.0496]. Common-scale combined score +1.03 [.35, 1.78]. Full table: result_test_crops_only.json.
