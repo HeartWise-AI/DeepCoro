@@ -17,3 +17,18 @@
 Reported only: blocked arteries, thrombus, distal and branch segments one by one.
 
 **Against the retrained output parts (new masks everywhere).** If only one of the two passes, that one is proposed. If both pass, the higher common scale score is proposed, unless the 95% interval of the difference includes 0; then the mixed version, because it needs no new training. Robert decides; nothing is adopted and the test set stays closed until then.
+
+## Result (2026-12-29 1:46 AM ET, 4,647 studies, 2,000 draws; result_mixed.json): PASSES, all checks met
+| Check | Result |
+|---|---|
+| Stenosis r, mixed minus old masks | +.008 [.003, .012] |
+| Macro AUROC, mixed minus old | +.007 [.004, .009] |
+| CTO AUPRC | .175; old .172; mixed minus new +.030 [.015, .046] |
+| Pooled FFR/iFR AUROC, mixed minus old | +.002 (point) |
+| iFR r, mixed minus old | -.014 (point) |
+| Common scale, mixed minus old | +.30 [-.03, .71] |
+| Common scale, mixed minus v19.2 | +1.00 [.59, 1.45] |
+
+The retrained version did not pass, so the mixed version is the one proposed. Not adopted: Robert decides.
+
+**Exploratory check, not part of the rule, decided after the result:** the 3,238 studies (2,929 patients) with no patient in the swap test sample (score_mixed_unseen.py, result_mixed_unseen.json; no CTO there). Mixed minus old: macro AUROC +.005 [.002, .009], branches AUROC +.006 [-.001, .013], stenosis r .000 [-.007, .007], distal r -.005 [-.022, .014]. Mixed minus v19.2: macro AUROC +.008 [.004, .011], stenosis r +.006 [-.001, .012]. So the AUROC gain holds in studies that did not suggest the idea; the stenosis r gain over the old masks does not. The full-set r gain is probably optimistic.

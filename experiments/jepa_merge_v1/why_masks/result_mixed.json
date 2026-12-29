@@ -1,0 +1,6437 @@
+{
+ "n": 4647,
+ "draws": 2000,
+ "points": {
+  "v19": {
+   "T1_macro_auroc18": 0.8688412124108347,
+   "T1_macro_auroc17": 0.8661249806956455,
+   "seg_auroc_prox_rca": 0.9288201180395176,
+   "seg_auroc_mid_rca": 0.9200263256580851,
+   "seg_auroc_dist_rca": 0.9219093124834093,
+   "seg_auroc_pda": 0.8573862532507592,
+   "seg_auroc_posterolateral": 0.8472204042572377,
+   "seg_auroc_left_main": 0.9473114298935678,
+   "seg_auroc_prox_lad": 0.897872993786603,
+   "seg_auroc_mid_lad": 0.8894271574190783,
+   "seg_auroc_dist_lad": 0.8773636265133156,
+   "seg_auroc_D1": 0.8194427453592319,
+   "seg_auroc_D2": 0.7462732605656692,
+   "seg_auroc_prox_lcx": 0.9067606010612208,
+   "seg_auroc_mid_lcx": 0.8771947855064942,
+   "seg_auroc_dist_lcx": 0.8376436170966325,
+   "seg_auroc_om1": 0.8328505314867752,
+   "seg_auroc_om2": 0.8219001958297141,
+   "seg_auroc_bx": 0.7947213136186614,
+   "seg_auroc_lvp": 0.915017151569051,
+   "T1_micro_auroc17": 0.8963760319207573,
+   "T2_r17_all": 0.5094728807731906,
+   "T2_icc17_all": 0.4282352777659134,
+   "T2_mae17_all": 11.936665118767504,
+   "T2_r17_imaged": 0.5372473547281413,
+   "T2_icc17_imaged": 0.46126329805334126,
+   "T2_mae17_imaged": 11.504646603979628,
+   "seg_r_prox_rca": 0.7625992622438034,
+   "seg_r_mid_rca": 0.7248664390055319,
+   "seg_r_dist_rca": 0.6824175104459411,
+   "seg_r_pda": 0.5562767784388839,
+   "seg_r_posterolateral": 0.49923173206127663,
+   "seg_r_left_main": 0.7490602096021903,
+   "seg_r_prox_lad": 0.6660608771076127,
+   "seg_r_mid_lad": 0.6835446669891303,
+   "seg_r_dist_lad": 0.4667793365013196,
+   "seg_r_D1": 0.4590395367919777,
+   "seg_r_D2": 0.260219250027896,
+   "seg_r_prox_lcx": 0.6554766254526387,
+   "seg_r_mid_lcx": 0.4858484127788535,
+   "seg_r_dist_lcx": 0.371431540608473,
+   "seg_r_om1": 0.3864878287242297,
+   "seg_r_om2": 0.43435012698497744,
+   "seg_r_bx": 0.28951489661366486,
+   "seg_mae_prox_rca": 13.879937364526011,
+   "seg_mae_mid_rca": 14.040977132390582,
+   "seg_mae_dist_rca": 8.722396061674909,
+   "seg_mae_pda": 8.572354949270252,
+   "seg_mae_posterolateral": 6.346647108302397,
+   "seg_mae_left_main": 7.327711931651377,
+   "seg_mae_prox_lad": 15.940799462960747,
+   "seg_mae_mid_lad": 17.294390929036304,
+   "seg_mae_dist_lad": 7.243749323617105,
+   "seg_mae_D1": 17.38777899114409,
+   "seg_mae_D2": 13.47396518968406,
+   "seg_mae_prox_lcx": 15.550773770344662,
+   "seg_mae_mid_lcx": 11.124014584626691,
+   "seg_mae_dist_lcx": 6.257509150306479,
+   "seg_mae_om1": 11.261714020432782,
+   "seg_mae_om2": 13.157241399462798,
+   "seg_mae_bx": 7.99703089822246,
+   "T2_r_distal3_imaged": 0.5068761291852445,
+   "T3T4_pressure_pooled_auroc": 0.7648526286611845,
+   "T3_ffr_auroc": 0.757532281205165,
+   "T3_ffr_r": 0.46837849707493256,
+   "T3_ffr_mae": 0.05603186845779419,
+   "T3_ffr_icc": 0.35977897609299486,
+   "T3_ffr_auroc_prox_lad": 0.890625,
+   "T3_ffr_r_prox_lad": 0.5518548974897771,
+   "T3_ffr_mae_prox_lad": 0.04859279580414297,
+   "T3_ffr_auroc_mid_lad": 0.6533333333333333,
+   "T3_ffr_r_mid_lad": 0.4049679960562336,
+   "T3_ffr_mae_mid_lad": 0.06156792252562766,
+   "T4_ifr_auroc": 0.7745000414903328,
+   "T4_ifr_r": 0.501888798082971,
+   "T4_ifr_mae": 0.03953222033110532,
+   "T4_ifr_icc": 0.4182282974937849,
+   "T4_ifr_auroc_prox_lad": 0.7208689927583937,
+   "T4_ifr_r_prox_lad": 0.5345898262992691,
+   "T4_ifr_mae_prox_lad": 0.04284102651476861,
+   "T4_ifr_auroc_mid_lad": 0.7942197712418301,
+   "T4_ifr_r_mid_lad": 0.4856521749547418,
+   "T4_ifr_mae_mid_lad": 0.03764147394044059,
+   "calcif_auprc_macro": 0.13348489869489819,
+   "calcif_auprc_micro": 0.1828084265236856,
+   "seg_calcif_auprc_prox_rca": 0.25546250580763513,
+   "seg_calcif_auprc_mid_rca": 0.19670142612355604,
+   "seg_calcif_auprc_dist_rca": 0.19071337454639273,
+   "seg_calcif_auprc_pda": 0.06504208841592346,
+   "seg_calcif_auprc_posterolateral": 0.08474601683769342,
+   "seg_calcif_auprc_left_main": 0.29926754152163465,
+   "seg_calcif_auprc_prox_lad": 0.19955654608110068,
+   "seg_calcif_auprc_mid_lad": 0.2212330350348251,
+   "seg_calcif_auprc_dist_lad": 0.04102359350233699,
+   "seg_calcif_auprc_D1": 0.07585445748671692,
+   "seg_calcif_auprc_D2": 0.027889976059618946,
+   "seg_calcif_auprc_prox_lcx": 0.20368304816680316,
+   "seg_calcif_auprc_mid_lcx": 0.10212318891371293,
+   "seg_calcif_auprc_dist_lcx": 0.14904617585697877,
+   "seg_calcif_auprc_om1": 0.039881016969430284,
+   "seg_calcif_auprc_om2": 0.07572445028635465,
+   "seg_calcif_auprc_bx": 0.04129483620255555,
+   "seg_calcif_auprc_lvp": NaN,
+   "calcif_auroc_macro": 0.864347495998706,
+   "calcif_auroc_micro": 0.9004997083588882,
+   "seg_calcif_auroc_prox_rca": 0.8694917405396961,
+   "seg_calcif_auroc_mid_rca": 0.8622277178799295,
+   "seg_calcif_auroc_dist_rca": 0.9183006535947712,
+   "seg_calcif_auroc_pda": 0.8876340340980462,
+   "seg_calcif_auroc_posterolateral": 0.9095691021761061,
+   "seg_calcif_auroc_left_main": 0.9129560900674593,
+   "seg_calcif_auroc_prox_lad": 0.8098835722039007,
+   "seg_calcif_auroc_mid_lad": 0.8051955249683508,
+   "seg_calcif_auroc_dist_lad": 0.9157677094570299,
+   "seg_calcif_auroc_D1": 0.8312219305920093,
+   "seg_calcif_auroc_D2": 0.7985569985569986,
+   "seg_calcif_auroc_prox_lcx": 0.8784831262733804,
+   "seg_calcif_auroc_mid_lcx": 0.8495742891431919,
+   "seg_calcif_auroc_dist_lcx": 0.887104561046881,
+   "seg_calcif_auroc_om1": 0.8689844023105222,
+   "seg_calcif_auroc_om2": 0.834838969318916,
+   "seg_calcif_auroc_bx": 0.8541170097508126,
+   "seg_calcif_auroc_lvp": NaN,
+   "thrombus_auprc_macro": 0.19407626064951522,
+   "thrombus_auprc_micro": 0.13336794291212206,
+   "seg_thrombus_auprc_prox_rca": 0.16907494589141425,
+   "seg_thrombus_auprc_mid_rca": 0.343037641616915,
+   "seg_thrombus_auprc_dist_rca": 0.1655878342332623,
+   "seg_thrombus_auprc_pda": NaN,
+   "seg_thrombus_auprc_posterolateral": NaN,
+   "seg_thrombus_auprc_left_main": NaN,
+   "seg_thrombus_auprc_prox_lad": 0.1457684938719318,
+   "seg_thrombus_auprc_mid_lad": 0.14691238763405284,
+   "seg_thrombus_auprc_dist_lad": NaN,
+   "seg_thrombus_auprc_D1": NaN,
+   "seg_thrombus_auprc_D2": NaN,
+   "seg_thrombus_auprc_prox_lcx": NaN,
+   "seg_thrombus_auprc_mid_lcx": NaN,
+   "seg_thrombus_auprc_dist_lcx": NaN,
+   "seg_thrombus_auprc_om1": NaN,
+   "seg_thrombus_auprc_om2": NaN,
+   "seg_thrombus_auprc_bx": NaN,
+   "seg_thrombus_auprc_lvp": NaN,
+   "thrombus_auroc_macro": 0.9076408640739941,
+   "thrombus_auroc_micro": 0.8995536634470196,
+   "seg_thrombus_auroc_prox_rca": 0.9132819925085257,
+   "seg_thrombus_auroc_mid_rca": 0.9112093480171656,
+   "seg_thrombus_auroc_dist_rca": 0.9175048669695003,
+   "seg_thrombus_auroc_pda": NaN,
+   "seg_thrombus_auroc_posterolateral": NaN,
+   "seg_thrombus_auroc_left_main": NaN,
+   "seg_thrombus_auroc_prox_lad": 0.8791646624979959,
+   "seg_thrombus_auroc_mid_lad": 0.9170434503767837,
+   "seg_thrombus_auroc_dist_lad": NaN,
+   "seg_thrombus_auroc_D1": NaN,
+   "seg_thrombus_auroc_D2": NaN,
+   "seg_thrombus_auroc_prox_lcx": NaN,
+   "seg_thrombus_auroc_mid_lcx": NaN,
+   "seg_thrombus_auroc_dist_lcx": NaN,
+   "seg_thrombus_auroc_om1": NaN,
+   "seg_thrombus_auroc_om2": NaN,
+   "seg_thrombus_auroc_bx": NaN,
+   "seg_thrombus_auroc_lvp": NaN,
+   "cto_auprc_macro": 0.10571933138582473,
+   "cto_auprc_micro": 0.15001783126307394,
+   "seg_cto_auprc_prox_rca": 0.33202443768464807,
+   "seg_cto_auprc_mid_rca": 0.20243340809504173,
+   "seg_cto_auprc_dist_rca": 0.13612246306103434,
+   "seg_cto_auprc_pda": 0.0917496854539602,
+   "seg_cto_auprc_posterolateral": 0.01060250124156892,
+   "seg_cto_auprc_left_main": NaN,
+   "seg_cto_auprc_prox_lad": 0.1450846760762886,
+   "seg_cto_auprc_mid_lad": 0.1649537104252166,
+   "seg_cto_auprc_dist_lad": 0.1229459311040553,
+   "seg_cto_auprc_D1": 0.042368589037781665,
+   "seg_cto_auprc_D2": 0.008124107912641862,
+   "seg_cto_auprc_prox_lcx": 0.13588185238088857,
+   "seg_cto_auprc_mid_lcx": 0.0444051700791624,
+   "seg_cto_auprc_dist_lcx": 0.10859752105828907,
+   "seg_cto_auprc_om1": 0.026510489449721848,
+   "seg_cto_auprc_om2": 0.01398542772707185,
+   "seg_cto_auprc_bx": NaN,
+   "seg_cto_auprc_lvp": NaN,
+   "cto_auroc_macro": 0.8333138158936166,
+   "cto_auroc_micro": 0.9034669527404444,
+   "seg_cto_auroc_prox_rca": 0.9329288297090854,
+   "seg_cto_auroc_mid_rca": 0.9269349664625255,
+   "seg_cto_auroc_dist_rca": 0.9002590673575129,
+   "seg_cto_auroc_pda": 0.7610400839972824,
+   "seg_cto_auroc_posterolateral": 0.7340559742372431,
+   "seg_cto_auroc_left_main": NaN,
+   "seg_cto_auroc_prox_lad": 0.8860319712075239,
+   "seg_cto_auroc_mid_lad": 0.9144597109700022,
+   "seg_cto_auroc_dist_lad": 0.8698727625620013,
+   "seg_cto_auroc_D1": 0.8657716444991926,
+   "seg_cto_auroc_D2": 0.6826279421291298,
+   "seg_cto_auroc_prox_lcx": 0.9291396854764107,
+   "seg_cto_auroc_mid_lcx": 0.8384111178358132,
+   "seg_cto_auroc_dist_lcx": 0.692969592408885,
+   "seg_cto_auroc_om1": 0.8288735433750539,
+   "seg_cto_auroc_om2": 0.736330346176591,
+   "seg_cto_auroc_bx": NaN,
+   "seg_cto_auroc_lvp": NaN,
+   "T6_occluded_auroc": 0.943559834564328,
+   "T6_occluded_auprc": 0.4600407042674218,
+   "branch_r": 0.41216002137755803,
+   "branch_auroc": 0.8171135291954356
+  },
+  "A": {
+   "T1_macro_auroc18": 0.8721789481763358,
+   "T1_macro_auroc17": 0.8694968799818162,
+   "seg_auroc_prox_rca": 0.931906423744761,
+   "seg_auroc_mid_rca": 0.9207945644242136,
+   "seg_auroc_dist_rca": 0.9257233523974999,
+   "seg_auroc_pda": 0.8644518614963547,
+   "seg_auroc_posterolateral": 0.8486602325249933,
+   "seg_auroc_left_main": 0.949328658384651,
+   "seg_auroc_prox_lad": 0.9000527019876875,
+   "seg_auroc_mid_lad": 0.8914214788829438,
+   "seg_auroc_dist_lad": 0.8813456186854338,
+   "seg_auroc_D1": 0.8234344628851826,
+   "seg_auroc_D2": 0.7506512327271465,
+   "seg_auroc_prox_lcx": 0.9057087439247336,
+   "seg_auroc_mid_lcx": 0.8836248105000069,
+   "seg_auroc_dist_lcx": 0.8386966910809828,
+   "seg_auroc_om1": 0.8364615712858372,
+   "seg_auroc_om2": 0.8216527689983684,
+   "seg_auroc_bx": 0.80753178576008,
+   "seg_auroc_lvp": 0.917774107483166,
+   "T1_micro_auroc17": 0.8987868701493124,
+   "T2_r17_all": 0.5146133422507265,
+   "T2_icc17_all": 0.4404781728068847,
+   "T2_mae17_all": 11.928172187622044,
+   "T2_r17_imaged": 0.5424480977567083,
+   "T2_icc17_imaged": 0.47335820087816105,
+   "T2_mae17_imaged": 11.474009852149008,
+   "seg_r_prox_rca": 0.776510530499876,
+   "seg_r_mid_rca": 0.7298682312089758,
+   "seg_r_dist_rca": 0.6872549135950721,
+   "seg_r_pda": 0.5580816605362561,
+   "seg_r_posterolateral": 0.4946066623012695,
+   "seg_r_left_main": 0.748909538351769,
+   "seg_r_prox_lad": 0.6728382220450719,
+   "seg_r_mid_lad": 0.689188271747086,
+   "seg_r_dist_lad": 0.4747636478090148,
+   "seg_r_D1": 0.468131277682937,
+   "seg_r_D2": 0.2644970487137307,
+   "seg_r_prox_lcx": 0.6595939492349197,
+   "seg_r_mid_lcx": 0.5022169957399796,
+   "seg_r_dist_lcx": 0.3814262965690692,
+   "seg_r_om1": 0.382054695202375,
+   "seg_r_om2": 0.42661315630174923,
+   "seg_r_bx": 0.30506256432488993,
+   "seg_mae_prox_rca": 13.074421578244477,
+   "seg_mae_mid_rca": 14.048844121928589,
+   "seg_mae_dist_rca": 8.556779042759727,
+   "seg_mae_pda": 9.356495027368016,
+   "seg_mae_posterolateral": 6.587190029345468,
+   "seg_mae_left_main": 6.868475535544783,
+   "seg_mae_prox_lad": 15.79901067533808,
+   "seg_mae_mid_lad": 17.0564116482075,
+   "seg_mae_dist_lad": 7.73238541168023,
+   "seg_mae_D1": 17.49852276807085,
+   "seg_mae_D2": 13.986020524174245,
+   "seg_mae_prox_lcx": 15.204561093824797,
+   "seg_mae_mid_lcx": 11.016669363996069,
+   "seg_mae_dist_lcx": 5.514672680640689,
+   "seg_mae_om1": 11.191488692325631,
+   "seg_mae_om2": 13.29140807316599,
+   "seg_mae_bx": 8.27481121991798,
+   "T2_r_distal3_imaged": 0.5144816193243854,
+   "T3T4_pressure_pooled_auroc": 0.7669315346946318,
+   "T3_ffr_auroc": 0.7553802008608321,
+   "T3_ffr_r": 0.48667172906014855,
+   "T3_ffr_mae": 0.05596512397130331,
+   "T3_ffr_icc": 0.34394696346391407,
+   "T3_ffr_auroc_prox_lad": 0.86328125,
+   "T3_ffr_r_prox_lad": 0.5803332202282095,
+   "T3_ffr_mae_prox_lad": 0.047968817129731195,
+   "T3_ffr_auroc_mid_lad": 0.6622222222222223,
+   "T3_ffr_r_mid_lad": 0.41695772822339916,
+   "T3_ffr_mae_mid_lad": 0.06191586394642674,
+   "T4_ifr_auroc": 0.7774043647830056,
+   "T4_ifr_r": 0.4986916194438929,
+   "T4_ifr_mae": 0.038825752919370474,
+   "T4_ifr_icc": 0.4068578234348066,
+   "T4_ifr_auroc_prox_lad": 0.7294272547728768,
+   "T4_ifr_r_prox_lad": 0.5352379615820702,
+   "T4_ifr_mae_prox_lad": 0.041803231745958326,
+   "T4_ifr_auroc_mid_lad": 0.792687908496732,
+   "T4_ifr_r_mid_lad": 0.4748529455304512,
+   "T4_ifr_mae_mid_lad": 0.03712433644703457,
+   "calcif_auprc_macro": 0.14642866015153413,
+   "calcif_auprc_micro": 0.20039860481742294,
+   "seg_calcif_auprc_prox_rca": 0.2614341044793982,
+   "seg_calcif_auprc_mid_rca": 0.20969881866542212,
+   "seg_calcif_auprc_dist_rca": 0.21897731411545993,
+   "seg_calcif_auprc_pda": 0.0716138840778054,
+   "seg_calcif_auprc_posterolateral": 0.0932309820199943,
+   "seg_calcif_auprc_left_main": 0.32119481619285906,
+   "seg_calcif_auprc_prox_lad": 0.21120902034928754,
+   "seg_calcif_auprc_mid_lad": 0.24184660312575926,
+   "seg_calcif_auprc_dist_lad": 0.058554069339058934,
+   "seg_calcif_auprc_D1": 0.09041331199633146,
+   "seg_calcif_auprc_D2": 0.03336413552849229,
+   "seg_calcif_auprc_prox_lcx": 0.22233244400089605,
+   "seg_calcif_auprc_mid_lcx": 0.11311915716288831,
+   "seg_calcif_auprc_dist_lcx": 0.15403640979506963,
+   "seg_calcif_auprc_om1": 0.05636710141003868,
+   "seg_calcif_auprc_om2": 0.0691918957170954,
+   "seg_calcif_auprc_bx": 0.0627031546002237,
+   "seg_calcif_auprc_lvp": NaN,
+   "calcif_auroc_macro": 0.8745256330404738,
+   "calcif_auroc_micro": 0.9073581869097792,
+   "seg_calcif_auroc_prox_rca": 0.8701185222790643,
+   "seg_calcif_auroc_mid_rca": 0.8687381439621281,
+   "seg_calcif_auroc_dist_rca": 0.9275732905247869,
+   "seg_calcif_auroc_pda": 0.8974375078507725,
+   "seg_calcif_auroc_posterolateral": 0.9039589895621024,
+   "seg_calcif_auroc_left_main": 0.912719998237181,
+   "seg_calcif_auroc_prox_lad": 0.8151803801187785,
+   "seg_calcif_auroc_mid_lad": 0.8229268558293841,
+   "seg_calcif_auroc_dist_lad": 0.9294138798993168,
+   "seg_calcif_auroc_D1": 0.8494838145231846,
+   "seg_calcif_auroc_D2": 0.8311688311688312,
+   "seg_calcif_auroc_prox_lcx": 0.883175293739181,
+   "seg_calcif_auroc_mid_lcx": 0.8509917503756272,
+   "seg_calcif_auroc_dist_lcx": 0.8920848685046373,
+   "seg_calcif_auroc_om1": 0.882542906130874,
+   "seg_calcif_auroc_om2": 0.8382438600764645,
+   "seg_calcif_auroc_bx": 0.8911768689057421,
+   "seg_calcif_auroc_lvp": NaN,
+   "thrombus_auprc_macro": 0.2136109655490867,
+   "thrombus_auprc_micro": 0.14391989290670432,
+   "seg_thrombus_auprc_prox_rca": 0.15479564078306832,
+   "seg_thrombus_auprc_mid_rca": 0.3817280949682644,
+   "seg_thrombus_auprc_dist_rca": 0.18837793760430793,
+   "seg_thrombus_auprc_pda": NaN,
+   "seg_thrombus_auprc_posterolateral": NaN,
+   "seg_thrombus_auprc_left_main": NaN,
+   "seg_thrombus_auprc_prox_lad": 0.1630499401524543,
+   "seg_thrombus_auprc_mid_lad": 0.18010321423733855,
+   "seg_thrombus_auprc_dist_lad": NaN,
+   "seg_thrombus_auprc_D1": NaN,
+   "seg_thrombus_auprc_D2": NaN,
+   "seg_thrombus_auprc_prox_lcx": NaN,
+   "seg_thrombus_auprc_mid_lcx": NaN,
+   "seg_thrombus_auprc_dist_lcx": NaN,
+   "seg_thrombus_auprc_om1": NaN,
+   "seg_thrombus_auprc_om2": NaN,
+   "seg_thrombus_auprc_bx": NaN,
+   "seg_thrombus_auprc_lvp": NaN,
+   "thrombus_auroc_macro": 0.9203285115494004,
+   "thrombus_auroc_micro": 0.9132955444239388,
+   "seg_thrombus_auroc_prox_rca": 0.9237155476044054,
+   "seg_thrombus_auroc_mid_rca": 0.9232304431001499,
+   "seg_thrombus_auroc_dist_rca": 0.9478423101881895,
+   "seg_thrombus_auroc_pda": NaN,
+   "seg_thrombus_auroc_posterolateral": NaN,
+   "seg_thrombus_auroc_left_main": NaN,
+   "seg_thrombus_auroc_prox_lad": 0.8849286515953183,
+   "seg_thrombus_auroc_mid_lad": 0.9219256052589386,
+   "seg_thrombus_auroc_dist_lad": NaN,
+   "seg_thrombus_auroc_D1": NaN,
+   "seg_thrombus_auroc_D2": NaN,
+   "seg_thrombus_auroc_prox_lcx": NaN,
+   "seg_thrombus_auroc_mid_lcx": NaN,
+   "seg_thrombus_auroc_dist_lcx": NaN,
+   "seg_thrombus_auroc_om1": NaN,
+   "seg_thrombus_auroc_om2": NaN,
+   "seg_thrombus_auroc_bx": NaN,
+   "seg_thrombus_auroc_lvp": NaN,
+   "cto_auprc_macro": 0.11784926624608724,
+   "cto_auprc_micro": 0.172478415324675,
+   "seg_cto_auprc_prox_rca": 0.3937479888406,
+   "seg_cto_auprc_mid_rca": 0.22954063238168704,
+   "seg_cto_auprc_dist_rca": 0.13945038329137685,
+   "seg_cto_auprc_pda": 0.07574826261495382,
+   "seg_cto_auprc_posterolateral": 0.012640348493143432,
+   "seg_cto_auprc_left_main": NaN,
+   "seg_cto_auprc_prox_lad": 0.18299230769825675,
+   "seg_cto_auprc_mid_lad": 0.18114567189347885,
+   "seg_cto_auprc_dist_lad": 0.13597143554899954,
+   "seg_cto_auprc_D1": 0.05024144029850469,
+   "seg_cto_auprc_D2": 0.010471162334875465,
+   "seg_cto_auprc_prox_lcx": 0.14855086908582127,
+   "seg_cto_auprc_mid_lcx": 0.046775932246142925,
+   "seg_cto_auprc_dist_lcx": 0.10864793080016798,
+   "seg_cto_auprc_om1": 0.034627927634366194,
+   "seg_cto_auprc_om2": 0.01718670052893373,
+   "seg_cto_auprc_bx": NaN,
+   "seg_cto_auprc_lvp": NaN,
+   "cto_auroc_macro": 0.8514740047386222,
+   "cto_auroc_micro": 0.9139894450775671,
+   "seg_cto_auroc_prox_rca": 0.9461123433633115,
+   "seg_cto_auroc_mid_rca": 0.9370778652668417,
+   "seg_cto_auroc_dist_rca": 0.9053828439838802,
+   "seg_cto_auroc_pda": 0.8061680357400202,
+   "seg_cto_auroc_posterolateral": 0.7342053716676074,
+   "seg_cto_auroc_left_main": NaN,
+   "seg_cto_auroc_prox_lad": 0.891581615898911,
+   "seg_cto_auroc_mid_lad": 0.9136030216772498,
+   "seg_cto_auroc_dist_lad": 0.8633814966573216,
+   "seg_cto_auroc_D1": 0.8883192116258553,
+   "seg_cto_auroc_D2": 0.7369898510041027,
+   "seg_cto_auroc_prox_lcx": 0.9321970397779833,
+   "seg_cto_auroc_mid_lcx": 0.8593484144294344,
+   "seg_cto_auroc_dist_lcx": 0.7222989001509597,
+   "seg_cto_auroc_om1": 0.8439460841273531,
+   "seg_cto_auroc_om2": 0.791497975708502,
+   "seg_cto_auroc_bx": NaN,
+   "seg_cto_auroc_lvp": NaN,
+   "T6_occluded_auroc": 0.9448268637211584,
+   "T6_occluded_auprc": 0.45871161774988334,
+   "branch_r": 0.41414958072331537,
+   "branch_auroc": 0.8218348450968519
+  },
+  "N": {
+   "T1_macro_auroc18": 0.8770321243606545,
+   "T1_macro_auroc17": 0.873806731450289,
+   "seg_auroc_prox_rca": 0.9294074074074075,
+   "seg_auroc_mid_rca": 0.9178923917119644,
+   "seg_auroc_dist_rca": 0.924414601381951,
+   "seg_auroc_pda": 0.8599519245517105,
+   "seg_auroc_posterolateral": 0.8568643449072256,
+   "seg_auroc_left_main": 0.9514868472573239,
+   "seg_auroc_prox_lad": 0.9027047064408661,
+   "seg_auroc_mid_lad": 0.8920324445996818,
+   "seg_auroc_dist_lad": 0.8830198128391002,
+   "seg_auroc_D1": 0.8196110680676191,
+   "seg_auroc_D2": 0.7612291297858308,
+   "seg_auroc_prox_lcx": 0.909837695634726,
+   "seg_auroc_mid_lcx": 0.8773463855010312,
+   "seg_auroc_dist_lcx": 0.8829612157101638,
+   "seg_auroc_om1": 0.8445639692209487,
+   "seg_auroc_om2": 0.8342961744925814,
+   "seg_auroc_bx": 0.8070943151447801,
+   "seg_auroc_lvp": 0.9318638038368695,
+   "T1_micro_auroc17": 0.8978987764120502,
+   "T2_r17_all": 0.5125511307260745,
+   "T2_icc17_all": 0.4391232545606772,
+   "T2_mae17_all": 12.148659082018522,
+   "T2_r17_imaged": 0.5425675734769542,
+   "T2_icc17_imaged": 0.47313179016062773,
+   "T2_mae17_imaged": 11.6844624158598,
+   "seg_r_prox_rca": 0.765951033055903,
+   "seg_r_mid_rca": 0.7272525170278848,
+   "seg_r_dist_rca": 0.6925917599001918,
+   "seg_r_pda": 0.554596496481933,
+   "seg_r_posterolateral": 0.48250381386879365,
+   "seg_r_left_main": 0.7510162370979214,
+   "seg_r_prox_lad": 0.67563621002902,
+   "seg_r_mid_lad": 0.6922431310961289,
+   "seg_r_dist_lad": 0.4767915158612107,
+   "seg_r_D1": 0.45698784863848596,
+   "seg_r_D2": 0.2614813501254217,
+   "seg_r_prox_lcx": 0.676962157977513,
+   "seg_r_mid_lcx": 0.4860318475333336,
+   "seg_r_dist_lcx": 0.396546824953651,
+   "seg_r_om1": 0.38119292768179736,
+   "seg_r_om2": 0.4239727228165196,
+   "seg_r_bx": 0.32189035496251195,
+   "seg_mae_prox_rca": 13.356017894564244,
+   "seg_mae_mid_rca": 14.260363010302022,
+   "seg_mae_dist_rca": 8.845048920529134,
+   "seg_mae_pda": 9.692909209771766,
+   "seg_mae_posterolateral": 6.613919176871588,
+   "seg_mae_left_main": 6.759531097357327,
+   "seg_mae_prox_lad": 15.753388985085568,
+   "seg_mae_mid_lad": 17.09103324893789,
+   "seg_mae_dist_lad": 7.883050914013882,
+   "seg_mae_D1": 18.18613122307324,
+   "seg_mae_D2": 14.864524742699857,
+   "seg_mae_prox_lcx": 15.144791168022978,
+   "seg_mae_mid_lcx": 10.716474590602818,
+   "seg_mae_dist_lcx": 5.060470157402334,
+   "seg_mae_om1": 11.166751731920037,
+   "seg_mae_om2": 13.617557523808678,
+   "seg_mae_bx": 9.623897474653244,
+   "T2_r_distal3_imaged": 0.5219767002383512,
+   "T3T4_pressure_pooled_auroc": 0.766354060796452,
+   "T3_ffr_auroc": 0.7568149210903874,
+   "T3_ffr_r": 0.47804263280972614,
+   "T3_ffr_mae": 0.05764103301366171,
+   "T3_ffr_icc": 0.3331328830434552,
+   "T3_ffr_auroc_prox_lad": 0.890625,
+   "T3_ffr_r_prox_lad": 0.5482079858438825,
+   "T3_ffr_mae_prox_lad": 0.053279401585459726,
+   "T3_ffr_auroc_mid_lad": 0.6688888888888889,
+   "T3_ffr_r_mid_lad": 0.43433805174602785,
+   "T3_ffr_mae_mid_lad": 0.0608868982625562,
+   "T4_ifr_auroc": 0.7736287445025309,
+   "T4_ifr_r": 0.47233071527844894,
+   "T4_ifr_mae": 0.03892537778074091,
+   "T4_ifr_icc": 0.4021984854071345,
+   "T4_ifr_auroc_prox_lad": 0.7264647794601712,
+   "T4_ifr_r_prox_lad": 0.46237486109459663,
+   "T4_ifr_mae_prox_lad": 0.0437058039009571,
+   "T4_ifr_auroc_mid_lad": 0.791156045751634,
+   "T4_ifr_r_mid_lad": 0.4911460383608869,
+   "T4_ifr_mae_mid_lad": 0.03619370571204594,
+   "calcif_auprc_macro": 0.13761643135527943,
+   "calcif_auprc_micro": 0.19606586537167203,
+   "seg_calcif_auprc_prox_rca": 0.27065635824984957,
+   "seg_calcif_auprc_mid_rca": 0.19654071314262397,
+   "seg_calcif_auprc_dist_rca": 0.18316047745561445,
+   "seg_calcif_auprc_pda": 0.07357419770394716,
+   "seg_calcif_auprc_posterolateral": 0.06163310210958066,
+   "seg_calcif_auprc_left_main": 0.3089318526710111,
+   "seg_calcif_auprc_prox_lad": 0.20119772176853606,
+   "seg_calcif_auprc_mid_lad": 0.2343533140842162,
+   "seg_calcif_auprc_dist_lad": 0.06362551204376199,
+   "seg_calcif_auprc_D1": 0.08650927837216994,
+   "seg_calcif_auprc_D2": 0.019821253467415447,
+   "seg_calcif_auprc_prox_lcx": 0.23705263225654036,
+   "seg_calcif_auprc_mid_lcx": 0.07881595281305556,
+   "seg_calcif_auprc_dist_lcx": 0.14060825938468768,
+   "seg_calcif_auprc_om1": 0.06912047343556543,
+   "seg_calcif_auprc_om2": 0.055791281172386506,
+   "seg_calcif_auprc_bx": 0.058086952908787945,
+   "seg_calcif_auprc_lvp": NaN,
+   "calcif_auroc_macro": 0.8754001638044313,
+   "calcif_auroc_micro": 0.906179305090428,
+   "seg_calcif_auroc_prox_rca": 0.8752196664974421,
+   "seg_calcif_auroc_mid_rca": 0.8631388400787711,
+   "seg_calcif_auroc_dist_rca": 0.9263234338569736,
+   "seg_calcif_auroc_pda": 0.9083372349293716,
+   "seg_calcif_auroc_posterolateral": 0.9048545488234204,
+   "seg_calcif_auroc_left_main": 0.908366464886849,
+   "seg_calcif_auroc_prox_lad": 0.808094635610036,
+   "seg_calcif_auroc_mid_lad": 0.8341192965807196,
+   "seg_calcif_auroc_dist_lad": 0.9324883135562747,
+   "seg_calcif_auroc_D1": 0.8396500437445319,
+   "seg_calcif_auroc_D2": 0.8175966009299342,
+   "seg_calcif_auroc_prox_lcx": 0.8846688827953859,
+   "seg_calcif_auroc_mid_lcx": 0.8484072460618202,
+   "seg_calcif_auroc_dist_lcx": 0.9078007877016897,
+   "seg_calcif_auroc_om1": 0.9052319677725434,
+   "seg_calcif_auroc_om2": 0.8467640299503298,
+   "seg_calcif_auroc_bx": 0.8707407908992416,
+   "seg_calcif_auroc_lvp": NaN,
+   "thrombus_auprc_macro": 0.2033323030750621,
+   "thrombus_auprc_micro": 0.13939891822421305,
+   "seg_thrombus_auprc_prox_rca": 0.09240783234712147,
+   "seg_thrombus_auprc_mid_rca": 0.35970412031421434,
+   "seg_thrombus_auprc_dist_rca": 0.21366897034872923,
+   "seg_thrombus_auprc_pda": NaN,
+   "seg_thrombus_auprc_posterolateral": NaN,
+   "seg_thrombus_auprc_left_main": NaN,
+   "seg_thrombus_auprc_prox_lad": 0.15061192169132742,
+   "seg_thrombus_auprc_mid_lad": 0.200268670673918,
+   "seg_thrombus_auprc_dist_lad": NaN,
+   "seg_thrombus_auprc_D1": NaN,
+   "seg_thrombus_auprc_D2": NaN,
+   "seg_thrombus_auprc_prox_lcx": NaN,
+   "seg_thrombus_auprc_mid_lcx": NaN,
+   "seg_thrombus_auprc_dist_lcx": NaN,
+   "seg_thrombus_auprc_om1": NaN,
+   "seg_thrombus_auprc_om2": NaN,
+   "seg_thrombus_auprc_bx": NaN,
+   "seg_thrombus_auprc_lvp": NaN,
+   "thrombus_auroc_macro": 0.9152214509677329,
+   "thrombus_auroc_micro": 0.913428804256645,
+   "seg_thrombus_auroc_prox_rca": 0.8966148599541567,
+   "seg_thrombus_auroc_mid_rca": 0.9186650121503541,
+   "seg_thrombus_auroc_dist_rca": 0.953917009157113,
+   "seg_thrombus_auroc_pda": NaN,
+   "seg_thrombus_auroc_posterolateral": NaN,
+   "seg_thrombus_auroc_left_main": NaN,
+   "seg_thrombus_auroc_prox_lad": 0.885626102292769,
+   "seg_thrombus_auroc_mid_lad": 0.9212842712842713,
+   "seg_thrombus_auroc_dist_lad": NaN,
+   "seg_thrombus_auroc_D1": NaN,
+   "seg_thrombus_auroc_D2": NaN,
+   "seg_thrombus_auroc_prox_lcx": NaN,
+   "seg_thrombus_auroc_mid_lcx": NaN,
+   "seg_thrombus_auroc_dist_lcx": NaN,
+   "seg_thrombus_auroc_om1": NaN,
+   "seg_thrombus_auroc_om2": NaN,
+   "seg_thrombus_auroc_bx": NaN,
+   "seg_thrombus_auroc_lvp": NaN,
+   "cto_auprc_macro": 0.10156729695680419,
+   "cto_auprc_micro": 0.14573202021568193,
+   "seg_cto_auprc_prox_rca": 0.375646305432342,
+   "seg_cto_auprc_mid_rca": 0.1960624419529375,
+   "seg_cto_auprc_dist_rca": 0.08171155684658504,
+   "seg_cto_auprc_pda": 0.04707560506375754,
+   "seg_cto_auprc_posterolateral": 0.008802860633690781,
+   "seg_cto_auprc_left_main": NaN,
+   "seg_cto_auprc_prox_lad": 0.13211869592298478,
+   "seg_cto_auprc_mid_lad": 0.15117656566935528,
+   "seg_cto_auprc_dist_lad": 0.12033424851661169,
+   "seg_cto_auprc_D1": 0.02901047179328947,
+   "seg_cto_auprc_D2": 0.017922264589887833,
+   "seg_cto_auprc_prox_lcx": 0.15256683561586687,
+   "seg_cto_auprc_mid_lcx": 0.038787116601668635,
+   "seg_cto_auprc_dist_lcx": 0.11207729470079134,
+   "seg_cto_auprc_om1": 0.030735804608470703,
+   "seg_cto_auprc_om2": 0.029481386403823265,
+   "seg_cto_auprc_bx": NaN,
+   "seg_cto_auprc_lvp": NaN,
+   "cto_auroc_macro": 0.8616313337405439,
+   "cto_auroc_micro": 0.9144747192196859,
+   "seg_cto_auroc_prox_rca": 0.9439174684230421,
+   "seg_cto_auroc_mid_rca": 0.9386585010207057,
+   "seg_cto_auroc_dist_rca": 0.9166666666666666,
+   "seg_cto_auroc_pda": 0.8215675375208449,
+   "seg_cto_auroc_posterolateral": 0.716742472029481,
+   "seg_cto_auroc_left_main": NaN,
+   "seg_cto_auroc_prox_lad": 0.8773298656263546,
+   "seg_cto_auroc_mid_lad": 0.9102939566455003,
+   "seg_cto_auroc_dist_lad": 0.9091007116670261,
+   "seg_cto_auroc_D1": 0.8662627136983337,
+   "seg_cto_auroc_D2": 0.7714181602245735,
+   "seg_cto_auroc_prox_lcx": 0.9013876040703053,
+   "seg_cto_auroc_mid_lcx": 0.8536901485651642,
+   "seg_cto_auroc_dist_lcx": 0.7987923226223852,
+   "seg_cto_auroc_om1": 0.8537731151024203,
+   "seg_cto_auroc_om2": 0.844868762225356,
+   "seg_cto_auroc_bx": NaN,
+   "seg_cto_auroc_lvp": NaN,
+   "T6_occluded_auroc": 0.9396449050407466,
+   "T6_occluded_auprc": 0.403709947239366,
+   "branch_r": 0.4118036449393519,
+   "branch_auroc": 0.8262301323100995
+  },
+  "M": {
+   "T1_macro_auroc18": 0.8790929482464872,
+   "T1_macro_auroc17": 0.8762163468403433,
+   "seg_auroc_prox_rca": 0.9298581815071423,
+   "seg_auroc_mid_rca": 0.9198914282665271,
+   "seg_auroc_dist_rca": 0.9304403259409413,
+   "seg_auroc_pda": 0.8658510087152727,
+   "seg_auroc_posterolateral": 0.8592640586868184,
+   "seg_auroc_left_main": 0.9490712989000819,
+   "seg_auroc_prox_lad": 0.9034602061651565,
+   "seg_auroc_mid_lad": 0.8961600136788826,
+   "seg_auroc_dist_lad": 0.885342806779231,
+   "seg_auroc_D1": 0.823704051072236,
+   "seg_auroc_D2": 0.7580956393046365,
+   "seg_auroc_prox_lcx": 0.9120738395683774,
+   "seg_auroc_mid_lcx": 0.8809277646512518,
+   "seg_auroc_dist_lcx": 0.8747455858255297,
+   "seg_auroc_om1": 0.848483770919486,
+   "seg_auroc_om2": 0.8432165628858345,
+   "seg_auroc_bx": 0.8150913534184306,
+   "seg_auroc_lvp": 0.9279951721509339,
+   "T1_micro_auroc17": 0.9010637793453056,
+   "T2_r17_all": 0.5211734740025806,
+   "T2_icc17_all": 0.44346749875100183,
+   "T2_mae17_all": 11.981127765305768,
+   "T2_r17_imaged": 0.5499483906290913,
+   "T2_icc17_imaged": 0.4768967566949771,
+   "T2_mae17_imaged": 11.533752773899494,
+   "seg_r_prox_rca": 0.7715179624324228,
+   "seg_r_mid_rca": 0.7311410951907636,
+   "seg_r_dist_rca": 0.695060289865406,
+   "seg_r_pda": 0.565024790857854,
+   "seg_r_posterolateral": 0.4918075014445121,
+   "seg_r_left_main": 0.7528637829787227,
+   "seg_r_prox_lad": 0.6780776298682386,
+   "seg_r_mid_lad": 0.6960824724645281,
+   "seg_r_dist_lad": 0.4851111959710092,
+   "seg_r_D1": 0.46753510010394933,
+   "seg_r_D2": 0.2891208576547182,
+   "seg_r_prox_lcx": 0.6743647572990846,
+   "seg_r_mid_lcx": 0.48942544231644614,
+   "seg_r_dist_lcx": 0.39842938073710105,
+   "seg_r_om1": 0.39319651376256776,
+   "seg_r_om2": 0.44797144710820813,
+   "seg_r_bx": 0.3223924206390208,
+   "seg_mae_prox_rca": 13.16128578898789,
+   "seg_mae_mid_rca": 14.136219845789608,
+   "seg_mae_dist_rca": 8.593527321074665,
+   "seg_mae_pda": 9.426643031122234,
+   "seg_mae_posterolateral": 6.6036840094514115,
+   "seg_mae_left_main": 6.815525011105535,
+   "seg_mae_prox_lad": 15.730224726244614,
+   "seg_mae_mid_lad": 16.90392907901835,
+   "seg_mae_dist_lad": 7.781266829224509,
+   "seg_mae_D1": 17.899959609861178,
+   "seg_mae_D2": 14.510449078506463,
+   "seg_mae_prox_lcx": 15.123021631163237,
+   "seg_mae_mid_lcx": 10.738447334505029,
+   "seg_mae_dist_lcx": 5.1012901426674135,
+   "seg_mae_om1": 10.998545040862876,
+   "seg_mae_om2": 13.332543489521003,
+   "seg_mae_bx": 9.217235187185388,
+   "T2_r_distal3_imaged": 0.5262002888578388,
+   "T3T4_pressure_pooled_auroc": 0.7691490344636422,
+   "T3_ffr_auroc": 0.774390243902439,
+   "T3_ffr_r": 0.4958246306200561,
+   "T3_ffr_mae": 0.05707238931655884,
+   "T3_ffr_icc": 0.3454041809872402,
+   "T3_ffr_auroc_prox_lad": 0.90625,
+   "T3_ffr_r_prox_lad": 0.5742601573826077,
+   "T3_ffr_mae_prox_lad": 0.052213236615061775,
+   "T3_ffr_auroc_mid_lad": 0.6777777777777778,
+   "T3_ffr_r_mid_lad": 0.4463392810949182,
+   "T3_ffr_mae_mid_lad": 0.06068850295488225,
+   "T4_ifr_auroc": 0.7740021574973032,
+   "T4_ifr_r": 0.48473897984831943,
+   "T4_ifr_mae": 0.03856497099182822,
+   "T4_ifr_icc": 0.4073382006390714,
+   "T4_ifr_auroc_prox_lad": 0.717577353522054,
+   "T4_ifr_r_prox_lad": 0.47228901625764447,
+   "T4_ifr_mae_prox_lad": 0.04337910345196724,
+   "T4_ifr_auroc_mid_lad": 0.796875,
+   "T4_ifr_r_mid_lad": 0.49955360447482483,
+   "T4_ifr_mae_mid_lad": 0.035814038157463084,
+   "calcif_auprc_macro": 0.14754558003819107,
+   "calcif_auprc_micro": 0.2015788267709973,
+   "seg_calcif_auprc_prox_rca": 0.26410798742439634,
+   "seg_calcif_auprc_mid_rca": 0.2041018168549543,
+   "seg_calcif_auprc_dist_rca": 0.2307332902452884,
+   "seg_calcif_auprc_pda": 0.07859336584668662,
+   "seg_calcif_auprc_posterolateral": 0.07224919559151542,
+   "seg_calcif_auprc_left_main": 0.30742744797997446,
+   "seg_calcif_auprc_prox_lad": 0.20900196805227345,
+   "seg_calcif_auprc_mid_lad": 0.24549916459176052,
+   "seg_calcif_auprc_dist_lad": 0.0965068413146366,
+   "seg_calcif_auprc_D1": 0.09850094091794537,
+   "seg_calcif_auprc_D2": 0.035296852035238684,
+   "seg_calcif_auprc_prox_lcx": 0.2231885441054743,
+   "seg_calcif_auprc_mid_lcx": 0.08409708323818431,
+   "seg_calcif_auprc_dist_lcx": 0.1635297584852974,
+   "seg_calcif_auprc_om1": 0.06897171669344755,
+   "seg_calcif_auprc_om2": 0.06669952853761608,
+   "seg_calcif_auprc_bx": 0.059769358734558874,
+   "seg_calcif_auprc_lvp": NaN,
+   "calcif_auroc_macro": 0.8768831155276832,
+   "calcif_auroc_micro": 0.9076030587084936,
+   "seg_calcif_auroc_prox_rca": 0.8701185222790643,
+   "seg_calcif_auroc_mid_rca": 0.8668496142192912,
+   "seg_calcif_auroc_dist_rca": 0.9313687268279631,
+   "seg_calcif_auroc_pda": 0.9023877767754165,
+   "seg_calcif_auroc_posterolateral": 0.9099602659913943,
+   "seg_calcif_auroc_left_main": 0.9077195732718865,
+   "seg_calcif_auroc_prox_lad": 0.8110502699825082,
+   "seg_calcif_auroc_mid_lad": 0.833587434440942,
+   "seg_calcif_auroc_dist_lad": 0.9328478964401294,
+   "seg_calcif_auroc_D1": 0.8494109069699621,
+   "seg_calcif_auroc_D2": 0.835602052268719,
+   "seg_calcif_auroc_prox_lcx": 0.884059192083212,
+   "seg_calcif_auroc_mid_lcx": 0.8476181926424312,
+   "seg_calcif_auroc_dist_lcx": 0.9045737517469191,
+   "seg_calcif_auroc_om1": 0.9016779584838447,
+   "seg_calcif_auroc_om2": 0.8397477309553817,
+   "seg_calcif_auroc_bx": 0.8784330985915493,
+   "seg_calcif_auroc_lvp": NaN,
+   "thrombus_auprc_macro": 0.21787117812419216,
+   "thrombus_auprc_micro": 0.14875791568386784,
+   "seg_thrombus_auprc_prox_rca": 0.15094425714918594,
+   "seg_thrombus_auprc_mid_rca": 0.36001114521277267,
+   "seg_thrombus_auprc_dist_rca": 0.20663783780356604,
+   "seg_thrombus_auprc_pda": NaN,
+   "seg_thrombus_auprc_posterolateral": NaN,
+   "seg_thrombus_auprc_left_main": NaN,
+   "seg_thrombus_auprc_prox_lad": 0.16367725390149374,
+   "seg_thrombus_auprc_mid_lad": 0.20808539655394231,
+   "seg_thrombus_auprc_dist_lad": NaN,
+   "seg_thrombus_auprc_D1": NaN,
+   "seg_thrombus_auprc_D2": NaN,
+   "seg_thrombus_auprc_prox_lcx": NaN,
+   "seg_thrombus_auprc_mid_lcx": NaN,
+   "seg_thrombus_auprc_dist_lcx": NaN,
+   "seg_thrombus_auprc_om1": NaN,
+   "seg_thrombus_auprc_om2": NaN,
+   "seg_thrombus_auprc_bx": NaN,
+   "seg_thrombus_auprc_lvp": NaN,
+   "thrombus_auroc_macro": 0.9206180185715178,
+   "thrombus_auroc_micro": 0.9162708817678499,
+   "seg_thrombus_auroc_prox_rca": 0.9103189467210824,
+   "seg_thrombus_auroc_mid_rca": 0.9194509073987901,
+   "seg_thrombus_auroc_dist_rca": 0.9464002451510564,
+   "seg_thrombus_auroc_pda": NaN,
+   "seg_thrombus_auroc_posterolateral": NaN,
+   "seg_thrombus_auroc_left_main": NaN,
+   "seg_thrombus_auroc_prox_lad": 0.9009459676126342,
+   "seg_thrombus_auroc_mid_lad": 0.925974025974026,
+   "seg_thrombus_auroc_dist_lad": NaN,
+   "seg_thrombus_auroc_D1": NaN,
+   "seg_thrombus_auroc_D2": NaN,
+   "seg_thrombus_auroc_prox_lcx": NaN,
+   "seg_thrombus_auroc_mid_lcx": NaN,
+   "seg_thrombus_auroc_dist_lcx": NaN,
+   "seg_thrombus_auroc_om1": NaN,
+   "seg_thrombus_auroc_om2": NaN,
+   "seg_thrombus_auroc_bx": NaN,
+   "seg_thrombus_auroc_lvp": NaN,
+   "cto_auprc_macro": 0.11653606769606226,
+   "cto_auprc_micro": 0.1754177061845609,
+   "seg_cto_auprc_prox_rca": 0.38042465061685776,
+   "seg_cto_auprc_mid_rca": 0.23945627764794508,
+   "seg_cto_auprc_dist_rca": 0.16356962144209183,
+   "seg_cto_auprc_pda": 0.08027635108806187,
+   "seg_cto_auprc_posterolateral": 0.014831735362107022,
+   "seg_cto_auprc_left_main": NaN,
+   "seg_cto_auprc_prox_lad": 0.18969377774300097,
+   "seg_cto_auprc_mid_lad": 0.1803242046667636,
+   "seg_cto_auprc_dist_lad": 0.15171496850305902,
+   "seg_cto_auprc_D1": 0.040522379172905215,
+   "seg_cto_auprc_D2": 0.011835869149903953,
+   "seg_cto_auprc_prox_lcx": 0.14526658602837603,
+   "seg_cto_auprc_mid_lcx": 0.03890056262175862,
+   "seg_cto_auprc_dist_lcx": 0.0605580352948525,
+   "seg_cto_auprc_om1": 0.03487691759211128,
+   "seg_cto_auprc_om2": 0.015789078511139303,
+   "seg_cto_auprc_bx": NaN,
+   "seg_cto_auprc_lvp": NaN,
+   "cto_auroc_macro": 0.8599880060936125,
+   "cto_auroc_micro": 0.9151736395623884,
+   "seg_cto_auroc_prox_rca": 0.9438925064009757,
+   "seg_cto_auroc_mid_rca": 0.9386176727909011,
+   "seg_cto_auroc_dist_rca": 0.9127806563039723,
+   "seg_cto_auroc_pda": 0.8169456282296749,
+   "seg_cto_auroc_posterolateral": 0.731831612496265,
+   "seg_cto_auroc_left_main": NaN,
+   "seg_cto_auroc_prox_lad": 0.8914042899738609,
+   "seg_cto_auroc_mid_lad": 0.9167861834902562,
+   "seg_cto_auroc_dist_lad": 0.9186974336855726,
+   "seg_cto_auroc_D1": 0.8711650824829791,
+   "seg_cto_auroc_D2": 0.7574228028503563,
+   "seg_cto_auroc_prox_lcx": 0.9069333950046253,
+   "seg_cto_auroc_mid_lcx": 0.8498132943554373,
+   "seg_cto_auroc_dist_lcx": 0.7884623679102868,
+   "seg_cto_auroc_om1": 0.8402443477972179,
+   "seg_cto_auroc_om2": 0.8148228176318064,
+   "seg_cto_auroc_bx": NaN,
+   "seg_cto_auroc_lvp": NaN,
+   "T6_occluded_auroc": 0.9440832255486739,
+   "T6_occluded_auprc": 0.4556950791272072,
+   "branch_r": 0.42529266165297575,
+   "branch_auroc": 0.830529492143245
+  }
+ },
+ "M-A": {
+  "common_scale": {
+   "point": 0.3048933354295034,
+   "ci95": [
+    -0.029559483696036556,
+    0.7053215347534991
+   ]
+  },
+  "agreed": 0.5443960205984195,
+  "metrics": {
+   "T1_macro_auroc18": {
+    "diff": 0.006914000070151416,
+    "ci95": [
+     0.00413867683519632,
+     0.009801934138065392
+    ],
+    "sd": 0.0014717412791908156
+   },
+   "T1_macro_auroc17": {
+    "diff": 0.00671946685852709,
+    "ci95": [
+     0.003967819417922222,
+     0.009398956089806265
+    ],
+    "sd": 0.0014015642078229874
+   },
+   "seg_auroc_prox_rca": {
+    "diff": -0.0020482422376186804,
+    "ci95": [
+     -0.005274397214085821,
+     0.0013198111329205209
+    ],
+    "sd": 0.0017201155374596852
+   },
+   "seg_auroc_mid_rca": {
+    "diff": -0.0009031361576864461,
+    "ci95": [
+     -0.003990410589731833,
+     0.002278709176057205
+    ],
+    "sd": 0.0016107137785284335
+   },
+   "seg_auroc_dist_rca": {
+    "diff": 0.004716973543441361,
+    "ci95": [
+     -0.0018678313449460775,
+     0.011657336573406759
+    ],
+    "sd": 0.0035008003712298772
+   },
+   "seg_auroc_pda": {
+    "diff": 0.0013991472189179843,
+    "ci95": [
+     -0.009223929197083886,
+     0.011811117641926534
+    ],
+    "sd": 0.00527984357073173
+   },
+   "seg_auroc_posterolateral": {
+    "diff": 0.010603826161825092,
+    "ci95": [
+     -0.006142191119195106,
+     0.028108535302825536
+    ],
+    "sd": 0.008921320158190011
+   },
+   "seg_auroc_left_main": {
+    "diff": -0.0002573594845690641,
+    "ci95": [
+     -0.00416399277544203,
+     0.0036677202102322133
+    ],
+    "sd": 0.0019877466794718376
+   },
+   "seg_auroc_prox_lad": {
+    "diff": 0.003407504177469045,
+    "ci95": [
+     -0.001634347080601123,
+     0.008560510456154179
+    ],
+    "sd": 0.0025706204149014713
+   },
+   "seg_auroc_mid_lad": {
+    "diff": 0.004738534795938887,
+    "ci95": [
+     0.000342652735885976,
+     0.009385866537902614
+    ],
+    "sd": 0.002271583522888624
+   },
+   "seg_auroc_dist_lad": {
+    "diff": 0.003997188093797233,
+    "ci95": [
+     -0.010827460310501524,
+     0.01995536803897258
+    ],
+    "sd": 0.00776794074745054
+   },
+   "seg_auroc_D1": {
+    "diff": 0.0002695881870533601,
+    "ci95": [
+     -0.009545220572702077,
+     0.010234938185877144
+    ],
+    "sd": 0.005126783825944754
+   },
+   "seg_auroc_D2": {
+    "diff": 0.007444406577490015,
+    "ci95": [
+     -0.005685572383364365,
+     0.021591999457192628
+    ],
+    "sd": 0.006843141756840566
+   },
+   "seg_auroc_prox_lcx": {
+    "diff": 0.006365095643643848,
+    "ci95": [
+     0.0002594265631803317,
+     0.011887607775944813
+    ],
+    "sd": 0.002928657021572429
+   },
+   "seg_auroc_mid_lcx": {
+    "diff": -0.0026970458487550752,
+    "ci95": [
+     -0.012192732159741329,
+     0.006764294964604922
+    ],
+    "sd": 0.0047570020130405745
+   },
+   "seg_auroc_dist_lcx": {
+    "diff": 0.03604889474454698,
+    "ci95": [
+     0.015919209570070512,
+     0.058561884112689096
+    ],
+    "sd": 0.010880424521464135
+   },
+   "seg_auroc_om1": {
+    "diff": 0.012022199633648811,
+    "ci95": [
+     -0.0014060855066717142,
+     0.02534376204770474
+    ],
+    "sd": 0.006748090653950096
+   },
+   "seg_auroc_om2": {
+    "diff": 0.0215637938874661,
+    "ci95": [
+     0.010781393436831457,
+     0.03300246995918605
+    ],
+    "sd": 0.005747822188867592
+   },
+   "seg_auroc_bx": {
+    "diff": 0.007559567658350641,
+    "ci95": [
+     -0.008236842864906928,
+     0.02465163794021126
+    ],
+    "sd": 0.008290890019475179
+   },
+   "seg_auroc_lvp": {
+    "diff": 0.010221064667767843,
+    "ci95": [
+     -0.00974825048347358,
+     0.03406810300752195
+    ],
+    "sd": 0.011376231006140223
+   },
+   "T1_micro_auroc17": {
+    "diff": 0.0022769091959932153,
+    "ci95": [
+     0.0006728350737762428,
+     0.003959250750575313
+    ],
+    "sd": 0.0008633173580587138
+   },
+   "T2_r17_all": {
+    "diff": 0.006560131751854104,
+    "ci95": [
+     0.0018882715102671005,
+     0.011164421071860366
+    ],
+    "sd": 0.0023518880237369676
+   },
+   "T2_icc17_all": {
+    "diff": 0.002989325944117105,
+    "ci95": [
+     -0.0010133936757539986,
+     0.006838351243580492
+    ],
+    "sd": 0.0020207575338110294
+   },
+   "T2_mae17_all": {
+    "diff": 0.05295557768372383,
+    "ci95": [
+     0.020474962522759644,
+     0.08598078718080039
+    ],
+    "sd": 0.016661090692346163
+   },
+   "T2_r17_imaged": {
+    "diff": 0.007500292872382963,
+    "ci95": [
+     0.002529551329405075,
+     0.01241805121099491
+    ],
+    "sd": 0.0025282568949997744
+   },
+   "T2_icc17_imaged": {
+    "diff": 0.003538555816816058,
+    "ci95": [
+     -0.000915627287653585,
+     0.007720566407932439
+    ],
+    "sd": 0.002203962124319502
+   },
+   "T2_mae17_imaged": {
+    "diff": 0.05974292175048568,
+    "ci95": [
+     0.02417299719318957,
+     0.09718057496970535
+    ],
+    "sd": 0.018649460380129435
+   },
+   "seg_r_prox_rca": {
+    "diff": -0.004992568067453185,
+    "ci95": [
+     -0.011735325980124564,
+     0.0014779767913389978
+    ],
+    "sd": 0.003363745529602913
+   },
+   "seg_r_mid_rca": {
+    "diff": 0.0012728639817878307,
+    "ci95": [
+     -0.006237777708664854,
+     0.00865839192452913
+    ],
+    "sd": 0.0038737857787564
+   },
+   "seg_r_dist_rca": {
+    "diff": 0.007805376270333952,
+    "ci95": [
+     -0.005714328031818589,
+     0.02151486916269978
+    ],
+    "sd": 0.007104090415048571
+   },
+   "seg_r_pda": {
+    "diff": 0.006943130321597879,
+    "ci95": [
+     -0.01317565544158395,
+     0.028087895885882053
+    ],
+    "sd": 0.010629848255748938
+   },
+   "seg_r_posterolateral": {
+    "diff": -0.00279916085675741,
+    "ci95": [
+     -0.028957553455759035,
+     0.02355271648832077
+    ],
+    "sd": 0.013481807305370089
+   },
+   "seg_r_left_main": {
+    "diff": 0.003954244626953707,
+    "ci95": [
+     -0.00568416312489613,
+     0.014200060522064652
+    ],
+    "sd": 0.004997315505990153
+   },
+   "seg_r_prox_lad": {
+    "diff": 0.005239407823166675,
+    "ci95": [
+     -0.0030791478601374573,
+     0.013488661610234666
+    ],
+    "sd": 0.0042012017221037135
+   },
+   "seg_r_mid_lad": {
+    "diff": 0.006894200717442178,
+    "ci95": [
+     -0.0009777204140488244,
+     0.015001037509848684
+    ],
+    "sd": 0.0040432949678876765
+   },
+   "seg_r_dist_lad": {
+    "diff": 0.010347548161994402,
+    "ci95": [
+     -0.01559836398616306,
+     0.03935068744987125
+    ],
+    "sd": 0.013938571406015714
+   },
+   "seg_r_D1": {
+    "diff": -0.0005961775789876667,
+    "ci95": [
+     -0.019297632930782287,
+     0.018253978492367016
+    ],
+    "sd": 0.009616662470256998
+   },
+   "seg_r_D2": {
+    "diff": 0.02462380894098748,
+    "ci95": [
+     0.0092144704687833,
+     0.04183143458160732
+    ],
+    "sd": 0.008319298542024444
+   },
+   "seg_r_prox_lcx": {
+    "diff": 0.014770808064164975,
+    "ci95": [
+     0.004605409661383264,
+     0.02566916532360136
+    ],
+    "sd": 0.00539575632959838
+   },
+   "seg_r_mid_lcx": {
+    "diff": -0.012791553423533442,
+    "ci95": [
+     -0.032277132600339334,
+     0.006181363071956316
+    ],
+    "sd": 0.009697110695507717
+   },
+   "seg_r_dist_lcx": {
+    "diff": 0.017003084168031868,
+    "ci95": [
+     -0.01682661587133649,
+     0.04692539884146848
+    ],
+    "sd": 0.016680018187109263
+   },
+   "seg_r_om1": {
+    "diff": 0.011141818560192751,
+    "ci95": [
+     -0.015485786146020284,
+     0.03781216500464301
+    ],
+    "sd": 0.013696175534838893
+   },
+   "seg_r_om2": {
+    "diff": 0.0213582908064589,
+    "ci95": [
+     -0.002567506972057243,
+     0.045274983848363336
+    ],
+    "sd": 0.012195839204368723
+   },
+   "seg_r_bx": {
+    "diff": 0.017329856314130865,
+    "ci95": [
+     -0.013579531751768226,
+     0.04824065421320165
+    ],
+    "sd": 0.015918519035421397
+   },
+   "seg_mae_prox_rca": {
+    "diff": 0.08686421074341233,
+    "ci95": [
+     -0.05908314463229005,
+     0.23765722000120218
+    ],
+    "sd": 0.07717011747305909
+   },
+   "seg_mae_mid_rca": {
+    "diff": 0.08737572386101888,
+    "ci95": [
+     -0.06092445044771866,
+     0.2362777287856486
+    ],
+    "sd": 0.07648590489341531
+   },
+   "seg_mae_dist_rca": {
+    "diff": 0.03674827831493843,
+    "ci95": [
+     -0.09277317301209505,
+     0.1700193460483519
+    ],
+    "sd": 0.06729419711246655
+   },
+   "seg_mae_pda": {
+    "diff": 0.07014800375421792,
+    "ci95": [
+     -0.07671854111725813,
+     0.2232257619504233
+    ],
+    "sd": 0.07568482125716147
+   },
+   "seg_mae_posterolateral": {
+    "diff": 0.016493980105943606,
+    "ci95": [
+     -0.1159026664503858,
+     0.14550153476354974
+    ],
+    "sd": 0.06628841102182811
+   },
+   "seg_mae_left_main": {
+    "diff": -0.05295052443924764,
+    "ci95": [
+     -0.1544751824533848,
+     0.04275112187216852
+    ],
+    "sd": 0.050107378724997736
+   },
+   "seg_mae_prox_lad": {
+    "diff": -0.06878594909346525,
+    "ci95": [
+     -0.21745375126496339,
+     0.07720306923713527
+    ],
+    "sd": 0.07558782775330085
+   },
+   "seg_mae_mid_lad": {
+    "diff": -0.15248256918915004,
+    "ci95": [
+     -0.32919421960374723,
+     0.036608193397570134
+    ],
+    "sd": 0.09495316555033798
+   },
+   "seg_mae_dist_lad": {
+    "diff": 0.04888141754427888,
+    "ci95": [
+     -0.08157884201387204,
+     0.17364232747260636
+    ],
+    "sd": 0.0658436808694615
+   },
+   "seg_mae_D1": {
+    "diff": 0.40143684179032846,
+    "ci95": [
+     0.19364655532983024,
+     0.6072463700335807
+    ],
+    "sd": 0.10449552326930193
+   },
+   "seg_mae_D2": {
+    "diff": 0.5244285543322178,
+    "ci95": [
+     0.4542045955955945,
+     0.5908847270702928
+    ],
+    "sd": 0.035069903001391914
+   },
+   "seg_mae_prox_lcx": {
+    "diff": -0.08153946266155998,
+    "ci95": [
+     -0.24334631602363124,
+     0.07581948267898816
+    ],
+    "sd": 0.0816803726943418
+   },
+   "seg_mae_mid_lcx": {
+    "diff": -0.27822202949104025,
+    "ci95": [
+     -0.43802965281650025,
+     -0.11500802440030984
+    ],
+    "sd": 0.0813522018732813
+   },
+   "seg_mae_dist_lcx": {
+    "diff": -0.4133825379732752,
+    "ci95": [
+     -0.5211646294334623,
+     -0.3047317171197331
+    ],
+    "sd": 0.055790520845953685
+   },
+   "seg_mae_om1": {
+    "diff": -0.19294365146275538,
+    "ci95": [
+     -0.3476817293119295,
+     -0.03367551556151376
+    ],
+    "sd": 0.08005604591050179
+   },
+   "seg_mae_om2": {
+    "diff": 0.04113541635501328,
+    "ci95": [
+     -0.124138033251641,
+     0.2012057322232207
+    ],
+    "sd": 0.08445282314743568
+   },
+   "seg_mae_bx": {
+    "diff": 0.9424239672674073,
+    "ci95": [
+     0.8219331579582537,
+     1.0577836334046515
+    ],
+    "sd": 0.061109588013192516
+   },
+   "T2_r_distal3_imaged": {
+    "diff": 0.011718669533453352,
+    "ci95": [
+     -0.003340774974693539,
+     0.026565328165082558
+    ],
+    "sd": 0.007600993854859151
+   },
+   "T3T4_pressure_pooled_auroc": {
+    "diff": 0.0022174997690104226,
+    "ci95": [
+     -0.013725513484574237,
+     0.01891556950398047
+    ],
+    "sd": 0.008163986525805383
+   },
+   "T3_ffr_auroc": {
+    "diff": 0.019010043041606917,
+    "ci95": [
+     -0.015943766346992246,
+     0.057474184655639686
+    ],
+    "sd": 0.01813516940535676
+   },
+   "T3_ffr_r": {
+    "diff": 0.009152901559907556,
+    "ci95": [
+     -0.04984046506065075,
+     0.08028506650769758
+    ],
+    "sd": 0.03331084993601978
+   },
+   "T3_ffr_mae": {
+    "diff": 0.0011072653452555356,
+    "ci95": [
+     -0.0017081980929249745,
+     0.003698718398451852
+    ],
+    "sd": 0.001387035940918094
+   },
+   "T3_ffr_icc": {
+    "diff": 0.0014572175233261153,
+    "ci95": [
+     -0.044521631801675184,
+     0.055811723107456045
+    ],
+    "sd": 0.025668167699937457
+   },
+   "T3_ffr_auroc_prox_lad": {
+    "diff": 0.04296875,
+    "ci95": [
+     -0.023672161172161182,
+     0.13336206896551706
+    ],
+    "sd": 0.039087122064455686
+   },
+   "T3_ffr_r_prox_lad": {
+    "diff": -0.006073062845601829,
+    "ci95": [
+     -0.11309092994815358,
+     0.11948652045928189
+    ],
+    "sd": 0.06059419640920663
+   },
+   "T3_ffr_mae_prox_lad": {
+    "diff": 0.0042444194853305806,
+    "ci95": [
+     -0.0008935369642910487,
+     0.008614776756880535
+    ],
+    "sd": 0.0024273701317308097
+   },
+   "T3_ffr_auroc_mid_lad": {
+    "diff": 0.015555555555555545,
+    "ci95": [
+     -0.03643777412280703,
+     0.07593954248366008
+    ],
+    "sd": 0.029290565179100413
+   },
+   "T3_ffr_r_mid_lad": {
+    "diff": 0.029381552871519057,
+    "ci95": [
+     -0.040769703960198016,
+     0.11915912332604117
+    ],
+    "sd": 0.04176941939450349
+   },
+   "T3_ffr_mae_mid_lad": {
+    "diff": -0.0012273609915444891,
+    "ci95": [
+     -0.004286594555245294,
+     0.0016580118377480574
+    ],
+    "sd": 0.0015052679650469798
+   },
+   "T4_ifr_auroc": {
+    "diff": -0.0034022072857023966,
+    "ci95": [
+     -0.02214927023114538,
+     0.014984712682191237
+    ],
+    "sd": 0.009389616400561384
+   },
+   "T4_ifr_r": {
+    "diff": -0.013952639595573468,
+    "ci95": [
+     -0.051488081323081566,
+     0.02932791201596025
+    ],
+    "sd": 0.021018433347486907
+   },
+   "T4_ifr_mae": {
+    "diff": -0.00026078192754225293,
+    "ci95": [
+     -0.00193266040653113,
+     0.0013076479896443386
+    ],
+    "sd": 0.0008117746861380253
+   },
+   "T4_ifr_icc": {
+    "diff": 0.00048037720426480357,
+    "ci95": [
+     -0.03679750417962976,
+     0.04333946592839335
+    ],
+    "sd": 0.02060231045681174
+   },
+   "T4_ifr_auroc_prox_lad": {
+    "diff": -0.011849901250822859,
+    "ci95": [
+     -0.0497779765777489,
+     0.027021025472112457
+    ],
+    "sd": 0.01977496559822044
+   },
+   "T4_ifr_r_prox_lad": {
+    "diff": -0.06294894532442569,
+    "ci95": [
+     -0.11475304488882469,
+     0.02806215912249462
+    ],
+    "sd": 0.03748837338375666
+   },
+   "T4_ifr_mae_prox_lad": {
+    "diff": 0.0015758717060089106,
+    "ci95": [
+     -0.0013037531303034873,
+     0.004324079970173218
+    ],
+    "sd": 0.001414156269738791
+   },
+   "T4_ifr_auroc_mid_lad": {
+    "diff": 0.0041870915032680145,
+    "ci95": [
+     -0.01874105625993993,
+     0.027144927536231867
+    ],
+    "sd": 0.011448363692189075
+   },
+   "T4_ifr_r_mid_lad": {
+    "diff": 0.02470065894437362,
+    "ci95": [
+     -0.01876318458976348,
+     0.07302269282883381
+    ],
+    "sd": 0.023176613626559563
+   },
+   "T4_ifr_mae_mid_lad": {
+    "diff": -0.0013102982895714863,
+    "ci95": [
+     -0.0031897108056111586,
+     0.0005787236002114508
+    ],
+    "sd": 0.0009738875748549209
+   },
+   "calcif_auprc_macro": {
+    "diff": 0.0011169198866569363,
+    "ci95": [
+     -0.006803571405065328,
+     0.011575038751978942
+    ],
+    "sd": 0.004664656950059472
+   },
+   "calcif_auprc_micro": {
+    "diff": 0.0011802219535743674,
+    "ci95": [
+     -0.003847251913267734,
+     0.0061178380150438885
+    ],
+    "sd": 0.0025770344197016785
+   },
+   "seg_calcif_auprc_prox_rca": {
+    "diff": 0.0026738829449981516,
+    "ci95": [
+     -0.007602526214237114,
+     0.013678070192168636
+    ],
+    "sd": 0.005421794084384585
+   },
+   "seg_calcif_auprc_mid_rca": {
+    "diff": -0.005597001810467822,
+    "ci95": [
+     -0.01833673656432804,
+     0.005871498500618714
+    ],
+    "sd": 0.0061064515906975505
+   },
+   "seg_calcif_auprc_dist_rca": {
+    "diff": 0.011755976129828483,
+    "ci95": [
+     -0.025063079499896397,
+     0.04870155753328719
+    ],
+    "sd": 0.019208890614750215
+   },
+   "seg_calcif_auprc_pda": {
+    "diff": 0.006979481768881218,
+    "ci95": [
+     -0.01656366074177999,
+     0.0657346044903511
+    ],
+    "sd": 0.020529037732303457
+   },
+   "seg_calcif_auprc_posterolateral": {
+    "diff": -0.02098178642847888,
+    "ci95": [
+     -0.11333404716727519,
+     0.016911689832381806
+    ],
+    "sd": 0.0336614162116686
+   },
+   "seg_calcif_auprc_left_main": {
+    "diff": -0.013767368212884601,
+    "ci95": [
+     -0.02999053256942888,
+     0.004027738483351209
+    ],
+    "sd": 0.008779867116527482
+   },
+   "seg_calcif_auprc_prox_lad": {
+    "diff": -0.002207052297014095,
+    "ci95": [
+     -0.01266040982336516,
+     0.00922300480900148
+    ],
+    "sd": 0.005460133884129251
+   },
+   "seg_calcif_auprc_mid_lad": {
+    "diff": 0.003652561466001264,
+    "ci95": [
+     -0.017104339342066524,
+     0.02320155011774529
+    ],
+    "sd": 0.010444413528569901
+   },
+   "seg_calcif_auprc_dist_lad": {
+    "diff": 0.03795277197557767,
+    "ci95": [
+     -0.0132384100846326,
+     0.14843989869741192
+    ],
+    "sd": 0.04310698621539723
+   },
+   "seg_calcif_auprc_D1": {
+    "diff": 0.00808762892161391,
+    "ci95": [
+     -0.022298942213068967,
+     0.04176440764932192
+    ],
+    "sd": 0.015844527813540895
+   },
+   "seg_calcif_auprc_D2": {
+    "diff": 0.0019327165067463958,
+    "ci95": [
+     -0.027119172557632604,
+     0.025187406824838554
+    ],
+    "sd": 0.012228137139784961
+   },
+   "seg_calcif_auprc_prox_lcx": {
+    "diff": 0.0008561001045782612,
+    "ci95": [
+     -0.02189510347354803,
+     0.023738039286692943
+    ],
+    "sd": 0.011686796110496668
+   },
+   "seg_calcif_auprc_mid_lcx": {
+    "diff": -0.029022073924704003,
+    "ci95": [
+     -0.06450169629910026,
+     0.016501723914958036
+    ],
+    "sd": 0.020480361777367243
+   },
+   "seg_calcif_auprc_dist_lcx": {
+    "diff": 0.009493348690227776,
+    "ci95": [
+     -0.0027435255812338385,
+     0.030199310134018952
+    ],
+    "sd": 0.008590838481246697
+   },
+   "seg_calcif_auprc_om1": {
+    "diff": 0.012604615283408872,
+    "ci95": [
+     -0.029494414857701465,
+     0.07231831589532653
+    ],
+    "sd": 0.025420229191307465
+   },
+   "seg_calcif_auprc_om2": {
+    "diff": -0.0024923671794793156,
+    "ci95": [
+     -0.05549496116059033,
+     0.05055980670664688
+    ],
+    "sd": 0.026368648979720754
+   },
+   "seg_calcif_auprc_bx": {
+    "diff": -0.0029337958656648275,
+    "ci95": [
+     -0.049820362570564186,
+     0.03260048812534833
+    ],
+    "sd": 0.02043270921373018
+   },
+   "calcif_auroc_macro": {
+    "diff": 0.0023574824872093503,
+    "ci95": [
+     -0.0019398506604066362,
+     0.0066694507112869915
+    ],
+    "sd": 0.0021625998731847943
+   },
+   "calcif_auroc_micro": {
+    "diff": 0.0002448717987143523,
+    "ci95": [
+     -0.0017350199825734158,
+     0.0022686368957369517
+    ],
+    "sd": 0.0009958898100437216
+   },
+   "seg_calcif_auroc_prox_rca": {
+    "diff": 0.0,
+    "ci95": [
+     -0.00447593842036699,
+     0.004388036640262656
+    ],
+    "sd": 0.002275821266513552
+   },
+   "seg_calcif_auroc_mid_rca": {
+    "diff": -0.0018885297428369308,
+    "ci95": [
+     -0.006631450291349134,
+     0.002733776656436015
+    ],
+    "sd": 0.0023252670954983777
+   },
+   "seg_calcif_auroc_dist_rca": {
+    "diff": 0.0037954363031762473,
+    "ci95": [
+     -0.004828697036924126,
+     0.013713492228434725
+    ],
+    "sd": 0.004765091738974835
+   },
+   "seg_calcif_auroc_pda": {
+    "diff": 0.004950268924644008,
+    "ci95": [
+     -0.004000946078519263,
+     0.015490768235646352
+    ],
+    "sd": 0.004933119621312598
+   },
+   "seg_calcif_auroc_posterolateral": {
+    "diff": 0.006001276429291935,
+    "ci95": [
+     -0.025347963523211278,
+     0.03627978814004718
+    ],
+    "sd": 0.015608919173508257
+   },
+   "seg_calcif_auroc_left_main": {
+    "diff": -0.005000424965294514,
+    "ci95": [
+     -0.012583934731391303,
+     0.0016001148752982804
+    ],
+    "sd": 0.0036537043956953973
+   },
+   "seg_calcif_auroc_prox_lad": {
+    "diff": -0.004130110136270293,
+    "ci95": [
+     -0.010501796396920069,
+     0.0029561304969829196
+    ],
+    "sd": 0.0033641784050262176
+   },
+   "seg_calcif_auroc_mid_lad": {
+    "diff": 0.010660578611557892,
+    "ci95": [
+     0.00308828200511396,
+     0.017898699009047427
+    ],
+    "sd": 0.003799988266209941
+   },
+   "seg_calcif_auroc_dist_lad": {
+    "diff": 0.0034340165408126566,
+    "ci95": [
+     -0.014397714387612656,
+     0.020009785904073256
+    ],
+    "sd": 0.008696675950862879
+   },
+   "seg_calcif_auroc_D1": {
+    "diff": -7.290755322242326e-05,
+    "ci95": [
+     -0.01308817059262454,
+     0.014343965718842047
+    ],
+    "sd": 0.007006495503888215
+   },
+   "seg_calcif_auroc_D2": {
+    "diff": 0.004433221099887752,
+    "ci95": [
+     -0.013217951781263499,
+     0.02264959060051693
+    ],
+    "sd": 0.009206485238027097
+   },
+   "seg_calcif_auroc_prox_lcx": {
+    "diff": 0.00088389834403102,
+    "ci95": [
+     -0.00540658361533024,
+     0.007877305102109043
+    ],
+    "sd": 0.0034314470457550966
+   },
+   "seg_calcif_auroc_mid_lcx": {
+    "diff": -0.003373557733196031,
+    "ci95": [
+     -0.02747189564417177,
+     0.0214524160544068
+    ],
+    "sd": 0.012401021128705047
+   },
+   "seg_calcif_auroc_dist_lcx": {
+    "diff": 0.012488883242281812,
+    "ci95": [
+     -0.002022691705790233,
+     0.02841411566433865
+    ],
+    "sd": 0.007677872606451046
+   },
+   "seg_calcif_auroc_om1": {
+    "diff": 0.01913505235297064,
+    "ci95": [
+     -0.004027262723447347,
+     0.04793701231362922
+    ],
+    "sd": 0.013160278889491877
+   },
+   "seg_calcif_auroc_om2": {
+    "diff": 0.001503870878917235,
+    "ci95": [
+     -0.014487333608303631,
+     0.018650447644906976
+    ],
+    "sd": 0.008454749732054278
+   },
+   "seg_calcif_auroc_bx": {
+    "diff": -0.012743770314192826,
+    "ci95": [
+     -0.047484088998810084,
+     0.024436571713908214
+    ],
+    "sd": 0.01793086811319125
+   },
+   "thrombus_auprc_macro": {
+    "diff": 0.004260212575105449,
+    "ci95": [
+     -0.011653218020785654,
+     0.021883526774388602
+    ],
+    "sd": 0.00869760138037713
+   },
+   "thrombus_auprc_micro": {
+    "diff": 0.004838022777163525,
+    "ci95": [
+     -0.007168177903404929,
+     0.016358179823967197
+    ],
+    "sd": 0.0059367603424644285
+   },
+   "seg_thrombus_auprc_prox_rca": {
+    "diff": -0.003851383633882377,
+    "ci95": [
+     -0.024809152658319008,
+     0.02389270546017848
+    ],
+    "sd": 0.012073558326476703
+   },
+   "seg_thrombus_auprc_mid_rca": {
+    "diff": -0.02171694975549171,
+    "ci95": [
+     -0.05691644558434366,
+     0.010244270350780009
+    ],
+    "sd": 0.01680796494471265
+   },
+   "seg_thrombus_auprc_dist_rca": {
+    "diff": 0.018259900199258106,
+    "ci95": [
+     -0.02453225173745729,
+     0.08087175730786353
+    ],
+    "sd": 0.027220276669923243
+   },
+   "seg_thrombus_auprc_prox_lad": {
+    "diff": 0.000627313749039432,
+    "ci95": [
+     -0.02676241348500852,
+     0.029859781370834088
+    ],
+    "sd": 0.014292873394078929
+   },
+   "seg_thrombus_auprc_mid_lad": {
+    "diff": 0.027982182316603765,
+    "ci95": [
+     -0.004528906867029872,
+     0.07627074307701967
+    ],
+    "sd": 0.020722736100511507
+   },
+   "thrombus_auroc_macro": {
+    "diff": 0.00028950702211738566,
+    "ci95": [
+     -0.0063129997270611055,
+     0.008125636875679926
+    ],
+    "sd": 0.003757630841656745
+   },
+   "thrombus_auroc_micro": {
+    "diff": 0.0029753373439110886,
+    "ci95": [
+     -0.004564059555140329,
+     0.010473897024280279
+    ],
+    "sd": 0.0038175123981052436
+   },
+   "seg_thrombus_auroc_prox_rca": {
+    "diff": -0.013396600883323062,
+    "ci95": [
+     -0.03019973654621492,
+     0.0015411526112686605
+    ],
+    "sd": 0.008096870647144686
+   },
+   "seg_thrombus_auroc_mid_rca": {
+    "diff": -0.003779535701359804,
+    "ci95": [
+     -0.009710382641606976,
+     0.0006261388933707526
+    ],
+    "sd": 0.0026728521930291333
+   },
+   "seg_thrombus_auroc_dist_rca": {
+    "diff": -0.0014420650371331778,
+    "ci95": [
+     -0.013471037894756016,
+     0.011282202249819667
+    ],
+    "sd": 0.006363653877446461
+   },
+   "seg_thrombus_auroc_prox_lad": {
+    "diff": 0.01601731601731593,
+    "ci95": [
+     -0.0025429521287075817,
+     0.043687550114748716
+    ],
+    "sd": 0.012423676126445581
+   },
+   "seg_thrombus_auroc_mid_lad": {
+    "diff": 0.004048420715087375,
+    "ci95": [
+     -0.00956272882350125,
+     0.025904276419296223
+    ],
+    "sd": 0.009610511968567872
+   },
+   "cto_auprc_macro": {
+    "diff": -0.0013131985500249854,
+    "ci95": [
+     -0.015214513376289696,
+     0.009831771062972382
+    ],
+    "sd": 0.00649071194668737
+   },
+   "cto_auprc_micro": {
+    "diff": 0.0029392908598858958,
+    "ci95": [
+     -0.006339255681646018,
+     0.012561009518640642
+    ],
+    "sd": 0.004902295563535252
+   },
+   "seg_cto_auprc_prox_rca": {
+    "diff": -0.013323338223742265,
+    "ci95": [
+     -0.03487566640855239,
+     0.00781589911355251
+    ],
+    "sd": 0.011002935423239006
+   },
+   "seg_cto_auprc_mid_rca": {
+    "diff": 0.009915645266258044,
+    "ci95": [
+     -0.013547271274447728,
+     0.03498721182102751
+    ],
+    "sd": 0.012239344495341857
+   },
+   "seg_cto_auprc_dist_rca": {
+    "diff": 0.024119238150714983,
+    "ci95": [
+     -0.05834807709746488,
+     0.07821058458125506
+    ],
+    "sd": 0.03466610987301519
+   },
+   "seg_cto_auprc_pda": {
+    "diff": 0.004528088473108052,
+    "ci95": [
+     -0.0922711149606189,
+     0.05577742540137958
+    ],
+    "sd": 0.036137003285871376
+   },
+   "seg_cto_auprc_posterolateral": {
+    "diff": 0.0021913868689635903,
+    "ci95": [
+     -0.0034315102163253067,
+     0.020822050186449607
+    ],
+    "sd": 0.006654108989958795
+   },
+   "seg_cto_auprc_prox_lad": {
+    "diff": 0.006701470044744223,
+    "ci95": [
+     -0.044265613499538226,
+     0.04263446023296405
+    ],
+    "sd": 0.02241051132500789
+   },
+   "seg_cto_auprc_mid_lad": {
+    "diff": -0.0008214672267152501,
+    "ci95": [
+     -0.03844481643109946,
+     0.04560206334694515
+    ],
+    "sd": 0.02161718188833283
+   },
+   "seg_cto_auprc_dist_lad": {
+    "diff": 0.015743532954059475,
+    "ci95": [
+     -0.06264488949985891,
+     0.11560118242809561
+    ],
+    "sd": 0.040299826500510685
+   },
+   "seg_cto_auprc_D1": {
+    "diff": -0.009719061125599476,
+    "ci95": [
+     -0.0822020830604154,
+     0.026194778187945755
+    ],
+    "sd": 0.028089013363207065
+   },
+   "seg_cto_auprc_D2": {
+    "diff": 0.0013647068150284877,
+    "ci95": [
+     -0.0014548624623533612,
+     0.009143425758081518
+    ],
+    "sd": 0.002664129977752421
+   },
+   "seg_cto_auprc_prox_lcx": {
+    "diff": -0.003284283057445242,
+    "ci95": [
+     -0.042397960910686615,
+     0.03531699800313885
+    ],
+    "sd": 0.019143158250500884
+   },
+   "seg_cto_auprc_mid_lcx": {
+    "diff": -0.007875369624384301,
+    "ci95": [
+     -0.020450689480378592,
+     0.0005684693565142785
+    ],
+    "sd": 0.00536799975343284
+   },
+   "seg_cto_auprc_dist_lcx": {
+    "diff": -0.04808989550531548,
+    "ci95": [
+     -0.14209469018346912,
+     0.013181356065453547
+    ],
+    "sd": 0.04910181449157172
+   },
+   "seg_cto_auprc_om1": {
+    "diff": 0.0002489899577450827,
+    "ci95": [
+     -0.0328549348565349,
+     0.06826864797214263
+    ],
+    "sd": 0.025456684613047544
+   },
+   "seg_cto_auprc_om2": {
+    "diff": -0.0013976220177944268,
+    "ci95": [
+     -0.01044737044851702,
+     0.003060840032892576
+    ],
+    "sd": 0.0036971637117838956
+   },
+   "cto_auroc_macro": {
+    "diff": 0.008514001354990253,
+    "ci95": [
+     0.0008601851931882038,
+     0.017138182168840648
+    ],
+    "sd": 0.0041433608683261935
+   },
+   "cto_auroc_micro": {
+    "diff": 0.0011841944848213215,
+    "ci95": [
+     -0.0028505854637641157,
+     0.005226834825724854
+    ],
+    "sd": 0.002058308280070868
+   },
+   "seg_cto_auroc_prox_rca": {
+    "diff": -0.0022198369623358527,
+    "ci95": [
+     -0.006380887642587962,
+     0.0008513043903841984
+    ],
+    "sd": 0.0018569086436266181
+   },
+   "seg_cto_auroc_mid_rca": {
+    "diff": 0.0015398075240594666,
+    "ci95": [
+     -0.0014901360837589694,
+     0.004818784216991643
+    ],
+    "sd": 0.0016223569701677887
+   },
+   "seg_cto_auroc_dist_rca": {
+    "diff": 0.007397812320092068,
+    "ci95": [
+     -0.006394580872021183,
+     0.02523878215457762
+    ],
+    "sd": 0.00802307796251005
+   },
+   "seg_cto_auroc_pda": {
+    "diff": 0.010777592489654708,
+    "ci95": [
+     -0.011005980541218482,
+     0.030247369116230684
+    ],
+    "sd": 0.010211548903800906
+   },
+   "seg_cto_auroc_posterolateral": {
+    "diff": -0.0023737591713423045,
+    "ci95": [
+     -0.01724920019204626,
+     0.01325278772017465
+    ],
+    "sd": 0.0076982497997765435
+   },
+   "seg_cto_auroc_prox_lad": {
+    "diff": -0.00017732592505015354,
+    "ci95": [
+     -0.02635729601889872,
+     0.020930487628732973
+    ],
+    "sd": 0.011648711936078346
+   },
+   "seg_cto_auroc_mid_lad": {
+    "diff": 0.0031831618130063744,
+    "ci95": [
+     -0.00370343270465259,
+     0.0096873170972199
+    ],
+    "sd": 0.00344148437999703
+   },
+   "seg_cto_auroc_dist_lad": {
+    "diff": 0.055315937028250994,
+    "ci95": [
+     0.000680514947235328,
+     0.14875892080264125
+    ],
+    "sd": 0.03748518742559153
+   },
+   "seg_cto_auroc_D1": {
+    "diff": -0.017154129142876173,
+    "ci95": [
+     -0.04750509803433787,
+     0.013059172152611319
+    ],
+    "sd": 0.015371833211957857
+   },
+   "seg_cto_auroc_D2": {
+    "diff": 0.0204329518462536,
+    "ci95": [
+     -0.0006146585358355684,
+     0.041061972752660394
+    ],
+    "sd": 0.010780999732060668
+   },
+   "seg_cto_auroc_prox_lcx": {
+    "diff": -0.025263644773357963,
+    "ci95": [
+     -0.050697251577819964,
+     -0.0021765438543663723
+    ],
+    "sd": 0.01242678688262541
+   },
+   "seg_cto_auroc_mid_lcx": {
+    "diff": -0.00953512007399715,
+    "ci95": [
+     -0.032059291430109556,
+     0.012927620917577208
+    ],
+    "sd": 0.011361627761751893
+   },
+   "seg_cto_auroc_dist_lcx": {
+    "diff": 0.06616346775932713,
+    "ci95": [
+     0.01996954415644514,
+     0.1342753381451775
+    ],
+    "sd": 0.02961216339319396
+   },
+   "seg_cto_auroc_om1": {
+    "diff": -0.0037017363301351525,
+    "ci95": [
+     -0.039632650476569414,
+     0.03401012884279279
+    ],
+    "sd": 0.01893764816293546
+   },
+   "seg_cto_auroc_om2": {
+    "diff": 0.023324841923304418,
+    "ci95": [
+     -0.018337627351097265,
+     0.0726971171022618
+    ],
+    "sd": 0.023894173485094934
+   },
+   "T6_occluded_auroc": {
+    "diff": -0.0007436381724845731,
+    "ci95": [
+     -0.004678854779729444,
+     0.003059041319620171
+    ],
+    "sd": 0.001954064658664661
+   },
+   "T6_occluded_auprc": {
+    "diff": -0.003016538622676146,
+    "ci95": [
+     -0.019041653168627364,
+     0.0115645435542183
+    ],
+    "sd": 0.007789644434252877
+   },
+   "branch_r": {
+    "diff": 0.011143080929660376,
+    "ci95": [
+     0.002112534035704694,
+     0.020127185421670975
+    ],
+    "sd": 0.004625228966716998
+   },
+   "branch_auroc": {
+    "diff": 0.008694647046393111,
+    "ci95": [
+     0.003938016941125241,
+     0.013534934487173439
+    ],
+    "sd": 0.0024786213503547663
+   }
+  }
+ },
+ "M-N": {
+  "common_scale": {
+   "point": 0.7705749840490895,
+   "ci95": [
+    0.4924073377440323,
+    1.0658652794474843
+   ]
+  },
+  "agreed": 1.9896729105196935,
+  "metrics": {
+   "T1_macro_auroc18": {
+    "diff": 0.00206082388583273,
+    "ci95": [
+     0.00044426275445799414,
+     0.003792043726531008
+    ],
+    "sd": 0.0008405910761838634
+   },
+   "T1_macro_auroc17": {
+    "diff": 0.0024096153900543538,
+    "ci95": [
+     0.0008652168241135155,
+     0.004003583273824298
+    ],
+    "sd": 0.0007980751229211211
+   },
+   "seg_auroc_prox_rca": {
+    "diff": 0.00045077409973481863,
+    "ci95": [
+     -0.0020777026122270337,
+     0.002958392172197737
+    ],
+    "sd": 0.0012563055277375914
+   },
+   "seg_auroc_mid_rca": {
+    "diff": 0.001999036554562794,
+    "ci95": [
+     -0.00039580591865330804,
+     0.004334923820250239
+    ],
+    "sd": 0.0012402317498694305
+   },
+   "seg_auroc_dist_rca": {
+    "diff": 0.0060257245589903086,
+    "ci95": [
+     0.0009203956066042545,
+     0.010814668134674974
+    ],
+    "sd": 0.0025145441098493033
+   },
+   "seg_auroc_pda": {
+    "diff": 0.005899084163562107,
+    "ci95": [
+     -0.0013693948759194885,
+     0.013003447733245271
+    ],
+    "sd": 0.003649651734942524
+   },
+   "seg_auroc_posterolateral": {
+    "diff": 0.0023997137795928047,
+    "ci95": [
+     -0.0037988928267677024,
+     0.008649064403571537
+    ],
+    "sd": 0.0032130966801741526
+   },
+   "seg_auroc_left_main": {
+    "diff": -0.0024155483572420033,
+    "ci95": [
+     -0.005286517037597494,
+     -3.4713720051746577e-06
+    ],
+    "sd": 0.0013378969946864923
+   },
+   "seg_auroc_prox_lad": {
+    "diff": 0.0007554997242904538,
+    "ci95": [
+     -0.002573538809529896,
+     0.004114257084694345
+    ],
+    "sd": 0.001742578106290389
+   },
+   "seg_auroc_mid_lad": {
+    "diff": 0.004127569079200866,
+    "ci95": [
+     0.0010852695466530727,
+     0.007206305640743765
+    ],
+    "sd": 0.001568252545688089
+   },
+   "seg_auroc_dist_lad": {
+    "diff": 0.002322993940130802,
+    "ci95": [
+     -0.0026690866600590584,
+     0.008469257326051588
+    ],
+    "sd": 0.0028065310344883155
+   },
+   "seg_auroc_D1": {
+    "diff": 0.0040929830046169124,
+    "ci95": [
+     -0.0004266067608575008,
+     0.008458663465507835
+    ],
+    "sd": 0.002235418008014308
+   },
+   "seg_auroc_D2": {
+    "diff": -0.0031334904811942677,
+    "ci95": [
+     -0.016868986079058047,
+     0.0104228889733812
+    ],
+    "sd": 0.0068651659325640645
+   },
+   "seg_auroc_prox_lcx": {
+    "diff": 0.0022361439336513467,
+    "ci95": [
+     -0.000810059211850797,
+     0.005299328902582952
+    ],
+    "sd": 0.0015606093478986163
+   },
+   "seg_auroc_mid_lcx": {
+    "diff": 0.0035813791502206094,
+    "ci95": [
+     0.000217372074123956,
+     0.00755069629871074
+    ],
+    "sd": 0.0018315352920657158
+   },
+   "seg_auroc_dist_lcx": {
+    "diff": -0.00821562988463409,
+    "ci95": [
+     -0.018681560199713086,
+     0.003084253406372222
+    ],
+    "sd": 0.005587511692046547
+   },
+   "seg_auroc_om1": {
+    "diff": 0.00391980169853734,
+    "ci95": [
+     -0.0009659782907323694,
+     0.009068297550253084
+    ],
+    "sd": 0.0025384277217823286
+   },
+   "seg_auroc_om2": {
+    "diff": 0.008920388393253043,
+    "ci95": [
+     0.001934002030901255,
+     0.016267986876913384
+    ],
+    "sd": 0.003723633745568299
+   },
+   "seg_auroc_bx": {
+    "diff": 0.007997038273650503,
+    "ci95": [
+     -0.0013234947793043072,
+     0.01760277625569929
+    ],
+    "sd": 0.0047653618592862585
+   },
+   "seg_auroc_lvp": {
+    "diff": -0.003868631685935653,
+    "ci95": [
+     -0.01861008481949441,
+     0.011216428598359926
+    ],
+    "sd": 0.007508412075583134
+   },
+   "T1_micro_auroc17": {
+    "diff": 0.0031650029332553897,
+    "ci95": [
+     0.002127863566086627,
+     0.004199393978281348
+    ],
+    "sd": 0.0005185350982300342
+   },
+   "T2_r17_all": {
+    "diff": 0.008622343276506128,
+    "ci95": [
+     0.005715096026538307,
+     0.01156599838738278
+    ],
+    "sd": 0.0014882759222404603
+   },
+   "T2_icc17_all": {
+    "diff": 0.004344244190324642,
+    "ci95": [
+     0.002184918065447651,
+     0.00654654645719553
+    ],
+    "sd": 0.0011343134903107161
+   },
+   "T2_mae17_all": {
+    "diff": -0.16753131671275412,
+    "ci95": [
+     -0.19245607444601434,
+     -0.14309891605764422
+    ],
+    "sd": 0.012550954960235955
+   },
+   "T2_r17_imaged": {
+    "diff": 0.00738081715213712,
+    "ci95": [
+     0.004512806450615181,
+     0.010190713650955734
+    ],
+    "sd": 0.001462682867791123
+   },
+   "T2_icc17_imaged": {
+    "diff": 0.0037649665343493788,
+    "ci95": [
+     0.0016109908888253782,
+     0.0059692418543821355
+    ],
+    "sd": 0.001129441965968979
+   },
+   "T2_mae17_imaged": {
+    "diff": -0.15070964196030623,
+    "ci95": [
+     -0.17367125755723398,
+     -0.12895051830114515
+    ],
+    "sd": 0.011610620461159847
+   },
+   "seg_r_prox_rca": {
+    "diff": 0.0055669293765198136,
+    "ci95": [
+     0.0012956071029130434,
+     0.010085753007815931
+    ],
+    "sd": 0.002250325479843152
+   },
+   "seg_r_mid_rca": {
+    "diff": 0.0038885781628787974,
+    "ci95": [
+     -0.0013713959486922305,
+     0.008990164376782057
+    ],
+    "sd": 0.002684379201155221
+   },
+   "seg_r_dist_rca": {
+    "diff": 0.0024685299652141834,
+    "ci95": [
+     -0.006694164506943714,
+     0.011742150934325724
+    ],
+    "sd": 0.004595083598284149
+   },
+   "seg_r_pda": {
+    "diff": 0.010428294375920966,
+    "ci95": [
+     0.0009434179717535796,
+     0.019670289351510818
+    ],
+    "sd": 0.004755419612992415
+   },
+   "seg_r_posterolateral": {
+    "diff": 0.009303687575718422,
+    "ci95": [
+     -0.00027664891292464994,
+     0.01940772291914253
+    ],
+    "sd": 0.005036888300258938
+   },
+   "seg_r_left_main": {
+    "diff": 0.0018475458808012712,
+    "ci95": [
+     -0.002273039263939375,
+     0.006296235816483713
+    ],
+    "sd": 0.002123982488563419
+   },
+   "seg_r_prox_lad": {
+    "diff": 0.0024414198392186393,
+    "ci95": [
+     -0.0022665357334327426,
+     0.006963665635732985
+    ],
+    "sd": 0.0023709778554636763
+   },
+   "seg_r_mid_lad": {
+    "diff": 0.0038393413683992517,
+    "ci95": [
+     -0.0011612234400408621,
+     0.00886802270854814
+    ],
+    "sd": 0.002564603608917538
+   },
+   "seg_r_dist_lad": {
+    "diff": 0.0083196801097985,
+    "ci95": [
+     0.00010010268234996462,
+     0.0176240815242742
+    ],
+    "sd": 0.004392076521177486
+   },
+   "seg_r_D1": {
+    "diff": 0.01054725146546337,
+    "ci95": [
+     0.0028217672593587443,
+     0.017961361812727915
+    ],
+    "sd": 0.003871249943926367
+   },
+   "seg_r_D2": {
+    "diff": 0.027639507529296503,
+    "ci95": [
+     -0.000795965024596866,
+     0.05397200541831268
+    ],
+    "sd": 0.014153994482286011
+   },
+   "seg_r_prox_lcx": {
+    "diff": -0.0025974006784283965,
+    "ci95": [
+     -0.009516290818984502,
+     0.004395119303272101
+    ],
+    "sd": 0.0035477026764143146
+   },
+   "seg_r_mid_lcx": {
+    "diff": 0.003393594783112519,
+    "ci95": [
+     -0.0045011824457077895,
+     0.012151392198631645
+    ],
+    "sd": 0.004280569633019009
+   },
+   "seg_r_dist_lcx": {
+    "diff": 0.001882555783450035,
+    "ci95": [
+     -0.010367857229889189,
+     0.013935228006218785
+    ],
+    "sd": 0.006268800106963994
+   },
+   "seg_r_om1": {
+    "diff": 0.012003586080770401,
+    "ci95": [
+     0.0006185637955605519,
+     0.023988407583371535
+    ],
+    "sd": 0.006134847246474508
+   },
+   "seg_r_om2": {
+    "diff": 0.023998724291688533,
+    "ci95": [
+     0.009434478494561527,
+     0.03902657959778041
+    ],
+    "sd": 0.007559503218021495
+   },
+   "seg_r_bx": {
+    "diff": 0.0005020656765088449,
+    "ci95": [
+     -0.01772806445686553,
+     0.01756042313558917
+    ],
+    "sd": 0.00888466438928589
+   },
+   "seg_mae_prox_rca": {
+    "diff": -0.1947321055763549,
+    "ci95": [
+     -0.2856936215845609,
+     -0.1047956969942018
+    ],
+    "sd": 0.04551251807520175
+   },
+   "seg_mae_mid_rca": {
+    "diff": -0.12414316451241447,
+    "ci95": [
+     -0.21157846963014015,
+     -0.0409837122822971
+    ],
+    "sd": 0.044287794373478594
+   },
+   "seg_mae_dist_rca": {
+    "diff": -0.2515215994544686,
+    "ci95": [
+     -0.33894829993494646,
+     -0.1697436711272243
+    ],
+    "sd": 0.043539074719574876
+   },
+   "seg_mae_pda": {
+    "diff": -0.2662661786495324,
+    "ci95": [
+     -0.3444019925681974,
+     -0.18901077002316743
+    ],
+    "sd": 0.03878779318012627
+   },
+   "seg_mae_posterolateral": {
+    "diff": -0.010235167420176161,
+    "ci95": [
+     -0.06559050166679752,
+     0.04388146706477539
+    ],
+    "sd": 0.027973325618303825
+   },
+   "seg_mae_left_main": {
+    "diff": 0.05599391374820861,
+    "ci95": [
+     0.0073862711727362045,
+     0.10496157858977032
+    ],
+    "sd": 0.024220106904932925
+   },
+   "seg_mae_prox_lad": {
+    "diff": -0.023164258840953522,
+    "ci95": [
+     -0.1030387647959469,
+     0.059257799139868866
+    ],
+    "sd": 0.04174357285777238
+   },
+   "seg_mae_mid_lad": {
+    "diff": -0.1871041699195395,
+    "ci95": [
+     -0.2893867234498105,
+     -0.081251174042281
+    ],
+    "sd": 0.054572738819405636
+   },
+   "seg_mae_dist_lad": {
+    "diff": -0.10178408478937317,
+    "ci95": [
+     -0.1545844640396695,
+     -0.05150207629982755
+    ],
+    "sd": 0.02641091855002072
+   },
+   "seg_mae_D1": {
+    "diff": -0.28617161321206197,
+    "ci95": [
+     -0.3698699488570417,
+     -0.20046741857618328
+    ],
+    "sd": 0.04244654312368448
+   },
+   "seg_mae_D2": {
+    "diff": -0.35407566419339354,
+    "ci95": [
+     -0.4910548912205908,
+     -0.21386143820743672
+    ],
+    "sd": 0.07037131686151336
+   },
+   "seg_mae_prox_lcx": {
+    "diff": -0.02176953685974148,
+    "ci95": [
+     -0.10614056617794243,
+     0.06179715261700308
+    ],
+    "sd": 0.0430688169252766
+   },
+   "seg_mae_mid_lcx": {
+    "diff": 0.021972743902210823,
+    "ci95": [
+     -0.029250019895655656,
+     0.06987882548349081
+    ],
+    "sd": 0.025428812713371798
+   },
+   "seg_mae_dist_lcx": {
+    "diff": 0.04081998526507924,
+    "ci95": [
+     -0.0027059738936688446,
+     0.08256578638663542
+    ],
+    "sd": 0.021642239197118007
+   },
+   "seg_mae_om1": {
+    "diff": -0.16820669105716135,
+    "ci95": [
+     -0.23466794855018197,
+     -0.10489293306322184
+    ],
+    "sd": 0.03378274622371168
+   },
+   "seg_mae_om2": {
+    "diff": -0.28501403428767524,
+    "ci95": [
+     -0.39597627603546937,
+     -0.17876942806720425
+    ],
+    "sd": 0.055519239637446066
+   },
+   "seg_mae_bx": {
+    "diff": -0.4066622874678565,
+    "ci95": [
+     -0.47526842714210377,
+     -0.3386868414520984
+    ],
+    "sd": 0.03424284691138606
+   },
+   "T2_r_distal3_imaged": {
+    "diff": 0.004223588619487573,
+    "ci95": [
+     -0.0016246927078447716,
+     0.010055252962158211
+    ],
+    "sd": 0.0030668761067430663
+   },
+   "T3T4_pressure_pooled_auroc": {
+    "diff": 0.0027949736671902814,
+    "ci95": [
+     -0.008805517832833,
+     0.015333249095194922
+    ],
+    "sd": 0.006172774817785333
+   },
+   "T3_ffr_auroc": {
+    "diff": 0.017575322812051652,
+    "ci95": [
+     -0.008323585115864549,
+     0.04691421012849587
+    ],
+    "sd": 0.014061857196791526
+   },
+   "T3_ffr_r": {
+    "diff": 0.017781997810329964,
+    "ci95": [
+     -0.007268381446802105,
+     0.04420871635023788
+    ],
+    "sd": 0.012847203059045463
+   },
+   "T3_ffr_mae": {
+    "diff": -0.0005686436971028691,
+    "ci95": [
+     -0.001525545170812885,
+     0.00036157368739445577
+    ],
+    "sd": 0.00046666651271748703
+   },
+   "T3_ffr_icc": {
+    "diff": 0.012271297943785009,
+    "ci95": [
+     -0.004544210319214906,
+     0.029467572202831523
+    ],
+    "sd": 0.008529751509360356
+   },
+   "T3_ffr_auroc_prox_lad": {
+    "diff": 0.015625,
+    "ci95": [
+     -0.040180299093321506,
+     0.0817342836257309
+    ],
+    "sd": 0.029292257583386525
+   },
+   "T3_ffr_r_prox_lad": {
+    "diff": 0.02605217153872519,
+    "ci95": [
+     -0.005565837552427516,
+     0.06131401757674577
+    ],
+    "sd": 0.017090226054658274
+   },
+   "T3_ffr_mae_prox_lad": {
+    "diff": -0.0010661649703979509,
+    "ci95": [
+     -0.00251748270936635,
+     0.0002948148467323955
+    ],
+    "sd": 0.0007131193291645186
+   },
+   "T3_ffr_auroc_mid_lad": {
+    "diff": 0.008888888888888946,
+    "ci95": [
+     -0.039395933014354095,
+     0.06318681318681318
+    ],
+    "sd": 0.025593591088442773
+   },
+   "T3_ffr_r_mid_lad": {
+    "diff": 0.012001229348890363,
+    "ci95": [
+     -0.02393474729267468,
+     0.05331504636035832
+    ],
+    "sd": 0.01934663389490501
+   },
+   "T3_ffr_mae_mid_lad": {
+    "diff": -0.0001983953076739528,
+    "ci95": [
+     -0.0014490227804847399,
+     0.0009731018376073585
+    ],
+    "sd": 0.0006156346138783279
+   },
+   "T4_ifr_auroc": {
+    "diff": 0.00037341299477222645,
+    "ci95": [
+     -0.014745991193087338,
+     0.01576907818438746
+    ],
+    "sd": 0.007534710006256681
+   },
+   "T4_ifr_r": {
+    "diff": 0.012408264569870486,
+    "ci95": [
+     -0.005782188439594918,
+     0.0288231443352435
+    ],
+    "sd": 0.008924881241705198
+   },
+   "T4_ifr_mae": {
+    "diff": -0.0003604067889126858,
+    "ci95": [
+     -0.0010671328489771518,
+     0.00036545074692501383
+    ],
+    "sd": 0.00036154521118153006
+   },
+   "T4_ifr_icc": {
+    "diff": 0.005139715231936903,
+    "ci95": [
+     -0.011044338288554927,
+     0.0188905317908397
+    ],
+    "sd": 0.007623177651428134
+   },
+   "T4_ifr_auroc_prox_lad": {
+    "diff": -0.0088874259381172,
+    "ci95": [
+     -0.037040165165165215,
+     0.019799496332479582
+    ],
+    "sd": 0.014423663790909008
+   },
+   "T4_ifr_r_prox_lad": {
+    "diff": 0.009914155163047833,
+    "ci95": [
+     -0.025782711648512494,
+     0.039070149092323134
+    ],
+    "sd": 0.016564409668245808
+   },
+   "T4_ifr_mae_prox_lad": {
+    "diff": -0.00032670044898986533,
+    "ci95": [
+     -0.001521365975825492,
+     0.0008626466843129078
+    ],
+    "sd": 0.0006221870914120219
+   },
+   "T4_ifr_auroc_mid_lad": {
+    "diff": 0.005718954248365993,
+    "ci95": [
+     -0.01307894736842107,
+     0.024554875471571345
+    ],
+    "sd": 0.00948853217279937
+   },
+   "T4_ifr_r_mid_lad": {
+    "diff": 0.008407566113937948,
+    "ci95": [
+     -0.009983314523155132,
+     0.0279804739744859
+    ],
+    "sd": 0.009604197691722497
+   },
+   "T4_ifr_mae_mid_lad": {
+    "diff": -0.000379667554582859,
+    "ci95": [
+     -0.0012668319530204403,
+     0.00046668177093079136
+    ],
+    "sd": 0.00044787930858170553
+   },
+   "calcif_auprc_macro": {
+    "diff": 0.009929148682911643,
+    "ci95": [
+     0.0027796695052982726,
+     0.020409736895585114
+    ],
+    "sd": 0.00452166608243806
+   },
+   "calcif_auprc_micro": {
+    "diff": 0.005512961399325278,
+    "ci95": [
+     -0.0006869834637866355,
+     0.011760091975648456
+    ],
+    "sd": 0.003136261894836767
+   },
+   "seg_calcif_auprc_prox_rca": {
+    "diff": -0.006548370825453231,
+    "ci95": [
+     -0.02712504475580003,
+     0.01298417000510039
+    ],
+    "sd": 0.010270700326865008
+   },
+   "seg_calcif_auprc_mid_rca": {
+    "diff": 0.007561103712330319,
+    "ci95": [
+     -0.005917164040285803,
+     0.020505221296856262
+    ],
+    "sd": 0.006739600842603452
+   },
+   "seg_calcif_auprc_dist_rca": {
+    "diff": 0.04757281278967396,
+    "ci95": [
+     -0.007636076546307048,
+     0.10936690784816895
+    ],
+    "sd": 0.029870910876393486
+   },
+   "seg_calcif_auprc_pda": {
+    "diff": 0.0050191681427394635,
+    "ci95": [
+     -0.026610102148161483,
+     0.07179390419716812
+    ],
+    "sd": 0.02495067347512334
+   },
+   "seg_calcif_auprc_posterolateral": {
+    "diff": 0.010616093481934763,
+    "ci95": [
+     -0.005289349064449459,
+     0.046171549166781935
+    ],
+    "sd": 0.0135797438175996
+   },
+   "seg_calcif_auprc_left_main": {
+    "diff": -0.0015044046910366315,
+    "ci95": [
+     -0.022767597777271047,
+     0.019684488831910454
+    ],
+    "sd": 0.010495808897413033
+   },
+   "seg_calcif_auprc_prox_lad": {
+    "diff": 0.007804246283737382,
+    "ci95": [
+     -0.0034544049380404326,
+     0.02247067737108595
+    ],
+    "sd": 0.006688532788046953
+   },
+   "seg_calcif_auprc_mid_lad": {
+    "diff": 0.011145850507544325,
+    "ci95": [
+     -0.009128109849651051,
+     0.030074689378681137
+    ],
+    "sd": 0.009738882953934866
+   },
+   "seg_calcif_auprc_dist_lad": {
+    "diff": 0.032881329270874615,
+    "ci95": [
+     -0.025561277690834022,
+     0.15893439010517144
+    ],
+    "sd": 0.04812049476913732
+   },
+   "seg_calcif_auprc_D1": {
+    "diff": 0.011991662545775425,
+    "ci95": [
+     -0.008051803676299115,
+     0.03149185411080804
+    ],
+    "sd": 0.009774924071767515
+   },
+   "seg_calcif_auprc_D2": {
+    "diff": 0.015475598567823236,
+    "ci95": [
+     0.002928881643254574,
+     0.06503534463042435
+    ],
+    "sd": 0.017044977219262417
+   },
+   "seg_calcif_auprc_prox_lcx": {
+    "diff": -0.013864088151066045,
+    "ci95": [
+     -0.04176395241184909,
+     0.012753498082126795
+    ],
+    "sd": 0.013572887021596836
+   },
+   "seg_calcif_auprc_mid_lcx": {
+    "diff": 0.005281130425128747,
+    "ci95": [
+     -0.02763774819523122,
+     0.04032077841783486
+    ],
+    "sd": 0.016408485244574646
+   },
+   "seg_calcif_auprc_dist_lcx": {
+    "diff": 0.022921499100609727,
+    "ci95": [
+     -0.01411711095577951,
+     0.07994910603308912
+    ],
+    "sd": 0.024943694926334494
+   },
+   "seg_calcif_auprc_om1": {
+    "diff": -0.00014875674211788092,
+    "ci95": [
+     -0.019431464204310748,
+     0.02170014899596116
+    ],
+    "sd": 0.00984447853778462
+   },
+   "seg_calcif_auprc_om2": {
+    "diff": 0.010908247365229579,
+    "ci95": [
+     -0.0029423444485526928,
+     0.047556353741591985
+    ],
+    "sd": 0.013538024737920935
+   },
+   "seg_calcif_auprc_bx": {
+    "diff": 0.0016824058257709287,
+    "ci95": [
+     -0.02769221543069735,
+     0.029992514300758263
+    ],
+    "sd": 0.013465011761009154
+   },
+   "calcif_auroc_macro": {
+    "diff": 0.0014829517232518574,
+    "ci95": [
+     -0.0013730715471901717,
+     0.00418705422186909
+    ],
+    "sd": 0.0014332223149438488
+   },
+   "calcif_auroc_micro": {
+    "diff": 0.0014237536180655708,
+    "ci95": [
+     -0.0001906130220611202,
+     0.003046166736899397
+    ],
+    "sd": 0.0008268844768354582
+   },
+   "seg_calcif_auroc_prox_rca": {
+    "diff": -0.005101144218377818,
+    "ci95": [
+     -0.012106687111833025,
+     0.001327441588872965
+    ],
+    "sd": 0.0034915116667428203
+   },
+   "seg_calcif_auroc_mid_rca": {
+    "diff": 0.0037107741405201233,
+    "ci95": [
+     -0.0001487425549344334,
+     0.007423302577808819
+    ],
+    "sd": 0.0018922280638850372
+   },
+   "seg_calcif_auroc_dist_rca": {
+    "diff": 0.0050452929709895455,
+    "ci95": [
+     -0.004261609059707211,
+     0.014486663053824834
+    ],
+    "sd": 0.0046659625179013165
+   },
+   "seg_calcif_auroc_pda": {
+    "diff": -0.0059494581539550895,
+    "ci95": [
+     -0.021258656369775496,
+     0.008288271691337565
+    ],
+    "sd": 0.007521635763597211
+   },
+   "seg_calcif_auroc_posterolateral": {
+    "diff": 0.005105717167973922,
+    "ci95": [
+     -0.002285027238678927,
+     0.011977299030172082
+    ],
+    "sd": 0.003810459002133261
+   },
+   "seg_calcif_auroc_left_main": {
+    "diff": -0.0006468916149625636,
+    "ci95": [
+     -0.004630517969410835,
+     0.003066014464735954
+    ],
+    "sd": 0.0019641220904407244
+   },
+   "seg_calcif_auroc_prox_lad": {
+    "diff": 0.002955634372472149,
+    "ci95": [
+     -0.001936264895517109,
+     0.008031505763706823
+    ],
+    "sd": 0.002585559944848456
+   },
+   "seg_calcif_auroc_mid_lad": {
+    "diff": -0.000531862139777628,
+    "ci95": [
+     -0.007956904127778733,
+     0.007390247885907679
+    ],
+    "sd": 0.0038210713138706817
+   },
+   "seg_calcif_auroc_dist_lad": {
+    "diff": 0.0003595828838547366,
+    "ci95": [
+     -0.006119528895249829,
+     0.006028881623071743
+    ],
+    "sd": 0.003089682559523458
+   },
+   "seg_calcif_auroc_D1": {
+    "diff": 0.009760863225430239,
+    "ci95": [
+     0.0029137293145887174,
+     0.017769085965149572
+    ],
+    "sd": 0.003966503992548725
+   },
+   "seg_calcif_auroc_D2": {
+    "diff": 0.018005451338784728,
+    "ci95": [
+     0.003975165636804101,
+     0.03019385091526171
+    ],
+    "sd": 0.006815161469403559
+   },
+   "seg_calcif_auroc_prox_lcx": {
+    "diff": -0.0006096907121738715,
+    "ci95": [
+     -0.005326581473611244,
+     0.004617146581339331
+    ],
+    "sd": 0.0025380335397980616
+   },
+   "seg_calcif_auroc_mid_lcx": {
+    "diff": -0.000789053419388952,
+    "ci95": [
+     -0.0068311943759229166,
+     0.004665126176469578
+    ],
+    "sd": 0.0029305961886140226
+   },
+   "seg_calcif_auroc_dist_lcx": {
+    "diff": -0.003227035954770585,
+    "ci95": [
+     -0.023452773085755187,
+     0.0100477340724489
+    ],
+    "sd": 0.008823738918773028
+   },
+   "seg_calcif_auroc_om1": {
+    "diff": -0.003554009288698756,
+    "ci95": [
+     -0.017153524489723855,
+     0.007221895591468007
+    ],
+    "sd": 0.006347348875018405
+   },
+   "seg_calcif_auroc_om2": {
+    "diff": -0.007016298994948156,
+    "ci95": [
+     -0.018746775665824365,
+     0.0052182208674887735
+    ],
+    "sd": 0.006157153266662618
+   },
+   "seg_calcif_auroc_bx": {
+    "diff": 0.007692307692307665,
+    "ci95": [
+     -0.009691892316590234,
+     0.023254146873149428
+    ],
+    "sd": 0.008442949947653986
+   },
+   "thrombus_auprc_macro": {
+    "diff": 0.014538875049130068,
+    "ci95": [
+     -0.003174324983452556,
+     0.033888611083772766
+    ],
+    "sd": 0.009581705179991063
+   },
+   "thrombus_auprc_micro": {
+    "diff": 0.009358997459654794,
+    "ci95": [
+     -0.004305284653484982,
+     0.024854015305328093
+    ],
+    "sd": 0.007263507296646912
+   },
+   "seg_thrombus_auprc_prox_rca": {
+    "diff": 0.058536424802064474,
+    "ci95": [
+     0.006449875447492462,
+     0.12421512991035052
+    ],
+    "sd": 0.032164355482297194
+   },
+   "seg_thrombus_auprc_mid_rca": {
+    "diff": 0.00030702489855832793,
+    "ci95": [
+     -0.027507192946508892,
+     0.028611850242771065
+    ],
+    "sd": 0.014034754953197273
+   },
+   "seg_thrombus_auprc_dist_rca": {
+    "diff": -0.007031132545163188,
+    "ci95": [
+     -0.05563981824719195,
+     0.03164444114136309
+    ],
+    "sd": 0.021934235308505166
+   },
+   "seg_thrombus_auprc_prox_lad": {
+    "diff": 0.013065332210166314,
+    "ci95": [
+     -0.015786312786110843,
+     0.06756835265478582
+    ],
+    "sd": 0.021686101595990617
+   },
+   "seg_thrombus_auprc_mid_lad": {
+    "diff": 0.007816725880024328,
+    "ci95": [
+     -0.018479463617650172,
+     0.035198275765605525
+    ],
+    "sd": 0.012726325409032182
+   },
+   "thrombus_auroc_macro": {
+    "diff": 0.00539656760378493,
+    "ci95": [
+     -0.0005576044514880501,
+     0.011653106865516275
+    ],
+    "sd": 0.0031750504228656887
+   },
+   "thrombus_auroc_micro": {
+    "diff": 0.00284207751120491,
+    "ci95": [
+     -0.0016993141941622103,
+     0.006912092419205495
+    ],
+    "sd": 0.0021900529880037023
+   },
+   "seg_thrombus_auroc_prox_rca": {
+    "diff": 0.013704086766925694,
+    "ci95": [
+     0.0022149368228382036,
+     0.027752226887137396
+    ],
+    "sd": 0.0066428145923445375
+   },
+   "seg_thrombus_auroc_mid_rca": {
+    "diff": 0.0007858952484359749,
+    "ci95": [
+     -0.005880365181891894,
+     0.007499501989602736
+    ],
+    "sd": 0.0034560217561812683
+   },
+   "seg_thrombus_auroc_dist_rca": {
+    "diff": -0.007516764006056609,
+    "ci95": [
+     -0.021436060724209643,
+     0.002891861514217088
+    ],
+    "sd": 0.006158408311622526
+   },
+   "seg_thrombus_auroc_prox_lad": {
+    "diff": 0.015319865319865289,
+    "ci95": [
+     -0.007781215250046047,
+     0.04171384976648852
+    ],
+    "sd": 0.012685678916946807
+   },
+   "seg_thrombus_auroc_mid_lad": {
+    "diff": 0.004689754689754744,
+    "ci95": [
+     0.00015770315197932713,
+     0.01089217909814152
+    ],
+    "sd": 0.0027958561620504475
+   },
+   "cto_auprc_macro": {
+    "diff": 0.014968770739258064,
+    "ci95": [
+     0.0013733322131040167,
+     0.031291056103645375
+    ],
+    "sd": 0.007638587144703332
+   },
+   "cto_auprc_micro": {
+    "diff": 0.029685685968878966,
+    "ci95": [
+     0.014697281013544474,
+     0.04597132083689643
+    ],
+    "sd": 0.008018279722901377
+   },
+   "seg_cto_auprc_prox_rca": {
+    "diff": 0.004778345184515753,
+    "ci95": [
+     -0.03929851334874844,
+     0.0468337056890318
+    ],
+    "sd": 0.02169306692269338
+   },
+   "seg_cto_auprc_mid_rca": {
+    "diff": 0.04339383569500757,
+    "ci95": [
+     0.004375473670759581,
+     0.0877268974806105
+    ],
+    "sd": 0.021095080254704576
+   },
+   "seg_cto_auprc_dist_rca": {
+    "diff": 0.08185806459550679,
+    "ci95": [
+     -0.006093742867359572,
+     0.18437549585803603
+    ],
+    "sd": 0.0516685295074782
+   },
+   "seg_cto_auprc_pda": {
+    "diff": 0.03320074602430433,
+    "ci95": [
+     -0.05383259979868402,
+     0.09332891653953379
+    ],
+    "sd": 0.03644094349082115
+   },
+   "seg_cto_auprc_posterolateral": {
+    "diff": 0.0060288747284162406,
+    "ci95": [
+     -0.002672654033613515,
+     0.051513510739686345
+    ],
+    "sd": 0.014904308177673147
+   },
+   "seg_cto_auprc_prox_lad": {
+    "diff": 0.057575081820016194,
+    "ci95": [
+     0.000683697028967641,
+     0.14778060634193022
+    ],
+    "sd": 0.0395942548906638
+   },
+   "seg_cto_auprc_mid_lad": {
+    "diff": 0.029147638997408326,
+    "ci95": [
+     -0.009471556799539411,
+     0.07650929884314984
+    ],
+    "sd": 0.02164656517439666
+   },
+   "seg_cto_auprc_dist_lad": {
+    "diff": 0.03138071998644733,
+    "ci95": [
+     -0.07362775703024492,
+     0.18436371036403124
+    ],
+    "sd": 0.05816608260653846
+   },
+   "seg_cto_auprc_D1": {
+    "diff": 0.011511907379615747,
+    "ci95": [
+     0.0003971802532659634,
+     0.04353778688239266
+    ],
+    "sd": 0.011235971304297177
+   },
+   "seg_cto_auprc_D2": {
+    "diff": -0.006086395439983881,
+    "ci95": [
+     -0.02789948251176561,
+     0.0036808584902941754
+    ],
+    "sd": 0.00810298235880099
+   },
+   "seg_cto_auprc_prox_lcx": {
+    "diff": -0.007300249587490842,
+    "ci95": [
+     -0.05464492806913443,
+     0.03527290395503918
+    ],
+    "sd": 0.022842569045099813
+   },
+   "seg_cto_auprc_mid_lcx": {
+    "diff": 0.00011344602008998839,
+    "ci95": [
+     -0.008900029743185512,
+     0.004849043583909504
+    ],
+    "sd": 0.003345249225236732
+   },
+   "seg_cto_auprc_dist_lcx": {
+    "diff": -0.051519259405938836,
+    "ci95": [
+     -0.14419169509005336,
+     0.0003556484215723769
+    ],
+    "sd": 0.04880266137364651
+   },
+   "seg_cto_auprc_om1": {
+    "diff": 0.004141112983640574,
+    "ci95": [
+     -0.01561428535796215,
+     0.04137796895150283
+    ],
+    "sd": 0.013697114849248865
+   },
+   "seg_cto_auprc_om2": {
+    "diff": -0.013692307892683962,
+    "ci95": [
+     -0.061788816926122356,
+     -0.0006323155506034725
+    ],
+    "sd": 0.016721275819472883
+   },
+   "cto_auroc_macro": {
+    "diff": -0.001643327646931425,
+    "ci95": [
+     -0.008201822544616502,
+     0.004577431483595899
+    ],
+    "sd": 0.0032398145284802714
+   },
+   "cto_auroc_micro": {
+    "diff": 0.0006989203427024693,
+    "ci95": [
+     -0.0025764311137280367,
+     0.004088822889959971
+    ],
+    "sd": 0.0016854539049175178
+   },
+   "seg_cto_auroc_prox_rca": {
+    "diff": -2.496202206647702e-05,
+    "ci95": [
+     -0.0037890433262877054,
+     0.00371592676256054
+    ],
+    "sd": 0.0019478218904557868
+   },
+   "seg_cto_auroc_mid_rca": {
+    "diff": -4.0828229804557026e-05,
+    "ci95": [
+     -0.003804068738156194,
+     0.0037433262392311977
+    ],
+    "sd": 0.0019714952797286003
+   },
+   "seg_cto_auroc_dist_rca": {
+    "diff": -0.0038860103626943143,
+    "ci95": [
+     -0.02297753405871225,
+     0.010952440667649844
+    ],
+    "sd": 0.008716011417941353
+   },
+   "seg_cto_auroc_pda": {
+    "diff": -0.004621909291170012,
+    "ci95": [
+     -0.04581926788732087,
+     0.022505670816358306
+    ],
+    "sd": 0.01736681062150649
+   },
+   "seg_cto_auroc_posterolateral": {
+    "diff": 0.015089140466784001,
+    "ci95": [
+     -0.01703296725630838,
+     0.04726377814724604
+    ],
+    "sd": 0.01618813873062241
+   },
+   "seg_cto_auroc_prox_lad": {
+    "diff": 0.014074424347506276,
+    "ci95": [
+     0.0003927899220162818,
+     0.02830381620763413
+    ],
+    "sd": 0.007160668586226681
+   },
+   "seg_cto_auroc_mid_lad": {
+    "diff": 0.006492226844755922,
+    "ci95": [
+     -0.0048051907952149754,
+     0.020558495785727698
+    ],
+    "sd": 0.00657568872971072
+   },
+   "seg_cto_auroc_dist_lad": {
+    "diff": 0.009596722018546444,
+    "ci95": [
+     -0.0010605047267085248,
+     0.028735581015131635
+    ],
+    "sd": 0.00800388732213701
+   },
+   "seg_cto_auroc_D1": {
+    "diff": 0.004902368784645339,
+    "ci95": [
+     -0.01163766629184402,
+     0.016733302825328575
+    ],
+    "sd": 0.0073044604833788
+   },
+   "seg_cto_auroc_D2": {
+    "diff": -0.013995357374217199,
+    "ci95": [
+     -0.05517095202292184,
+     0.025578523107598044
+    ],
+    "sd": 0.020466384884429853
+   },
+   "seg_cto_auroc_prox_lcx": {
+    "diff": 0.005545790934320061,
+    "ci95": [
+     -0.004004457141517726,
+     0.01503910026963821
+    ],
+    "sd": 0.004955189296751519
+   },
+   "seg_cto_auroc_mid_lcx": {
+    "diff": -0.003876854209726943,
+    "ci95": [
+     -0.013870058235283611,
+     0.006102361851936948
+    ],
+    "sd": 0.005025680220111407
+   },
+   "seg_cto_auroc_dist_lcx": {
+    "diff": -0.01032995471209841,
+    "ci95": [
+     -0.06264905346572969,
+     0.025326996635507942
+    ],
+    "sd": 0.022751273111821343
+   },
+   "seg_cto_auroc_om1": {
+    "diff": -0.01352876730520236,
+    "ci95": [
+     -0.04950590438326068,
+     0.012847874460659756
+    ],
+    "sd": 0.016533664051705085
+   },
+   "seg_cto_auroc_om2": {
+    "diff": -0.03004594459354959,
+    "ci95": [
+     -0.05769587192020881,
+     -0.0038060799904341383
+    ],
+    "sd": 0.013684374941709475
+   },
+   "T6_occluded_auroc": {
+    "diff": 0.004438320507927251,
+    "ci95": [
+     0.0016227215455872745,
+     0.007276617731165274
+    ],
+    "sd": 0.001459805781637944
+   },
+   "T6_occluded_auprc": {
+    "diff": 0.05198513188784121,
+    "ci95": [
+     0.03329109068965264,
+     0.07105853191746316
+    ],
+    "sd": 0.009735180221927294
+   },
+   "branch_r": {
+    "diff": 0.013489016713623847,
+    "ci95": [
+     0.007706762786359264,
+     0.019209689406888195
+    ],
+    "sd": 0.002919735607863216
+   },
+   "branch_auroc": {
+    "diff": 0.004299359833145555,
+    "ci95": [
+     0.001188427008924764,
+     0.007509464929140729
+    ],
+    "sd": 0.0016062791397414072
+   }
+  }
+ },
+ "M-v19": {
+  "common_scale": {
+   "point": 0.9966624690044409,
+   "ci95": [
+    0.5943787295211952,
+    1.4539283978004838
+   ]
+  },
+  "agreed": 1.7320431557200915,
+  "metrics": {
+   "T1_macro_auroc18": {
+    "diff": 0.010251735835652531,
+    "ci95": [
+     0.007132533095584248,
+     0.013668136253986907
+    ],
+    "sd": 0.0016412549396582084
+   },
+   "T1_macro_auroc17": {
+    "diff": 0.010091366144697855,
+    "ci95": [
+     0.007359207628553369,
+     0.013146070661705981
+    ],
+    "sd": 0.0015094393057601342
+   },
+   "seg_auroc_prox_rca": {
+    "diff": 0.0010380634676246947,
+    "ci95": [
+     -0.002665171475358477,
+     0.004934582454304859
+    ],
+    "sd": 0.0019891938188897063
+   },
+   "seg_auroc_mid_rca": {
+    "diff": -0.0001348973915579199,
+    "ci95": [
+     -0.004025797823074403,
+     0.0038178555374867792
+    ],
+    "sd": 0.0020022163698093106
+   },
+   "seg_auroc_dist_rca": {
+    "diff": 0.008531013457531933,
+    "ci95": [
+     0.000740450389440539,
+     0.016276374469627874
+    ],
+    "sd": 0.003925388778900831
+   },
+   "seg_auroc_pda": {
+    "diff": 0.008464755464513418,
+    "ci95": [
+     -0.003430104070174625,
+     0.019804869298404693
+    ],
+    "sd": 0.005898876191961042
+   },
+   "seg_auroc_posterolateral": {
+    "diff": 0.012043654429580775,
+    "ci95": [
+     -0.0035228982938809773,
+     0.02956091551357534
+    ],
+    "sd": 0.008559946170846522
+   },
+   "seg_auroc_left_main": {
+    "diff": 0.0017598690065141476,
+    "ci95": [
+     -0.002371602039883622,
+     0.005901305327595433
+    ],
+    "sd": 0.0021187810452523285
+   },
+   "seg_auroc_prox_lad": {
+    "diff": 0.00558721237855353,
+    "ci95": [
+     0.00019992840451036332,
+     0.011030673685732175
+    ],
+    "sd": 0.0027646516615728732
+   },
+   "seg_auroc_mid_lad": {
+    "diff": 0.006732856259804354,
+    "ci95": [
+     0.001966244056487501,
+     0.012036399053307296
+    ],
+    "sd": 0.0025262141503811036
+   },
+   "seg_auroc_dist_lad": {
+    "diff": 0.007979180265915486,
+    "ci95": [
+     -0.007594415222900227,
+     0.02468198564236982
+    ],
+    "sd": 0.008092214924019875
+   },
+   "seg_auroc_D1": {
+    "diff": 0.004261305713004093,
+    "ci95": [
+     -0.006607755409308485,
+     0.015354886314561372
+    ],
+    "sd": 0.005597881960861653
+   },
+   "seg_auroc_D2": {
+    "diff": 0.011822378738967299,
+    "ci95": [
+     -0.0024559985881187824,
+     0.02816585000882851
+    ],
+    "sd": 0.0077894716520080075
+   },
+   "seg_auroc_prox_lcx": {
+    "diff": 0.005313238507156592,
+    "ci95": [
+     -0.0011695160091916429,
+     0.011105971378556454
+    ],
+    "sd": 0.0031163944565908877
+   },
+   "seg_auroc_mid_lcx": {
+    "diff": 0.0037329791447575644,
+    "ci95": [
+     -0.006186174123804919,
+     0.013504728317382095
+    ],
+    "sd": 0.005011120587422738
+   },
+   "seg_auroc_dist_lcx": {
+    "diff": 0.03710196872889726,
+    "ci95": [
+     0.015445866020926392,
+     0.06005309904383733
+    ],
+    "sd": 0.011352472951655647
+   },
+   "seg_auroc_om1": {
+    "diff": 0.015633239432710777,
+    "ci95": [
+     0.0017044490880748166,
+     0.029653700551485546
+    ],
+    "sd": 0.007300942146760564
+   },
+   "seg_auroc_om2": {
+    "diff": 0.02131636705612039,
+    "ci95": [
+     0.008891633828999069,
+     0.03407338840824407
+    ],
+    "sd": 0.006399537056563014
+   },
+   "seg_auroc_bx": {
+    "diff": 0.020370039799769257,
+    "ci95": [
+     0.0029809678034268903,
+     0.03871822433796131
+    ],
+    "sd": 0.00909781884502466
+   },
+   "seg_auroc_lvp": {
+    "diff": 0.01297802058188291,
+    "ci95": [
+     -0.016009928814032702,
+     0.04551804641150957
+    ],
+    "sd": 0.015932459666182446
+   },
+   "T1_micro_auroc17": {
+    "diff": 0.00468774742454825,
+    "ci95": [
+     0.0027881601034744465,
+     0.006604099500651645
+    ],
+    "sd": 0.0009983825067838856
+   },
+   "T2_r17_all": {
+    "diff": 0.011700593229389988,
+    "ci95": [
+     0.006859716185688889,
+     0.016595154311996048
+    ],
+    "sd": 0.0025059408301499253
+   },
+   "T2_icc17_all": {
+    "diff": 0.015232220985088418,
+    "ci95": [
+     0.010970360558863194,
+     0.019374442987571707
+    ],
+    "sd": 0.0021501543664971517
+   },
+   "T2_mae17_all": {
+    "diff": 0.04446264653826404,
+    "ci95": [
+     0.008300162727232776,
+     0.08001267198916258
+    ],
+    "sd": 0.01824092579737627
+   },
+   "T2_r17_imaged": {
+    "diff": 0.012701035900949953,
+    "ci95": [
+     0.00755769294267053,
+     0.01779017537650995
+    ],
+    "sd": 0.0026669713051187456
+   },
+   "T2_icc17_imaged": {
+    "diff": 0.015633458641635845,
+    "ci95": [
+     0.011026650130957886,
+     0.020040315884992575
+    ],
+    "sd": 0.002331136022763504
+   },
+   "T2_mae17_imaged": {
+    "diff": 0.029106169919865366,
+    "ci95": [
+     -0.011721821527811293,
+     0.06904883034513078
+    ],
+    "sd": 0.020044663057741316
+   },
+   "seg_r_prox_rca": {
+    "diff": 0.0089187001886194,
+    "ci95": [
+     9.818382204193622e-05,
+     0.017151433512462053
+    ],
+    "sd": 0.004348605957618685
+   },
+   "seg_r_mid_rca": {
+    "diff": 0.006274656185231708,
+    "ci95": [
+     -0.0025713853140704288,
+     0.014782591163125363
+    ],
+    "sd": 0.0044977051505754465
+   },
+   "seg_r_dist_rca": {
+    "diff": 0.0126427794194649,
+    "ci95": [
+     -0.00330184943104041,
+     0.027423589825410558
+    ],
+    "sd": 0.0077330056077816395
+   },
+   "seg_r_pda": {
+    "diff": 0.008748012418970053,
+    "ci95": [
+     -0.01315550104667658,
+     0.030956809081856794
+    ],
+    "sd": 0.011331821826237942
+   },
+   "seg_r_posterolateral": {
+    "diff": -0.00742423061676456,
+    "ci95": [
+     -0.03335360226234646,
+     0.01846236450717961
+    ],
+    "sd": 0.013359014704848822
+   },
+   "seg_r_left_main": {
+    "diff": 0.0038035733765323654,
+    "ci95": [
+     -0.006464327057439018,
+     0.015034272882342466
+    ],
+    "sd": 0.005522106241415748
+   },
+   "seg_r_prox_lad": {
+    "diff": 0.01201675276062586,
+    "ci95": [
+     0.0029854944594398525,
+     0.02111588628491239
+    ],
+    "sd": 0.004602161994681658
+   },
+   "seg_r_mid_lad": {
+    "diff": 0.012537805475397845,
+    "ci95": [
+     0.004092310526393883,
+     0.02158691489350137
+    ],
+    "sd": 0.0043763986672146924
+   },
+   "seg_r_dist_lad": {
+    "diff": 0.018331859469689626,
+    "ci95": [
+     -0.009738639098190276,
+     0.04765675021333379
+    ],
+    "sd": 0.01480078327312401
+   },
+   "seg_r_D1": {
+    "diff": 0.008495563311971654,
+    "ci95": [
+     -0.010603474376704706,
+     0.02749714436038256
+    ],
+    "sd": 0.009877136658259527
+   },
+   "seg_r_D2": {
+    "diff": 0.0289016076268222,
+    "ci95": [
+     0.011717491840030613,
+     0.04701544563233225
+    ],
+    "sd": 0.009004144593400815
+   },
+   "seg_r_prox_lcx": {
+    "diff": 0.018888131846445888,
+    "ci95": [
+     0.0079537495771247,
+     0.030235562691845807
+    ],
+    "sd": 0.005759660646868244
+   },
+   "seg_r_mid_lcx": {
+    "diff": 0.0035770295375926464,
+    "ci95": [
+     -0.01659388240618444,
+     0.02424081990519327
+    ],
+    "sd": 0.010539852936458361
+   },
+   "seg_r_dist_lcx": {
+    "diff": 0.026997840128628048,
+    "ci95": [
+     -0.008108482408030613,
+     0.0586755120419324
+    ],
+    "sd": 0.017150329123234137
+   },
+   "seg_r_om1": {
+    "diff": 0.006708685038338047,
+    "ci95": [
+     -0.019557468693029306,
+     0.0335313677182267
+    ],
+    "sd": 0.013823692240737647
+   },
+   "seg_r_om2": {
+    "diff": 0.013621320123230696,
+    "ci95": [
+     -0.011004765271076185,
+     0.03821344550810653
+    ],
+    "sd": 0.012593874334897524
+   },
+   "seg_r_bx": {
+    "diff": 0.03287752402535593,
+    "ci95": [
+     0.0028519793432149067,
+     0.06502687306111042
+    ],
+    "sd": 0.016171799452136273
+   },
+   "seg_mae_prox_rca": {
+    "diff": -0.7186515755381215,
+    "ci95": [
+     -0.8937100056900052,
+     -0.5223854477100606
+    ],
+    "sd": 0.09471307157684254
+   },
+   "seg_mae_mid_rca": {
+    "diff": 0.0952427133990259,
+    "ci95": [
+     -0.08510630709521849,
+     0.28198003396652466
+    ],
+    "sd": 0.09571285704862438
+   },
+   "seg_mae_dist_rca": {
+    "diff": -0.12886874060024311,
+    "ci95": [
+     -0.26561095707493504,
+     0.016097742003057084
+    ],
+    "sd": 0.07124731936182681
+   },
+   "seg_mae_pda": {
+    "diff": 0.8542880818519816,
+    "ci95": [
+     0.700467082857959,
+     1.0102479621800915
+    ],
+    "sd": 0.08089113259660508
+   },
+   "seg_mae_posterolateral": {
+    "diff": 0.25703690114901434,
+    "ci95": [
+     0.13014595857145822,
+     0.395779306849091
+    ],
+    "sd": 0.06710920490511701
+   },
+   "seg_mae_left_main": {
+    "diff": -0.512186920545842,
+    "ci95": [
+     -0.631437317331089,
+     -0.4012905179375691
+    ],
+    "sd": 0.05893949762418581
+   },
+   "seg_mae_prox_lad": {
+    "diff": -0.2105747367161328,
+    "ci95": [
+     -0.3700871429645437,
+     -0.043458115573038594
+    ],
+    "sd": 0.08301585659546312
+   },
+   "seg_mae_mid_lad": {
+    "diff": -0.3904618500179531,
+    "ci95": [
+     -0.5929464153822387,
+     -0.18223185209426535
+    ],
+    "sd": 0.10696191619682141
+   },
+   "seg_mae_dist_lad": {
+    "diff": 0.5375175056074042,
+    "ci95": [
+     0.39803143070240926,
+     0.6719313183613482
+    ],
+    "sd": 0.0702650705612278
+   },
+   "seg_mae_D1": {
+    "diff": 0.512180618717089,
+    "ci95": [
+     0.30796301790157543,
+     0.7260159916461506
+    ],
+    "sd": 0.10720749790951871
+   },
+   "seg_mae_D2": {
+    "diff": 1.0364838888224028,
+    "ci95": [
+     0.947709619545755,
+     1.1195002483369116
+    ],
+    "sd": 0.044024617783541074
+   },
+   "seg_mae_prox_lcx": {
+    "diff": -0.4277521391814254,
+    "ci95": [
+     -0.5896714736080486,
+     -0.26163056295894677
+    ],
+    "sd": 0.08607860083315162
+   },
+   "seg_mae_mid_lcx": {
+    "diff": -0.38556725012166204,
+    "ci95": [
+     -0.5438415723566034,
+     -0.2286752778843409
+    ],
+    "sd": 0.07835010328505959
+   },
+   "seg_mae_dist_lcx": {
+    "diff": -1.1562190076390655,
+    "ci95": [
+     -1.2724337915313653,
+     -1.0419435055913915
+    ],
+    "sd": 0.0588443530342114
+   },
+   "seg_mae_om1": {
+    "diff": -0.26316897956990637,
+    "ci95": [
+     -0.4288314978877429,
+     -0.08863125735139057
+    ],
+    "sd": 0.0880648601587371
+   },
+   "seg_mae_om2": {
+    "diff": 0.17530209005820474,
+    "ci95": [
+     -0.006828668164877305,
+     0.35528417557562797
+    ],
+    "sd": 0.09216438394160673
+   },
+   "seg_mae_bx": {
+    "diff": 1.220204288962928,
+    "ci95": [
+     1.0848918279998838,
+     1.3534617733085232
+    ],
+    "sd": 0.06971872858163537
+   },
+   "T2_r_distal3_imaged": {
+    "diff": 0.019324159672594265,
+    "ci95": [
+     0.002720888363920343,
+     0.034629285959305214
+    ],
+    "sd": 0.0081354518824457
+   },
+   "T3T4_pressure_pooled_auroc": {
+    "diff": 0.0042964058024577145,
+    "ci95": [
+     -0.016728084942312694,
+     0.025853120806583692
+    ],
+    "sd": 0.010684225141594289
+   },
+   "T3_ffr_auroc": {
+    "diff": 0.01685796269727402,
+    "ci95": [
+     -0.021668836519446222,
+     0.062166654939487725
+    ],
+    "sd": 0.02079652584609047
+   },
+   "T3_ffr_r": {
+    "diff": 0.02744613354512354,
+    "ci95": [
+     -0.033663531897623486,
+     0.10093731660629088
+    ],
+    "sd": 0.034839071855407765
+   },
+   "T3_ffr_mae": {
+    "diff": 0.0010405208587646528,
+    "ci95": [
+     -0.002970454535739777,
+     0.004883179404117434
+    ],
+    "sd": 0.0019522316670223703
+   },
+   "T3_ffr_icc": {
+    "diff": -0.014374795105754679,
+    "ci95": [
+     -0.07137657787940678,
+     0.05108036515711291
+    ],
+    "sd": 0.03126258501665669
+   },
+   "T3_ffr_auroc_prox_lad": {
+    "diff": 0.015625,
+    "ci95": [
+     -0.044461152882205576,
+     0.0931741494551784
+    ],
+    "sd": 0.03472460465329657
+   },
+   "T3_ffr_r_prox_lad": {
+    "diff": 0.022405259892830598,
+    "ci95": [
+     -0.07476469963919011,
+     0.1360778528045314
+    ],
+    "sd": 0.052977858427907074
+   },
+   "T3_ffr_mae_prox_lad": {
+    "diff": 0.003620440810918807,
+    "ci95": [
+     -0.003052133738249554,
+     0.009781467056157537
+    ],
+    "sd": 0.0033640015145654056
+   },
+   "T3_ffr_auroc_mid_lad": {
+    "diff": 0.02444444444444449,
+    "ci95": [
+     -0.03869095622119824,
+     0.09792165071770315
+    ],
+    "sd": 0.03470617947287415
+   },
+   "T3_ffr_r_mid_lad": {
+    "diff": 0.04137128503868459,
+    "ci95": [
+     -0.04848047005117615,
+     0.14777328530283998
+    ],
+    "sd": 0.04983606774511308
+   },
+   "T3_ffr_mae_mid_lad": {
+    "diff": -0.0008794195707454086,
+    "ci95": [
+     -0.005428797582290811,
+     0.0036712988498682616
+    ],
+    "sd": 0.0022884347071956425
+   },
+   "T4_ifr_auroc": {
+    "diff": -0.0004978839930296353,
+    "ci95": [
+     -0.02350574253535879,
+     0.023944196917496288
+    ],
+    "sd": 0.012039488633365087
+   },
+   "T4_ifr_r": {
+    "diff": -0.017149818234651615,
+    "ci95": [
+     -0.061371391770627094,
+     0.03621303972399769
+    ],
+    "sd": 0.025318620090229907
+   },
+   "T4_ifr_mae": {
+    "diff": -0.0009672493392770959,
+    "ci95": [
+     -0.0028877225216714366,
+     0.0008816224838609015
+    ],
+    "sd": 0.0009675521029753253
+   },
+   "T4_ifr_icc": {
+    "diff": -0.010890096854713482,
+    "ci95": [
+     -0.05585879180205938,
+     0.04399492437671192
+    ],
+    "sd": 0.02596743868303049
+   },
+   "T4_ifr_auroc_prox_lad": {
+    "diff": -0.003291639236339683,
+    "ci95": [
+     -0.0542706131078224,
+     0.04489472535023376
+    ],
+    "sd": 0.024386473211650626
+   },
+   "T4_ifr_r_prox_lad": {
+    "diff": -0.06230081004162463,
+    "ci95": [
+     -0.13120461935518074,
+     0.05101264539761663
+    ],
+    "sd": 0.04723056685944963
+   },
+   "T4_ifr_mae_prox_lad": {
+    "diff": 0.0005380769371986296,
+    "ci95": [
+     -0.0027448123643150626,
+     0.0036154415943017567
+    ],
+    "sd": 0.0015854561923780558
+   },
+   "T4_ifr_auroc_mid_lad": {
+    "diff": 0.002655228758169925,
+    "ci95": [
+     -0.027337078452673403,
+     0.03249450970291388
+    ],
+    "sd": 0.01512876704057791
+   },
+   "T4_ifr_r_mid_lad": {
+    "diff": 0.013901429520083053,
+    "ci95": [
+     -0.04442739202209852,
+     0.07899311558546232
+    ],
+    "sd": 0.032137445257788985
+   },
+   "T4_ifr_mae_mid_lad": {
+    "diff": -0.0018274357829775045,
+    "ci95": [
+     -0.004265033579321636,
+     0.0006128462881019071
+    ],
+    "sd": 0.0012396966343597396
+   },
+   "calcif_auprc_macro": {
+    "diff": 0.014060681343292886,
+    "ci95": [
+     0.005928697393714252,
+     0.025907051869308934
+    ],
+    "sd": 0.005162034953115432
+   },
+   "calcif_auprc_micro": {
+    "diff": 0.01877040024731172,
+    "ci95": [
+     0.011227092188187515,
+     0.026197817130711145
+    ],
+    "sd": 0.003732961109411826
+   },
+   "seg_calcif_auprc_prox_rca": {
+    "diff": 0.008645481616761208,
+    "ci95": [
+     -0.006244004210343893,
+     0.024375987461980424
+    ],
+    "sd": 0.007821817199178708
+   },
+   "seg_calcif_auprc_mid_rca": {
+    "diff": 0.007400390731398254,
+    "ci95": [
+     -0.0077953563459400455,
+     0.024606216140211943
+    ],
+    "sd": 0.008184577407869806
+   },
+   "seg_calcif_auprc_dist_rca": {
+    "diff": 0.04001991569889568,
+    "ci95": [
+     -0.003353488406482064,
+     0.07982098242973139
+    ],
+    "sd": 0.02152502209899804
+   },
+   "seg_calcif_auprc_pda": {
+    "diff": 0.013551277430763162,
+    "ci95": [
+     -0.009020325435285055,
+     0.0723664921303206
+    ],
+    "sd": 0.020464808231920973
+   },
+   "seg_calcif_auprc_posterolateral": {
+    "diff": -0.012496821246178,
+    "ci95": [
+     -0.08666333459249656,
+     0.025295191065963445
+    ],
+    "sd": 0.028439257723465148
+   },
+   "seg_calcif_auprc_left_main": {
+    "diff": 0.008159906458339805,
+    "ci95": [
+     -0.019724567453760715,
+     0.03443488462311856
+    ],
+    "sd": 0.013520540820979659
+   },
+   "seg_calcif_auprc_prox_lad": {
+    "diff": 0.009445421971172763,
+    "ci95": [
+     -0.0034810722716976383,
+     0.023701397716704688
+    ],
+    "sd": 0.0070467570463831055
+   },
+   "seg_calcif_auprc_mid_lad": {
+    "diff": 0.024266129556935412,
+    "ci95": [
+     -0.0017358786475554758,
+     0.04922203503588454
+    ],
+    "sd": 0.013326638888235912
+   },
+   "seg_calcif_auprc_dist_lad": {
+    "diff": 0.055483247812299616,
+    "ci95": [
+     0.00031080870668013166,
+     0.19325116787745672
+    ],
+    "sd": 0.05316256332795136
+   },
+   "seg_calcif_auprc_D1": {
+    "diff": 0.02264648343122845,
+    "ci95": [
+     -0.0020985909097763046,
+     0.05643991142504054
+    ],
+    "sd": 0.014660626780438184
+   },
+   "seg_calcif_auprc_D2": {
+    "diff": 0.007406875975619738,
+    "ci95": [
+     -0.012939619198685111,
+     0.03708725124343981
+    ],
+    "sd": 0.011996735083553886
+   },
+   "seg_calcif_auprc_prox_lcx": {
+    "diff": 0.019505495938671152,
+    "ci95": [
+     -0.003024894610557827,
+     0.04415416038318883
+    ],
+    "sd": 0.01188149633389264
+   },
+   "seg_calcif_auprc_mid_lcx": {
+    "diff": -0.01802610567552862,
+    "ci95": [
+     -0.05513862774911744,
+     0.022552108498627918
+    ],
+    "sd": 0.01954730479273297
+   },
+   "seg_calcif_auprc_dist_lcx": {
+    "diff": 0.014483582628318642,
+    "ci95": [
+     0.00022225810098689612,
+     0.04222360116053498
+    ],
+    "sd": 0.010810257947425307
+   },
+   "seg_calcif_auprc_om1": {
+    "diff": 0.029090699724017267,
+    "ci95": [
+     0.004746076182744924,
+     0.09681724436044067
+    ],
+    "sd": 0.02318159867553133
+   },
+   "seg_calcif_auprc_om2": {
+    "diff": -0.009024921748738562,
+    "ci95": [
+     -0.06776005935637117,
+     0.045514940486748874
+    ],
+    "sd": 0.02752671726728903
+   },
+   "seg_calcif_auprc_bx": {
+    "diff": 0.018474522532003324,
+    "ci95": [
+     -0.010521340753805253,
+     0.05835995352360019
+    ],
+    "sd": 0.017458914919907902
+   },
+   "calcif_auroc_macro": {
+    "diff": 0.012535619528977193,
+    "ci95": [
+     0.006606324375058309,
+     0.018444147979098102
+    ],
+    "sd": 0.002994600397270944
+   },
+   "calcif_auroc_micro": {
+    "diff": 0.0071033503496054085,
+    "ci95": [
+     0.00419852617280844,
+     0.010056005642064448
+    ],
+    "sd": 0.0014713069381782516
+   },
+   "seg_calcif_auroc_prox_rca": {
+    "diff": 0.000626781739368143,
+    "ci95": [
+     -0.005263022865931166,
+     0.00640577500873985
+    ],
+    "sd": 0.002946002557885569
+   },
+   "seg_calcif_auroc_mid_rca": {
+    "diff": 0.00462189633936172,
+    "ci95": [
+     -0.0036221588026630475,
+     0.012547428802123504
+    ],
+    "sd": 0.004213879762004677
+   },
+   "seg_calcif_auroc_dist_rca": {
+    "diff": 0.013068073233191924,
+    "ci95": [
+     0.0016530184753964893,
+     0.0270159528260755
+    ],
+    "sd": 0.006329172869416219
+   },
+   "seg_calcif_auroc_pda": {
+    "diff": 0.014753742677370285,
+    "ci95": [
+     -0.0047381567765437,
+     0.03584911497075197
+    ],
+    "sd": 0.01011691577905621
+   },
+   "seg_calcif_auroc_posterolateral": {
+    "diff": 0.0003911638152882535,
+    "ci95": [
+     -0.041965266672243845,
+     0.03407644865494057
+    ],
+    "sd": 0.019499311104271333
+   },
+   "seg_calcif_auroc_left_main": {
+    "diff": -0.005236516795572799,
+    "ci95": [
+     -0.01442174202041204,
+     0.0021023790527870414
+    ],
+    "sd": 0.004306971208919704
+   },
+   "seg_calcif_auroc_prox_lad": {
+    "diff": 0.0011666977786074506,
+    "ci95": [
+     -0.006955531224640513,
+     0.010256815897672918
+    ],
+    "sd": 0.004386563465423676
+   },
+   "seg_calcif_auroc_mid_lad": {
+    "diff": 0.02839190947259118,
+    "ci95": [
+     0.01867211164415803,
+     0.037742479793919294
+    ],
+    "sd": 0.004899198249750024
+   },
+   "seg_calcif_auroc_dist_lad": {
+    "diff": 0.017080186983099543,
+    "ci95": [
+     0.0003908300379713376,
+     0.03736202041035943
+    ],
+    "sd": 0.009431446182379972
+   },
+   "seg_calcif_auroc_D1": {
+    "diff": 0.018188976377952804,
+    "ci95": [
+     0.0021143225830893815,
+     0.034543059083195105
+    ],
+    "sd": 0.008199653794610151
+   },
+   "seg_calcif_auroc_D2": {
+    "diff": 0.0370450537117204,
+    "ci95": [
+     -0.0031148745479626762,
+     0.08160811608812388
+    ],
+    "sd": 0.021614301120405077
+   },
+   "seg_calcif_auroc_prox_lcx": {
+    "diff": 0.00557606580983161,
+    "ci95": [
+     -0.003292953045396249,
+     0.015236584207005055
+    ],
+    "sd": 0.00473517594529572
+   },
+   "seg_calcif_auroc_mid_lcx": {
+    "diff": -0.0019560965007606734,
+    "ci95": [
+     -0.02799341984457846,
+     0.02515964056635937
+    ],
+    "sd": 0.0135254731855766
+   },
+   "seg_calcif_auroc_dist_lcx": {
+    "diff": 0.017469190700038162,
+    "ci95": [
+     -0.011014205149886089,
+     0.050027272071349195
+    ],
+    "sd": 0.015841606060312093
+   },
+   "seg_calcif_auroc_om1": {
+    "diff": 0.03269355617332248,
+    "ci95": [
+     0.005902776961877368,
+     0.0654247021029722
+    ],
+    "sd": 0.01511941109815132
+   },
+   "seg_calcif_auroc_om2": {
+    "diff": 0.004908761636465697,
+    "ci95": [
+     -0.016123233754186752,
+     0.0261490376272403
+    ],
+    "sd": 0.010903946810120394
+   },
+   "seg_calcif_auroc_bx": {
+    "diff": 0.02431608884073666,
+    "ci95": [
+     -0.01657794869760027,
+     0.07205505459218796
+    ],
+    "sd": 0.02233741923114307
+   },
+   "thrombus_auprc_macro": {
+    "diff": 0.023794917474676935,
+    "ci95": [
+     0.001489179708247442,
+     0.048865819974030514
+    ],
+    "sd": 0.012347111622385441
+   },
+   "thrombus_auprc_micro": {
+    "diff": 0.01538997277174578,
+    "ci95": [
+     -0.0022486477877200466,
+     0.033341010380723124
+    ],
+    "sd": 0.008990127081882049
+   },
+   "seg_thrombus_auprc_prox_rca": {
+    "diff": -0.018130688742228313,
+    "ci95": [
+     -0.05615045033400636,
+     0.011452435949209147
+    ],
+    "sd": 0.01689122194819479
+   },
+   "seg_thrombus_auprc_mid_rca": {
+    "diff": 0.016973503595857642,
+    "ci95": [
+     -0.03489528134980544,
+     0.07024042820469986
+    ],
+    "sd": 0.025798816786283978
+   },
+   "seg_thrombus_auprc_dist_rca": {
+    "diff": 0.04105000357030375,
+    "ci95": [
+     -0.01874935482849736,
+     0.12316863991842637
+    ],
+    "sd": 0.035792120582460216
+   },
+   "seg_thrombus_auprc_prox_lad": {
+    "diff": 0.017908760029561932,
+    "ci95": [
+     -0.01813562751865779,
+     0.058996626148753825
+    ],
+    "sd": 0.01967016844520217
+   },
+   "seg_thrombus_auprc_mid_lad": {
+    "diff": 0.06117300891988947,
+    "ci95": [
+     0.009680315651551478,
+     0.13839398704079695
+    ],
+    "sd": 0.03272848602278599
+   },
+   "thrombus_auroc_macro": {
+    "diff": 0.01297715449752368,
+    "ci95": [
+     0.002184440658959541,
+     0.025061831625278398
+    ],
+    "sd": 0.00575737303301823
+   },
+   "thrombus_auroc_micro": {
+    "diff": 0.016717218320830285,
+    "ci95": [
+     0.008046395386731972,
+     0.0258873010428325
+    ],
+    "sd": 0.004614937464336961
+   },
+   "seg_thrombus_auroc_prox_rca": {
+    "diff": -0.0029630457874433302,
+    "ci95": [
+     -0.023496455245223657,
+     0.01900075544561136
+    ],
+    "sd": 0.010730414630532653
+   },
+   "seg_thrombus_auroc_mid_rca": {
+    "diff": 0.00824155938162452,
+    "ci95": [
+     -0.0010678566705198038,
+     0.01820858942203568
+    ],
+    "sd": 0.004901953075384987
+   },
+   "seg_thrombus_auroc_dist_rca": {
+    "diff": 0.028895378181556075,
+    "ci95": [
+     0.0002717926308782537,
+     0.0637866363714651
+    ],
+    "sd": 0.016267525426222063
+   },
+   "seg_thrombus_auroc_prox_lad": {
+    "diff": 0.021781305114638383,
+    "ci95": [
+     -0.001972953796373905,
+     0.05214533976129769
+    ],
+    "sd": 0.01362214840674073
+   },
+   "seg_thrombus_auroc_mid_lad": {
+    "diff": 0.008930575597242307,
+    "ci95": [
+     -0.015728417012778773,
+     0.03813730998994495
+    ],
+    "sd": 0.013559233111525888
+   },
+   "cto_auprc_macro": {
+    "diff": 0.010816736310237524,
+    "ci95": [
+     -0.005645830746965237,
+     0.025872295855465428
+    ],
+    "sd": 0.007957115395454274
+   },
+   "cto_auprc_micro": {
+    "diff": 0.02539987492148696,
+    "ci95": [
+     0.012732450174891356,
+     0.03860826320856476
+    ],
+    "sd": 0.00659225093752797
+   },
+   "seg_cto_auprc_prox_rca": {
+    "diff": 0.048400212932209696,
+    "ci95": [
+     0.015656489932570114,
+     0.08154993003486612
+    ],
+    "sd": 0.01704033680072903
+   },
+   "seg_cto_auprc_mid_rca": {
+    "diff": 0.03702286955290335,
+    "ci95": [
+     0.005299774202091289,
+     0.07096340518958641
+    ],
+    "sd": 0.016357218551166206
+   },
+   "seg_cto_auprc_dist_rca": {
+    "diff": 0.02744715838105749,
+    "ci95": [
+     -0.07864804483488237,
+     0.1027261246054536
+    ],
+    "sd": 0.04616233187277566
+   },
+   "seg_cto_auprc_pda": {
+    "diff": -0.011473334365898327,
+    "ci95": [
+     -0.12935108184840238,
+     0.055343470088023636
+    ],
+    "sd": 0.047917470003272206
+   },
+   "seg_cto_auprc_posterolateral": {
+    "diff": 0.004229234120538102,
+    "ci95": [
+     -0.005535801257582229,
+     0.04319115747431137
+    ],
+    "sd": 0.013367353988617046
+   },
+   "seg_cto_auprc_prox_lad": {
+    "diff": 0.044609101666712364,
+    "ci95": [
+     -0.01999154436604877,
+     0.09002580113573669
+    ],
+    "sd": 0.028930575523670978
+   },
+   "seg_cto_auprc_mid_lad": {
+    "diff": 0.015370494241547017,
+    "ci95": [
+     -0.020061215902041456,
+     0.06067090515779866
+    ],
+    "sd": 0.020617366859293322
+   },
+   "seg_cto_auprc_dist_lad": {
+    "diff": 0.028769037399003716,
+    "ci95": [
+     -0.06550365259343865,
+     0.20243198536013726
+    ],
+    "sd": 0.0653740069450513
+   },
+   "seg_cto_auprc_D1": {
+    "diff": -0.0018462098648764497,
+    "ci95": [
+     -0.060312404594868634,
+     0.023048612041705174
+    ],
+    "sd": 0.022150221404928554
+   },
+   "seg_cto_auprc_D2": {
+    "diff": 0.003711761237262091,
+    "ci95": [
+     0.000277243458231772,
+     0.017772086676545517
+    ],
+    "sd": 0.004669815430245219
+   },
+   "seg_cto_auprc_prox_lcx": {
+    "diff": 0.009384733647487459,
+    "ci95": [
+     -0.02542833973804162,
+     0.053021963862651074
+    ],
+    "sd": 0.019916330704172643
+   },
+   "seg_cto_auprc_mid_lcx": {
+    "diff": -0.005504607457403776,
+    "ci95": [
+     -0.024587021611828592,
+     0.00596305877978078
+    ],
+    "sd": 0.007529574364151957
+   },
+   "seg_cto_auprc_dist_lcx": {
+    "diff": -0.04803948576343657,
+    "ci95": [
+     -0.14184228165076343,
+     0.013844934686831236
+    ],
+    "sd": 0.04913109888721186
+   },
+   "seg_cto_auprc_om1": {
+    "diff": 0.008366428142389429,
+    "ci95": [
+     -0.03819725155734928,
+     0.0924255356563979
+    ],
+    "sd": 0.032218105552376614
+   },
+   "seg_cto_auprc_om2": {
+    "diff": 0.001803650784067452,
+    "ci95": [
+     -0.011412534410330041,
+     0.007616588131663808
+    ],
+    "sd": 0.0050829520325444645
+   },
+   "cto_auroc_macro": {
+    "diff": 0.02667419019999584,
+    "ci95": [
+     0.01606378486363076,
+     0.03835746166891188
+    ],
+    "sd": 0.005784868718318172
+   },
+   "cto_auroc_micro": {
+    "diff": 0.011706686821943979,
+    "ci95": [
+     0.005949586933184062,
+     0.017348216661717385
+    ],
+    "sd": 0.0029038809226522677
+   },
+   "seg_cto_auroc_prox_rca": {
+    "diff": 0.010963676691890245,
+    "ci95": [
+     0.003617364887055649,
+     0.01886272508665612
+    ],
+    "sd": 0.003770752050563978
+   },
+   "seg_cto_auroc_mid_rca": {
+    "diff": 0.011682706328375647,
+    "ci95": [
+     0.004493677139230157,
+     0.020339442671500032
+    ],
+    "sd": 0.003930007382009663
+   },
+   "seg_cto_auroc_dist_rca": {
+    "diff": 0.012521588946459383,
+    "ci95": [
+     -0.00987767285580606,
+     0.039635821424537435
+    ],
+    "sd": 0.012703594320784314
+   },
+   "seg_cto_auroc_pda": {
+    "diff": 0.05590554423239247,
+    "ci95": [
+     0.023214139559253395,
+     0.09336600310849293
+    ],
+    "sd": 0.017902062830626418
+   },
+   "seg_cto_auroc_posterolateral": {
+    "diff": -0.0022243617409780647,
+    "ci95": [
+     -0.05166650458615211,
+     0.044622692308167435
+    ],
+    "sd": 0.02453531766254387
+   },
+   "seg_cto_auroc_prox_lad": {
+    "diff": 0.005372318766337036,
+    "ci95": [
+     -0.020772915450406753,
+     0.027293242536474627
+    ],
+    "sd": 0.012021722093074089
+   },
+   "seg_cto_auroc_mid_lad": {
+    "diff": 0.002326472520253975,
+    "ci95": [
+     -0.005844293822027949,
+     0.010142376769112895
+    ],
+    "sd": 0.004046843453974906
+   },
+   "seg_cto_auroc_dist_lad": {
+    "diff": 0.04882467112357125,
+    "ci95": [
+     -0.007813810641479952,
+     0.11782505444157866
+    ],
+    "sd": 0.033027967893097754
+   },
+   "seg_cto_auroc_D1": {
+    "diff": 0.005393437983786442,
+    "ci95": [
+     -0.04095788707199425,
+     0.0528455095363697
+    ],
+    "sd": 0.024266585911482917
+   },
+   "seg_cto_auroc_D2": {
+    "diff": 0.07479486072122654,
+    "ci95": [
+     0.021285261155460974,
+     0.14045736643240764
+    ],
+    "sd": 0.030407059444004694
+   },
+   "seg_cto_auroc_prox_lcx": {
+    "diff": -0.02220629047178535,
+    "ci95": [
+     -0.052187989172788427,
+     0.004842241964398139
+    ],
+    "sd": 0.01443431430151754
+   },
+   "seg_cto_auroc_mid_lcx": {
+    "diff": 0.011402176519624052,
+    "ci95": [
+     -0.015455524479272587,
+     0.03945569493711149
+    ],
+    "sd": 0.014131299376304434
+   },
+   "seg_cto_auroc_dist_lcx": {
+    "diff": 0.09549277550140178,
+    "ci95": [
+     0.031327734210700134,
+     0.2003036828722078
+    ],
+    "sd": 0.04277297502261559
+   },
+   "seg_cto_auroc_om1": {
+    "diff": 0.011370804422163983,
+    "ci95": [
+     -0.04263775769762202,
+     0.0767471942987495
+    ],
+    "sd": 0.03175986917303526
+   },
+   "seg_cto_auroc_om2": {
+    "diff": 0.07849247145521543,
+    "ci95": [
+     0.02996075258181903,
+     0.12040206318378249
+    ],
+    "sd": 0.022748432297797966
+   },
+   "T6_occluded_auroc": {
+    "diff": 0.0005233909843458395,
+    "ci95": [
+     -0.003842662480610576,
+     0.004821643340030099
+    ],
+    "sd": 0.0021579435085227463
+   },
+   "T6_occluded_auprc": {
+    "diff": -0.004345625140214582,
+    "ci95": [
+     -0.021061861895818386,
+     0.012134684740562682
+    ],
+    "sd": 0.008746882309566533
+   },
+   "branch_r": {
+    "diff": 0.013132640275417717,
+    "ci95": [
+     0.003689409142821241,
+     0.02254751024158139
+    ],
+    "sd": 0.004865751687854804
+   },
+   "branch_auroc": {
+    "diff": 0.013415962947809446,
+    "ci95": [
+     0.008319060313339057,
+     0.018851791713154393
+    ],
+    "sd": 0.0027660346386689173
+   }
+  }
+ },
+ "N-A": {
+  "common_scale": {
+   "point": -0.46568164861958616,
+   "ci95": [
+    -0.9297973371088432,
+    0.034441299197085884
+   ]
+  },
+  "agreed": -0.766410858191532,
+  "metrics": {
+   "T1_macro_auroc18": {
+    "diff": 0.004853176184318686,
+    "ci95": [
+     0.0014619704611934653,
+     0.008351009974645936
+    ],
+    "sd": 0.0017203657940142048
+   },
+   "T1_macro_auroc17": {
+    "diff": 0.004309851468472736,
+    "ci95": [
+     0.001065850425919429,
+     0.0078020244471707235
+    ],
+    "sd": 0.001713442008470911
+   },
+   "seg_auroc_prox_rca": {
+    "diff": -0.002499016337353499,
+    "ci95": [
+     -0.006750779278516014,
+     0.00175246176741767
+    ],
+    "sd": 0.0021908308571135823
+   },
+   "seg_auroc_mid_rca": {
+    "diff": -0.0029021727122492402,
+    "ci95": [
+     -0.006950364146382779,
+     0.0011355316585951313
+    ],
+    "sd": 0.002039242277596759
+   },
+   "seg_auroc_dist_rca": {
+    "diff": -0.001308751015548948,
+    "ci95": [
+     -0.009849952282371727,
+     0.007818583865242361
+    ],
+    "sd": 0.004524806506505464
+   },
+   "seg_auroc_pda": {
+    "diff": -0.004499936944644123,
+    "ci95": [
+     -0.017001909742928943,
+     0.007987448261973151
+    ],
+    "sd": 0.006409539206012877
+   },
+   "seg_auroc_posterolateral": {
+    "diff": 0.008204112382232287,
+    "ci95": [
+     -0.010002505690113725,
+     0.027131032987025884
+    ],
+    "sd": 0.00948681801022664
+   },
+   "seg_auroc_left_main": {
+    "diff": 0.0021581888726729392,
+    "ci95": [
+     -0.0024985798965667604,
+     0.007386804611429102
+    ],
+    "sd": 0.0025012611683009984
+   },
+   "seg_auroc_prox_lad": {
+    "diff": 0.0026520044531785913,
+    "ci95": [
+     -0.0035071193248632894,
+     0.008854016827222592
+    ],
+    "sd": 0.0032130021346723292
+   },
+   "seg_auroc_mid_lad": {
+    "diff": 0.0006109657167380211,
+    "ci95": [
+     -0.0048869782278956,
+     0.006189263081422628
+    ],
+    "sd": 0.0027698733303523795
+   },
+   "seg_auroc_dist_lad": {
+    "diff": 0.0016741941536664307,
+    "ci95": [
+     -0.013878650824169772,
+     0.017752425577947335
+    ],
+    "sd": 0.008277347494278692
+   },
+   "seg_auroc_D1": {
+    "diff": -0.0038233948175635524,
+    "ci95": [
+     -0.014966729167673668,
+     0.007872340442274585
+    ],
+    "sd": 0.005701219765643742
+   },
+   "seg_auroc_D2": {
+    "diff": 0.010577897058684282,
+    "ci95": [
+     -0.006225415555220956,
+     0.028633904792781748
+    ],
+    "sd": 0.008967491701554081
+   },
+   "seg_auroc_prox_lcx": {
+    "diff": 0.004128951709992501,
+    "ci95": [
+     -0.002817490920461471,
+     0.01052817083285527
+    ],
+    "sd": 0.003396972200002553
+   },
+   "seg_auroc_mid_lcx": {
+    "diff": -0.006278424998975685,
+    "ci95": [
+     -0.016998054396071705,
+     0.003599423967795445
+    ],
+    "sd": 0.005283358724466827
+   },
+   "seg_auroc_dist_lcx": {
+    "diff": 0.04426452462918107,
+    "ci95": [
+     0.01805545339811432,
+     0.07109765792674669
+    ],
+    "sd": 0.013646020294548273
+   },
+   "seg_auroc_om1": {
+    "diff": 0.008102397935111472,
+    "ci95": [
+     -0.006956496976971868,
+     0.022965025600298224
+    ],
+    "sd": 0.007652896502376696
+   },
+   "seg_auroc_om2": {
+    "diff": 0.012643405494213056,
+    "ci95": [
+     -0.001416040142319791,
+     0.026230885602015943
+    ],
+    "sd": 0.007001360298450927
+   },
+   "seg_auroc_bx": {
+    "diff": -0.000437470615299862,
+    "ci95": [
+     -0.02155440131191491,
+     0.021395756959346354
+    ],
+    "sd": 0.01094972803714978
+   },
+   "seg_auroc_lvp": {
+    "diff": 0.014089696353703496,
+    "ci95": [
+     -0.006607711746997346,
+     0.03601675965310274
+    ],
+    "sd": 0.011151675713406715
+   },
+   "T1_micro_auroc17": {
+    "diff": -0.0008880937372621744,
+    "ci95": [
+     -0.002814796527843283,
+     0.0010634661921593638
+    ],
+    "sd": 0.0010322113490037475
+   },
+   "T2_r17_all": {
+    "diff": -0.0020622115246520245,
+    "ci95": [
+     -0.007659987936622356,
+     0.0035521352560493706
+    ],
+    "sd": 0.0028462966773699847
+   },
+   "T2_icc17_all": {
+    "diff": -0.001354918246207537,
+    "ci95": [
+     -0.006063393009486218,
+     0.0033288025285280252
+    ],
+    "sd": 0.0024072240019189536
+   },
+   "T2_mae17_all": {
+    "diff": 0.22048689439647795,
+    "ci95": [
+     0.17763104754584402,
+     0.2611218519416968
+    ],
+    "sd": 0.021421465804861126
+   },
+   "T2_r17_imaged": {
+    "diff": 0.00011947572024584296,
+    "ci95": [
+     -0.0058010836412644845,
+     0.005850758479959219
+    ],
+    "sd": 0.00295871785815274
+   },
+   "T2_icc17_imaged": {
+    "diff": -0.00022641071753332076,
+    "ci95": [
+     -0.005297277080907904,
+     0.004767142201023701
+    ],
+    "sd": 0.0025516113282710133
+   },
+   "T2_mae17_imaged": {
+    "diff": 0.2104525637107919,
+    "ci95": [
+     0.16702179496655806,
+     0.2541321061780499
+    ],
+    "sd": 0.022270640925423173
+   },
+   "seg_r_prox_rca": {
+    "diff": -0.010559497443972998,
+    "ci95": [
+     -0.01882879945374204,
+     -0.0027686511324827353
+    ],
+    "sd": 0.004206408277339844
+   },
+   "seg_r_mid_rca": {
+    "diff": -0.0026157141810909668,
+    "ci95": [
+     -0.011894534423318523,
+     0.006401737828464532
+    ],
+    "sd": 0.00469457989070949
+   },
+   "seg_r_dist_rca": {
+    "diff": 0.005336846305119769,
+    "ci95": [
+     -0.01195358282560258,
+     0.022770153413088755
+    ],
+    "sd": 0.00871395484909491
+   },
+   "seg_r_pda": {
+    "diff": -0.0034851640543230866,
+    "ci95": [
+     -0.026455662116292137,
+     0.01919695078433662
+    ],
+    "sd": 0.011802471763651496
+   },
+   "seg_r_posterolateral": {
+    "diff": -0.012102848432475832,
+    "ci95": [
+     -0.039286167237673544,
+     0.01565866530710371
+    ],
+    "sd": 0.014051502026646834
+   },
+   "seg_r_left_main": {
+    "diff": 0.0021066987461524356,
+    "ci95": [
+     -0.008465769551630014,
+     0.013823846666207942
+    ],
+    "sd": 0.005677604213125521
+   },
+   "seg_r_prox_lad": {
+    "diff": 0.002797987983948036,
+    "ci95": [
+     -0.006907717163738186,
+     0.012742448827846399
+    ],
+    "sd": 0.005048579162069102
+   },
+   "seg_r_mid_lad": {
+    "diff": 0.0030548593490429266,
+    "ci95": [
+     -0.006867242886352265,
+     0.01291442919935845
+    ],
+    "sd": 0.005034234210435806
+   },
+   "seg_r_dist_lad": {
+    "diff": 0.0020278680521959025,
+    "ci95": [
+     -0.02670592185465141,
+     0.03242748763432478
+    ],
+    "sd": 0.014901208783118606
+   },
+   "seg_r_D1": {
+    "diff": -0.011143429044451036,
+    "ci95": [
+     -0.03105330232943298,
+     0.009058675083831194
+    ],
+    "sd": 0.010456760437121482
+   },
+   "seg_r_D2": {
+    "diff": -0.0030156985883090237,
+    "ci95": [
+     -0.03662771823768087,
+     0.030818696888087024
+    ],
+    "sd": 0.01692007144805093
+   },
+   "seg_r_prox_lcx": {
+    "diff": 0.017368208742593372,
+    "ci95": [
+     0.003798270389592773,
+     0.031715533582548916
+    ],
+    "sd": 0.007102299843787586
+   },
+   "seg_r_mid_lcx": {
+    "diff": -0.01618514820664596,
+    "ci95": [
+     -0.03721681275452634,
+     0.006037725653293877
+    ],
+    "sd": 0.010795617137874131
+   },
+   "seg_r_dist_lcx": {
+    "diff": 0.015120528384581833,
+    "ci95": [
+     -0.02106206269752948,
+     0.0481169006458237
+    ],
+    "sd": 0.017791119337448456
+   },
+   "seg_r_om1": {
+    "diff": -0.0008617675205776498,
+    "ci95": [
+     -0.03057113421463967,
+     0.028891679393476588
+    ],
+    "sd": 0.015145111291857492
+   },
+   "seg_r_om2": {
+    "diff": -0.002640433485229632,
+    "ci95": [
+     -0.03255908349471701,
+     0.025970543561685
+    ],
+    "sd": 0.014993406258126372
+   },
+   "seg_r_bx": {
+    "diff": 0.01682779063762202,
+    "ci95": [
+     -0.02165343287579305,
+     0.05487249676457553
+    ],
+    "sd": 0.019598389111893114
+   },
+   "seg_mae_prox_rca": {
+    "diff": 0.2815963163197672,
+    "ci95": [
+     0.10538236538580556,
+     0.4666114946794864
+    ],
+    "sd": 0.09165201365232421
+   },
+   "seg_mae_mid_rca": {
+    "diff": 0.21151888837343336,
+    "ci95": [
+     0.0406594244167962,
+     0.39067228673351556
+    ],
+    "sd": 0.08874321530945596
+   },
+   "seg_mae_dist_rca": {
+    "diff": 0.28826987776940705,
+    "ci95": [
+     0.138109331503869,
+     0.4461378447525436
+    ],
+    "sd": 0.07962370198318712
+   },
+   "seg_mae_pda": {
+    "diff": 0.3364141824037503,
+    "ci95": [
+     0.1645625691923059,
+     0.5090589420453654
+    ],
+    "sd": 0.08724393151615016
+   },
+   "seg_mae_posterolateral": {
+    "diff": 0.026729147526119768,
+    "ci95": [
+     -0.12060849693949101,
+     0.17169965582228874
+    ],
+    "sd": 0.0726966704913501
+   },
+   "seg_mae_left_main": {
+    "diff": -0.10894443818745625,
+    "ci95": [
+     -0.2255984409285885,
+     -0.0004066392313407411
+    ],
+    "sd": 0.05821415046873464
+   },
+   "seg_mae_prox_lad": {
+    "diff": -0.045621690252511726,
+    "ci95": [
+     -0.22269636958328665,
+     0.12055984911540066
+    ],
+    "sd": 0.08868472792480568
+   },
+   "seg_mae_mid_lad": {
+    "diff": 0.034621600730389446,
+    "ci95": [
+     -0.18695940827501642,
+     0.26273785126015026
+    ],
+    "sd": 0.11269381790961007
+   },
+   "seg_mae_dist_lad": {
+    "diff": 0.15066550233365206,
+    "ci95": [
+     0.007800341305677439,
+     0.28095247800800416
+    ],
+    "sd": 0.07178818076065709
+   },
+   "seg_mae_D1": {
+    "diff": 0.6876084550023904,
+    "ci95": [
+     0.4561428389715522,
+     0.9117765737366765
+    ],
+    "sd": 0.11602456129062852
+   },
+   "seg_mae_D2": {
+    "diff": 0.8785042185256113,
+    "ci95": [
+     0.7160889014333073,
+     1.0444758727430656
+    ],
+    "sd": 0.0843462643012866
+   },
+   "seg_mae_prox_lcx": {
+    "diff": -0.0597699258018185,
+    "ci95": [
+     -0.25620624607225084,
+     0.14023636113289265
+    ],
+    "sd": 0.0995350265664977
+   },
+   "seg_mae_mid_lcx": {
+    "diff": -0.30019477339325107,
+    "ci95": [
+     -0.4761712808845783,
+     -0.12711926959348116
+    ],
+    "sd": 0.08802441278805016
+   },
+   "seg_mae_dist_lcx": {
+    "diff": -0.4542025232383544,
+    "ci95": [
+     -0.5735189983487968,
+     -0.3303475113628223
+    ],
+    "sd": 0.06171858353144934
+   },
+   "seg_mae_om1": {
+    "diff": -0.024736960405594033,
+    "ci95": [
+     -0.20243754819171006,
+     0.15666760480164277
+    ],
+    "sd": 0.0896258825635673
+   },
+   "seg_mae_om2": {
+    "diff": 0.3261494506426885,
+    "ci95": [
+     0.12216251862349967,
+     0.5357407820118071
+    ],
+    "sd": 0.10429566375497808
+   },
+   "seg_mae_bx": {
+    "diff": 1.3490862547352638,
+    "ci95": [
+     1.2003626078620335,
+     1.4978107010468107
+    ],
+    "sd": 0.07577633230368684
+   },
+   "T2_r_distal3_imaged": {
+    "diff": 0.007495080913965779,
+    "ci95": [
+     -0.008994578615021946,
+     0.023602158448091118
+    ],
+    "sd": 0.00838011985845324
+   },
+   "T3T4_pressure_pooled_auroc": {
+    "diff": -0.0005774738981798588,
+    "ci95": [
+     -0.021084945755998334,
+     0.0190298731276087
+    ],
+    "sd": 0.010210365435018054
+   },
+   "T3_ffr_auroc": {
+    "diff": 0.0014347202295552641,
+    "ci95": [
+     -0.039933108660130744,
+     0.04418080429388281
+    ],
+    "sd": 0.02160388885078499
+   },
+   "T3_ffr_r": {
+    "diff": -0.008629096250422408,
+    "ci95": [
+     -0.0803434011316464,
+     0.07221258858808924
+    ],
+    "sd": 0.03853706450630284
+   },
+   "T3_ffr_mae": {
+    "diff": 0.0016759090423584047,
+    "ci95": [
+     -0.001453045530659143,
+     0.00455480899309399
+    ],
+    "sd": 0.0015125257997747389
+   },
+   "T3_ffr_icc": {
+    "diff": -0.010814080420458894,
+    "ci95": [
+     -0.0645402405791441,
+     0.05118821385430228
+    ],
+    "sd": 0.028962896931817
+   },
+   "T3_ffr_auroc_prox_lad": {
+    "diff": 0.02734375,
+    "ci95": [
+     -0.051485906862745026,
+     0.12040988019921915
+    ],
+    "sd": 0.04398892818344966
+   },
+   "T3_ffr_r_prox_lad": {
+    "diff": -0.03212523438432702,
+    "ci95": [
+     -0.15435227396626477,
+     0.09865367979918661
+    ],
+    "sd": 0.0669183044517133
+   },
+   "T3_ffr_mae_prox_lad": {
+    "diff": 0.0053105844557285314,
+    "ci95": [
+     6.431674880365125e-05,
+     0.009969603777168275
+    ],
+    "sd": 0.0025506712149843745
+   },
+   "T3_ffr_auroc_mid_lad": {
+    "diff": 0.006666666666666599,
+    "ci95": [
+     -0.05869884910485933,
+     0.07078291994353691
+    ],
+    "sd": 0.03288759466396363
+   },
+   "T3_ffr_r_mid_lad": {
+    "diff": 0.017380323522628693,
+    "ci95": [
+     -0.07126607343047657,
+     0.11734688988510274
+    ],
+    "sd": 0.04897429754788542
+   },
+   "T3_ffr_mae_mid_lad": {
+    "diff": -0.0010289656838705363,
+    "ci95": [
+     -0.004481121486129487,
+     0.002346462670746239
+    ],
+    "sd": 0.001728441027070115
+   },
+   "T4_ifr_auroc": {
+    "diff": -0.003775620280474623,
+    "ci95": [
+     -0.02756808144631539,
+     0.01897376221130648
+    ],
+    "sd": 0.011778878717756777
+   },
+   "T4_ifr_r": {
+    "diff": -0.026360904165443955,
+    "ci95": [
+     -0.06951801267745802,
+     0.023035648206541658
+    ],
+    "sd": 0.023894543102501452
+   },
+   "T4_ifr_mae": {
+    "diff": 9.962486137043286e-05,
+    "ci95": [
+     -0.0017870666518251517,
+     0.0018472939124501932
+    ],
+    "sd": 0.0009245442856029335
+   },
+   "T4_ifr_icc": {
+    "diff": -0.0046593380276721,
+    "ci95": [
+     -0.04627949361814681,
+     0.0431200774768824
+    ],
+    "sd": 0.02329121922920585
+   },
+   "T4_ifr_auroc_prox_lad": {
+    "diff": -0.002962475312705659,
+    "ci95": [
+     -0.05017121341290136,
+     0.04579378414241137
+    ],
+    "sd": 0.024120176597543876
+   },
+   "T4_ifr_r_prox_lad": {
+    "diff": -0.07286310048747352,
+    "ci95": [
+     -0.13063698310609786,
+     0.0276428190128004
+    ],
+    "sd": 0.041133536948673555
+   },
+   "T4_ifr_mae_prox_lad": {
+    "diff": 0.001902572154998776,
+    "ci95": [
+     -0.0014424088405407998,
+     0.005015896399858834
+    ],
+    "sd": 0.00163568136965914
+   },
+   "T4_ifr_auroc_mid_lad": {
+    "diff": -0.0015318627450979783,
+    "ci95": [
+     -0.030553885788205018,
+     0.026898779983457397
+    ],
+    "sd": 0.014357613358881107
+   },
+   "T4_ifr_r_mid_lad": {
+    "diff": 0.016293092830435674,
+    "ci95": [
+     -0.0325207746558481,
+     0.06614434139952938
+    ],
+    "sd": 0.024944425251137846
+   },
+   "T4_ifr_mae_mid_lad": {
+    "diff": -0.0009306307349886273,
+    "ci95": [
+     -0.003141828911951911,
+     0.0012904289731885095
+    ],
+    "sd": 0.001115362716995506
+   },
+   "calcif_auprc_macro": {
+    "diff": -0.008812228796254706,
+    "ci95": [
+     -0.020316495139289403,
+     0.002918216036997482
+    ],
+    "sd": 0.005904263852083034
+   },
+   "calcif_auprc_micro": {
+    "diff": -0.0043327394457509105,
+    "ci95": [
+     -0.012243121677974854,
+     0.003788279684095532
+    ],
+    "sd": 0.004038914952279891
+   },
+   "seg_calcif_auprc_prox_rca": {
+    "diff": 0.009222253770451383,
+    "ci95": [
+     -0.013751423178039169,
+     0.03404050462330384
+    ],
+    "sd": 0.012068317281923705
+   },
+   "seg_calcif_auprc_mid_rca": {
+    "diff": -0.013158105522798141,
+    "ci95": [
+     -0.033920766929389876,
+     0.00628420678224867
+    ],
+    "sd": 0.009899875322469148
+   },
+   "seg_calcif_auprc_dist_rca": {
+    "diff": -0.035816836659845475,
+    "ci95": [
+     -0.10398410715544497,
+     0.03159219863652668
+    ],
+    "sd": 0.034636849901593006
+   },
+   "seg_calcif_auprc_pda": {
+    "diff": 0.0019603136261417548,
+    "ci95": [
+     -0.024036365898763005,
+     0.0308449806635635
+    ],
+    "sd": 0.013694435375641514
+   },
+   "seg_calcif_auprc_posterolateral": {
+    "diff": -0.03159787991041364,
+    "ci95": [
+     -0.142750608018838,
+     0.013822943341327887
+    ],
+    "sd": 0.04092084118427347
+   },
+   "seg_calcif_auprc_left_main": {
+    "diff": -0.01226296352184797,
+    "ci95": [
+     -0.03847449448295803,
+     0.01778178039369779
+    ],
+    "sd": 0.014372445091589615
+   },
+   "seg_calcif_auprc_prox_lad": {
+    "diff": -0.010011298580751476,
+    "ci95": [
+     -0.02883814078097708,
+     0.0054319128561983185
+    ],
+    "sd": 0.00878263883890244
+   },
+   "seg_calcif_auprc_mid_lad": {
+    "diff": -0.007493289041543061,
+    "ci95": [
+     -0.03703739814708099,
+     0.02155671846897663
+    ],
+    "sd": 0.014771450083884636
+   },
+   "seg_calcif_auprc_dist_lad": {
+    "diff": 0.005071442704703055,
+    "ci95": [
+     -0.09150180273418931,
+     0.08626653708681106
+    ],
+    "sd": 0.04016776218225216
+   },
+   "seg_calcif_auprc_D1": {
+    "diff": -0.0039040336241615153,
+    "ci95": [
+     -0.03455263566650514,
+     0.026937390446799228
+    ],
+    "sd": 0.015700245731430185
+   },
+   "seg_calcif_auprc_D2": {
+    "diff": -0.01354288206107684,
+    "ci95": [
+     -0.07472370556985125,
+     -0.000999447380494572
+    ],
+    "sd": 0.01959118676623915
+   },
+   "seg_calcif_auprc_prox_lcx": {
+    "diff": 0.014720188255644306,
+    "ci95": [
+     -0.017696495979948025,
+     0.0491557299122667
+    ],
+    "sd": 0.01695958041815394
+   },
+   "seg_calcif_auprc_mid_lcx": {
+    "diff": -0.03430320434983275,
+    "ci95": [
+     -0.0787652735669674,
+     0.024788916904467793
+    ],
+    "sd": 0.025740570640684683
+   },
+   "seg_calcif_auprc_dist_lcx": {
+    "diff": -0.01342815041038195,
+    "ci95": [
+     -0.06848810715049466,
+     0.030776230466882028
+    ],
+    "sd": 0.025239930699755796
+   },
+   "seg_calcif_auprc_om1": {
+    "diff": 0.012753372025526753,
+    "ci95": [
+     -0.032252868609784525,
+     0.07140567694611084
+    ],
+    "sd": 0.026247114792456238
+   },
+   "seg_calcif_auprc_om2": {
+    "diff": -0.013400614544708894,
+    "ci95": [
+     -0.08547245597781204,
+     0.03970136190649708
+    ],
+    "sd": 0.031449870189328016
+   },
+   "seg_calcif_auprc_bx": {
+    "diff": -0.004616201691435756,
+    "ci95": [
+     -0.057447563956372245,
+     0.03600959448589784
+    ],
+    "sd": 0.022449222098437197
+   },
+   "calcif_auroc_macro": {
+    "diff": 0.0008745307639574929,
+    "ci95": [
+     -0.004334603333659445,
+     0.0062470531400655145
+    ],
+    "sd": 0.0026882225608454583
+   },
+   "calcif_auroc_micro": {
+    "diff": -0.0011788818193512185,
+    "ci95": [
+     -0.00379808540725817,
+     0.0013426563177635197
+    ],
+    "sd": 0.0013330854602583411
+   },
+   "seg_calcif_auroc_prox_rca": {
+    "diff": 0.005101144218377818,
+    "ci95": [
+     -0.002339192710241847,
+     0.013430249490167873
+    ],
+    "sd": 0.0041637945024979575
+   },
+   "seg_calcif_auroc_mid_rca": {
+    "diff": -0.005599303883357054,
+    "ci95": [
+     -0.011709099916869517,
+     0.0006058745700186032
+    ],
+    "sd": 0.0030935241196356224
+   },
+   "seg_calcif_auroc_dist_rca": {
+    "diff": -0.0012498566678132983,
+    "ci95": [
+     -0.01620990997861313,
+     0.01368466766816266
+    ],
+    "sd": 0.007688971998708291
+   },
+   "seg_calcif_auroc_pda": {
+    "diff": 0.010899727078599097,
+    "ci95": [
+     -0.007582779195738712,
+     0.03400368832805601
+    ],
+    "sd": 0.010725511250466094
+   },
+   "seg_calcif_auroc_posterolateral": {
+    "diff": 0.000895559261318013,
+    "ci95": [
+     -0.028171917044349022,
+     0.03199150506368531
+    ],
+    "sd": 0.015290305855759459
+   },
+   "seg_calcif_auroc_left_main": {
+    "diff": -0.004353533350331951,
+    "ci95": [
+     -0.012750089343664681,
+     0.0034650384945016277
+    ],
+    "sd": 0.0040894457345605085
+   },
+   "seg_calcif_auroc_prox_lad": {
+    "diff": -0.007085744508742442,
+    "ci95": [
+     -0.015940533733201208,
+     0.0014571564413200873
+    ],
+    "sd": 0.0043782780946919776
+   },
+   "seg_calcif_auroc_mid_lad": {
+    "diff": 0.01119244075133552,
+    "ci95": [
+     -0.00012514440469559295,
+     0.021705914520009112
+    ],
+    "sd": 0.005611362105072908
+   },
+   "seg_calcif_auroc_dist_lad": {
+    "diff": 0.00307443365695792,
+    "ci95": [
+     -0.015261360226824344,
+     0.02439376185289865
+    ],
+    "sd": 0.01011575303030259
+   },
+   "seg_calcif_auroc_D1": {
+    "diff": -0.009833770778652662,
+    "ci95": [
+     -0.02615462382338967,
+     0.007669972139179752
+    ],
+    "sd": 0.008872151584513844
+   },
+   "seg_calcif_auroc_D2": {
+    "diff": -0.013572230238896976,
+    "ci95": [
+     -0.034690392710817905,
+     0.01014602290230057
+    ],
+    "sd": 0.011376789470311682
+   },
+   "seg_calcif_auroc_prox_lcx": {
+    "diff": 0.0014935890562048915,
+    "ci95": [
+     -0.007424697595230972,
+     0.010513119424815908
+    ],
+    "sd": 0.004593588222090332
+   },
+   "seg_calcif_auroc_mid_lcx": {
+    "diff": -0.002584504313807079,
+    "ci95": [
+     -0.026711372597683275,
+     0.024699824097900395
+    ],
+    "sd": 0.012871366106247574
+   },
+   "seg_calcif_auroc_dist_lcx": {
+    "diff": 0.015715919197052397,
+    "ci95": [
+     0.0009157957482915285,
+     0.034340274868123216
+    ],
+    "sd": 0.008692941025403862
+   },
+   "seg_calcif_auroc_om1": {
+    "diff": 0.022689061641669395,
+    "ci95": [
+     -0.005357142649518326,
+     0.054034029284164786
+    ],
+    "sd": 0.0154501647070522
+   },
+   "seg_calcif_auroc_om2": {
+    "diff": 0.00852016987386539,
+    "ci95": [
+     -0.010230402756647241,
+     0.028177478666202665
+    ],
+    "sd": 0.00974595461373069
+   },
+   "seg_calcif_auroc_bx": {
+    "diff": -0.02043607800650049,
+    "ci95": [
+     -0.06344545805885388,
+     0.02654526450247499
+    ],
+    "sd": 0.022471368068941563
+   },
+   "thrombus_auprc_macro": {
+    "diff": -0.010278662474024619,
+    "ci95": [
+     -0.0350494415815644,
+     0.013396480522868766
+    ],
+    "sd": 0.012272445764308547
+   },
+   "thrombus_auprc_micro": {
+    "diff": -0.004520974682491269,
+    "ci95": [
+     -0.024586048452626446,
+     0.013661713905782384
+    ],
+    "sd": 0.009675897312235216
+   },
+   "seg_thrombus_auprc_prox_rca": {
+    "diff": -0.06238780843594685,
+    "ci95": [
+     -0.12849666592106782,
+     -0.008911572105210094
+    ],
+    "sd": 0.031960228489309135
+   },
+   "seg_thrombus_auprc_mid_rca": {
+    "diff": -0.022023974654050038,
+    "ci95": [
+     -0.06576711745687296,
+     0.018847014236991748
+    ],
+    "sd": 0.021034692550239823
+   },
+   "seg_thrombus_auprc_dist_rca": {
+    "diff": 0.025291032744421293,
+    "ci95": [
+     -0.03370098184245093,
+     0.09578900070487144
+    ],
+    "sd": 0.03479657305553875
+   },
+   "seg_thrombus_auprc_prox_lad": {
+    "diff": -0.012438018461126882,
+    "ci95": [
+     -0.07491125785161154,
+     0.026901347840215983
+    ],
+    "sd": 0.025710571697888512
+   },
+   "seg_thrombus_auprc_mid_lad": {
+    "diff": 0.020165456436579438,
+    "ci95": [
+     -0.016214802209130644,
+     0.0692519446335579
+    ],
+    "sd": 0.021400100259961957
+   },
+   "thrombus_auroc_macro": {
+    "diff": -0.005107060581667544,
+    "ci95": [
+     -0.014304017637940852,
+     0.004894235628943587
+    ],
+    "sd": 0.004975737712857871
+   },
+   "thrombus_auroc_micro": {
+    "diff": 0.00013325983270617847,
+    "ci95": [
+     -0.008534417298344477,
+     0.008693840735739106
+    ],
+    "sd": 0.004463282933833385
+   },
+   "seg_thrombus_auroc_prox_rca": {
+    "diff": -0.027100687650248756,
+    "ci95": [
+     -0.044713151952049335,
+     -0.010729328486086504
+    ],
+    "sd": 0.00865729317793337
+   },
+   "seg_thrombus_auroc_mid_rca": {
+    "diff": -0.004565430949795779,
+    "ci95": [
+     -0.013921289610935283,
+     0.004118543400862934
+    ],
+    "sd": 0.004619387801128798
+   },
+   "seg_thrombus_auroc_dist_rca": {
+    "diff": 0.006074698968923431,
+    "ci95": [
+     -0.012588468415289319,
+     0.02736398422297272
+    ],
+    "sd": 0.010279051438468023
+   },
+   "seg_thrombus_auroc_prox_lad": {
+    "diff": 0.0006974506974506411,
+    "ci95": [
+     -0.032123791840094194,
+     0.037946663429915185
+    ],
+    "sd": 0.017741327398150514
+   },
+   "seg_thrombus_auroc_mid_lad": {
+    "diff": -0.0006413339746673685,
+    "ci95": [
+     -0.018518050129255118,
+     0.02182323934445197
+    ],
+    "sd": 0.010455692168769922
+   },
+   "cto_auprc_macro": {
+    "diff": -0.01628196928928305,
+    "ci95": [
+     -0.033380033403698536,
+     -0.0016814832413665493
+    ],
+    "sd": 0.00819810756710573
+   },
+   "cto_auprc_micro": {
+    "diff": -0.02674639510899307,
+    "ci95": [
+     -0.04397678933708068,
+     -0.010389687983037226
+    ],
+    "sd": 0.008637208029965874
+   },
+   "seg_cto_auprc_prox_rca": {
+    "diff": -0.018101683408258018,
+    "ci95": [
+     -0.06524398427659564,
+     0.034638286082757444
+    ],
+    "sd": 0.025321992293246668
+   },
+   "seg_cto_auprc_mid_rca": {
+    "diff": -0.03347819042874953,
+    "ci95": [
+     -0.07726641859589657,
+     0.006809105474357309
+    ],
+    "sd": 0.021925022258563878
+   },
+   "seg_cto_auprc_dist_rca": {
+    "diff": -0.05773882644479181,
+    "ci95": [
+     -0.1983095900586151,
+     0.015673880501266692
+    ],
+    "sd": 0.05650380157991699
+   },
+   "seg_cto_auprc_pda": {
+    "diff": -0.02867265755119628,
+    "ci95": [
+     -0.13385788242605887,
+     0.057998979948953
+    ],
+    "sd": 0.04567285734577944
+   },
+   "seg_cto_auprc_posterolateral": {
+    "diff": -0.00383748785945265,
+    "ci95": [
+     -0.03786150440279436,
+     0.0025963185735625085
+    ],
+    "sd": 0.010991557885390442
+   },
+   "seg_cto_auprc_prox_lad": {
+    "diff": -0.05087361177527197,
+    "ci95": [
+     -0.15519700036079864,
+     0.005061860224364253
+    ],
+    "sd": 0.04123039851561051
+   },
+   "seg_cto_auprc_mid_lad": {
+    "diff": -0.029969106224123576,
+    "ci95": [
+     -0.07326425361679499,
+     0.013206773079605329
+    ],
+    "sd": 0.022190981501850462
+   },
+   "seg_cto_auprc_dist_lad": {
+    "diff": -0.015637187032387853,
+    "ci95": [
+     -0.13017740493014993,
+     0.0845953107694109
+    ],
+    "sd": 0.048515416383143696
+   },
+   "seg_cto_auprc_D1": {
+    "diff": -0.021230968505215223,
+    "ci95": [
+     -0.10575909213245205,
+     0.004126397605593324
+    ],
+    "sd": 0.030746253310380882
+   },
+   "seg_cto_auprc_D2": {
+    "diff": 0.007451102255012368,
+    "ci95": [
+     0.000126544933756859,
+     0.028583866818688238
+    ],
+    "sd": 0.007599665462222324
+   },
+   "seg_cto_auprc_prox_lcx": {
+    "diff": 0.0040159665300456004,
+    "ci95": [
+     -0.05150343810103426,
+     0.06592718282408985
+    ],
+    "sd": 0.03001330132538068
+   },
+   "seg_cto_auprc_mid_lcx": {
+    "diff": -0.00798881564447429,
+    "ci95": [
+     -0.02147743748439941,
+     0.003773096005010439
+    ],
+    "sd": 0.00634641767015707
+   },
+   "seg_cto_auprc_dist_lcx": {
+    "diff": 0.0034293639006233584,
+    "ci95": [
+     -0.008600663894323889,
+     0.021752706238995653
+    ],
+    "sd": 0.007422065469086007
+   },
+   "seg_cto_auprc_om1": {
+    "diff": -0.0038921230258954914,
+    "ci95": [
+     -0.03849893193788733,
+     0.05498470894748368
+    ],
+    "sd": 0.02327568106046544
+   },
+   "seg_cto_auprc_om2": {
+    "diff": 0.012294685874889535,
+    "ci95": [
+     -0.004018836944382974,
+     0.058991836903392325
+    ],
+    "sd": 0.016991354397650264
+   },
+   "cto_auroc_macro": {
+    "diff": 0.010157329001921678,
+    "ci95": [
+     9.180946443257131e-05,
+     0.02194198270909288
+    ],
+    "sd": 0.005684803259580729
+   },
+   "cto_auroc_micro": {
+    "diff": 0.0004852741421188522,
+    "ci95": [
+     -0.005050822597410467,
+     0.0060344325440346
+    ],
+    "sd": 0.002842327510551171
+   },
+   "seg_cto_auroc_prox_rca": {
+    "diff": -0.0021948749402693757,
+    "ci95": [
+     -0.0091876649491264,
+     0.003244039402728897
+    ],
+    "sd": 0.003173228043800005
+   },
+   "seg_cto_auroc_mid_rca": {
+    "diff": 0.0015806357538640237,
+    "ci95": [
+     -0.0030773179486726756,
+     0.005981918090935908
+    ],
+    "sd": 0.002336150867359982
+   },
+   "seg_cto_auroc_dist_rca": {
+    "diff": 0.011283822682786382,
+    "ci95": [
+     -0.0056602910249897,
+     0.03049279776497119
+    ],
+    "sd": 0.009175170706325167
+   },
+   "seg_cto_auroc_pda": {
+    "diff": 0.01539950178082472,
+    "ci95": [
+     -0.02076802417781975,
+     0.059293877865834364
+    ],
+    "sd": 0.020183825910903407
+   },
+   "seg_cto_auroc_posterolateral": {
+    "diff": -0.017462899638126306,
+    "ci95": [
+     -0.05048738023433895,
+     0.01627974652684128
+    ],
+    "sd": 0.01681027009079647
+   },
+   "seg_cto_auroc_prox_lad": {
+    "diff": -0.01425175027255643,
+    "ci95": [
+     -0.04593211873295067,
+     0.00831792420143104
+    ],
+    "sd": 0.01392900643319099
+   },
+   "seg_cto_auroc_mid_lad": {
+    "diff": -0.0033090650317495474,
+    "ci95": [
+     -0.02054505523077544,
+     0.01118678018427878
+    ],
+    "sd": 0.008007303511110928
+   },
+   "seg_cto_auroc_dist_lad": {
+    "diff": 0.04571921500970455,
+    "ci95": [
+     -0.01766174841664017,
+     0.13975012832530626
+    ],
+    "sd": 0.03891893902427829
+   },
+   "seg_cto_auroc_D1": {
+    "diff": -0.022056497927521512,
+    "ci95": [
+     -0.052533476316204614,
+     0.012528269535272231
+    ],
+    "sd": 0.01630134511596271
+   },
+   "seg_cto_auroc_D2": {
+    "diff": 0.0344283092204708,
+    "ci95": [
+     -0.007367717322591207,
+     0.07706968741938933
+    ],
+    "sd": 0.0213984955241858
+   },
+   "seg_cto_auroc_prox_lcx": {
+    "diff": -0.030809435707678023,
+    "ci95": [
+     -0.056282058411996995,
+     -0.006867540308019718
+    ],
+    "sd": 0.012702849849792667
+   },
+   "seg_cto_auroc_mid_lcx": {
+    "diff": -0.005658265864270207,
+    "ci95": [
+     -0.030999556193886113,
+     0.020673864828004464
+    ],
+    "sd": 0.013258880259557166
+   },
+   "seg_cto_auroc_dist_lcx": {
+    "diff": 0.07649342247142554,
+    "ci95": [
+     0.0075240099489794,
+     0.1816515874780183
+    ],
+    "sd": 0.04483027859095956
+   },
+   "seg_cto_auroc_om1": {
+    "diff": 0.009827030975067208,
+    "ci95": [
+     -0.046991471848686996,
+     0.07382752455248098
+    ],
+    "sd": 0.03112173001518271
+   },
+   "seg_cto_auroc_om2": {
+    "diff": 0.05337078651685401,
+    "ci95": [
+     -0.0031953376338033075,
+     0.10710050100053485
+    ],
+    "sd": 0.027666295534139976
+   },
+   "T6_occluded_auroc": {
+    "diff": -0.0051819586804118245,
+    "ci95": [
+     -0.010057898191699947,
+     -0.0005025010821355564
+    ],
+    "sd": 0.0024242453775020437
+   },
+   "T6_occluded_auprc": {
+    "diff": -0.05500167051051735,
+    "ci95": [
+     -0.08238116223511027,
+     -0.02769923235300595
+    ],
+    "sd": 0.013751732270323145
+   },
+   "branch_r": {
+    "diff": -0.002345935783963471,
+    "ci95": [
+     -0.013426829207284151,
+     0.008874079258379849
+    ],
+    "sd": 0.005567959953785951
+   },
+   "branch_auroc": {
+    "diff": 0.004395287213247556,
+    "ci95": [
+     -0.0014454304440248088,
+     0.010350323251471668
+    ],
+    "sd": 0.0030311989761514
+   }
+  }
+ },
+ "checks": {
+  "r": true,
+  "auroc": true,
+  "cto_vs_old": true,
+  "cto_vs_new": true,
+  "pressure": true,
+  "ifr_r": true,
+  "common": true,
+  "common_vs_v19": true
+ },
+ "passes": true
+}

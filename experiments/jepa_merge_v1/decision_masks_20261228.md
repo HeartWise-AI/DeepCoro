@@ -28,3 +28,6 @@ Reported only: blocked artery AUPRC -.055 [-.082, -.028]. Robert's decision to k
 
 ## Retraining of the output parts: not adopted (2026-12-29 12:07 AM ET, no test label read)
 CTO AUPRC did not recover (.151; new masks .146, old masks .172) and the common-scale score stays below the old masks (-.33 [-.85, .21]). Details in plan_retrain_heads.md. By Robert's decision of Dec 28 the fallback is the new masks without retraining; he has been asked, and has not answered, whether that still holds now that the retraining failed. The mixed version (why_masks/prereg_mixed_masks.md) is still running.
+
+## Mixed version passes its rule (2026-12-29 1:46 AM ET, no test label read)
+New masks for the crops, old masks for the full views: all eight checks met (why_masks/prereg_mixed_masks.md). It is the proposed version. Nothing is adopted and no test prediction is made for it until Robert decides.
