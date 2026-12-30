@@ -1,0 +1,302 @@
+{
+ "occlusion": {
+  "positives": 961,
+  "segments": 55764,
+  "production": {
+   "cut": 0.5,
+   "found": 0.2685,
+   "found_ci": [
+    0.2409,
+    0.2982
+   ],
+   "right": 0.6143,
+   "right_ci": [
+    0.5701,
+    0.6596
+   ],
+   "true": 258,
+   "false": 162,
+   "false_per_100_exams": 3.49,
+   "exams_with_false_pct": 3.18,
+   "false_pct_of_negatives": 0.296
+  },
+  "new": [
+   {
+    "cut": 0.3,
+    "found": 0.5473,
+    "found_ci": [
+     0.5176,
+     0.5805
+    ],
+    "right": 0.2814,
+    "right_ci": [
+     0.2652,
+     0.3005
+    ],
+    "true": 526,
+    "false": 1343,
+    "false_per_100_exams": 28.9,
+    "exams_with_false_pct": 18.94,
+    "false_pct_of_negatives": 2.451
+   },
+   {
+    "cut": 0.35,
+    "found": 0.4672,
+    "found_ci": [
+     0.4388,
+     0.5
+    ],
+    "right": 0.3735,
+    "right_ci": [
+     0.3507,
+     0.3988
+    ],
+    "true": 449,
+    "false": 753,
+    "false_per_100_exams": 16.2,
+    "exams_with_false_pct": 12.09,
+    "false_pct_of_negatives": 1.374
+   },
+   {
+    "cut": 0.4,
+    "found": 0.3809,
+    "found_ci": [
+     0.3519,
+     0.4116
+    ],
+    "right": 0.4458,
+    "right_ci": [
+     0.4179,
+     0.4766
+    ],
+    "true": 366,
+    "false": 455,
+    "false_per_100_exams": 9.79,
+    "exams_with_false_pct": 8.22,
+    "false_pct_of_negatives": 0.83
+   },
+   {
+    "cut": 0.45,
+    "found": 0.3101,
+    "found_ci": [
+     0.2827,
+     0.3401
+    ],
+    "right": 0.5025,
+    "right_ci": [
+     0.4679,
+     0.5373
+    ],
+    "true": 298,
+    "false": 295,
+    "false_per_100_exams": 6.35,
+    "exams_with_false_pct": 5.72,
+    "false_pct_of_negatives": 0.538
+   },
+   {
+    "cut": 0.5,
+    "found": 0.2497,
+    "found_ci": [
+     0.2237,
+     0.2801
+    ],
+    "right": 0.5911,
+    "right_ci": [
+     0.5488,
+     0.635
+    ],
+    "true": 240,
+    "false": 166,
+    "false_per_100_exams": 3.57,
+    "exams_with_false_pct": 3.4,
+    "false_pct_of_negatives": 0.303
+   },
+   {
+    "cut": 0.55,
+    "found": 0.1935,
+    "found_ci": [
+     0.1691,
+     0.2193
+    ],
+    "right": 0.6503,
+    "right_ci": [
+     0.5934,
+     0.7031
+    ],
+    "true": 186,
+    "false": 100,
+    "false_per_100_exams": 2.15,
+    "exams_with_false_pct": 2.02,
+    "false_pct_of_negatives": 0.182
+   }
+  ]
+ },
+ "thrombus": {
+  "positives": 200,
+  "segments": 78999,
+  "production": {
+   "cut": 0.4,
+   "found": 0.21,
+   "found_ci": [
+    0.1547,
+    0.2696
+   ],
+   "right": 0.2471,
+   "right_ci": [
+    0.1832,
+    0.3114
+   ],
+   "true": 42,
+   "false": 128,
+   "false_per_100_exams": 2.75,
+   "exams_with_false_pct": 2.41,
+   "false_pct_of_negatives": 0.162
+  },
+  "new": [
+   {
+    "cut": 0.05,
+    "found": 0.43,
+    "found_ci": [
+     0.3624,
+     0.5053
+    ],
+    "right": 0.0991,
+    "right_ci": [
+     0.0825,
+     0.1183
+    ],
+    "true": 86,
+    "false": 782,
+    "false_per_100_exams": 16.83,
+    "exams_with_false_pct": 11.51,
+    "false_pct_of_negatives": 0.992
+   },
+   {
+    "cut": 0.1,
+    "found": 0.36,
+    "found_ci": [
+     0.2911,
+     0.4331
+    ],
+    "right": 0.1488,
+    "right_ci": [
+     0.122,
+     0.1806
+    ],
+    "true": 72,
+    "false": 412,
+    "false_per_100_exams": 8.87,
+    "exams_with_false_pct": 6.41,
+    "false_pct_of_negatives": 0.523
+   },
+   {
+    "cut": 0.15,
+    "found": 0.315,
+    "found_ci": [
+     0.25,
+     0.3854
+    ],
+    "right": 0.1837,
+    "right_ci": [
+     0.1472,
+     0.2248
+    ],
+    "true": 63,
+    "false": 280,
+    "false_per_100_exams": 6.03,
+    "exams_with_false_pct": 4.8,
+    "false_pct_of_negatives": 0.355
+   },
+   {
+    "cut": 0.2,
+    "found": 0.28,
+    "found_ci": [
+     0.2156,
+     0.3476
+    ],
+    "right": 0.2082,
+    "right_ci": [
+     0.1621,
+     0.2572
+    ],
+    "true": 56,
+    "false": 213,
+    "false_per_100_exams": 4.58,
+    "exams_with_false_pct": 3.81,
+    "false_pct_of_negatives": 0.27
+   },
+   {
+    "cut": 0.25,
+    "found": 0.26,
+    "found_ci": [
+     0.1965,
+     0.3234
+    ],
+    "right": 0.243,
+    "right_ci": [
+     0.1884,
+     0.2995
+    ],
+    "true": 52,
+    "false": 162,
+    "false_per_100_exams": 3.49,
+    "exams_with_false_pct": 2.99,
+    "false_pct_of_negatives": 0.206
+   },
+   {
+    "cut": 0.3,
+    "found": 0.24,
+    "found_ci": [
+     0.1805,
+     0.3021
+    ],
+    "right": 0.2567,
+    "right_ci": [
+     0.2,
+     0.3169
+    ],
+    "true": 48,
+    "false": 139,
+    "false_per_100_exams": 2.99,
+    "exams_with_false_pct": 2.58,
+    "false_pct_of_negatives": 0.176
+   },
+   {
+    "cut": 0.35,
+    "found": 0.215,
+    "found_ci": [
+     0.1574,
+     0.2741
+    ],
+    "right": 0.2722,
+    "right_ci": [
+     0.2121,
+     0.3374
+    ],
+    "true": 43,
+    "false": 115,
+    "false_per_100_exams": 2.47,
+    "exams_with_false_pct": 2.24,
+    "false_pct_of_negatives": 0.146
+   },
+   {
+    "cut": 0.4,
+    "found": 0.19,
+    "found_ci": [
+     0.1385,
+     0.2462
+    ],
+    "right": 0.2857,
+    "right_ci": [
+     0.216,
+     0.3582
+    ],
+    "true": 38,
+    "false": 95,
+    "false_per_100_exams": 2.04,
+    "exams_with_false_pct": 1.87,
+    "false_pct_of_negatives": 0.121
+   }
+  ]
+ }
+}

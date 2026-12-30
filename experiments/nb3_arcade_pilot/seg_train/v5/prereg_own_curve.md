@@ -1,0 +1,8 @@
+# Is it worth Robert naming more images? Learning curve on Robert's own images (2026-12-23 ET, before any fit)
+Robert 2026-12-23: "check labelbox and scale up the training on my own images to see if it's worth annotating more".
+Images: 110 with Robert's names (40 + 40 branch batches, 30 blind-read frames; for the 30 only pixels named the same in both reads count, the rest is ignored). 101 left, 9 right coronary. One image per study.
+Fits: 5 folds split by patient; from each training part 0, 11, 22, 44 or all (about 88) of Robert's images, nested subsets, seeds 0-2. Start A3, names40 recipe: 400 steps, 4 of 8 images per batch are Robert's (0 images: all 8 ARCADE). 
+Extra arm "heavier": all images, 6 of 8 per batch, 1,200 steps: does the recipe, not the number of images, limit the gain?
+Score, always on images left out: per image, share of pixels with the right name, on Robert's vessel that every arm also draws; mean of 3 seeds; bootstrap by patient 5,000. Same for side branches only (D1, D2, OM1, OM2, ramus). Also ARCADE VAL Dice.
+Rule: all images minus 44. Worth naming more in general if the 95% interval for all vessels is above 0. If only the side-branch interval is above 0: worth it for side branches only. Otherwise: not with this recipe. The slope per doubling gives a rough forecast for 160 images, not a promise.
+Limits: Robert corrected pre-filled masks (v4 or names40), so scores lean towards those networks, equally for all arms except that names40 itself learned from 40 of these images; the 80 branch images were chosen because they are hard; A3 was pre-trained with automatic masks of MHI frames that may include some of these.

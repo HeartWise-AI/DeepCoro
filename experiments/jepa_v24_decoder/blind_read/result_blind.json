@@ -1,0 +1,65 @@
+{
+ "n_frames": 30,
+ "selftest": false,
+ "rating": {
+  "v4": 2.467,
+  "nb3_atlas": 2.533,
+  "nb3_minus_v4": [
+   0.067,
+   -0.3,
+   0.4
+  ],
+  "wilcoxon_p": 0.5533
+ },
+ "changed": {
+  "v4": 0.372,
+  "nb3_atlas": 0.468,
+  "nb3_minus_v4": [
+   0.096,
+   0.01,
+   0.193
+  ]
+ },
+ "renamed": {
+  "v4": 0.244,
+  "nb3_atlas": 0.232,
+  "nb3_minus_v4": [
+   -0.012,
+   -0.057,
+   0.03
+  ]
+ },
+ "erased": {
+  "v4": 0.127,
+  "nb3_atlas": 0.236,
+  "nb3_minus_v4": [
+   0.108,
+   0.03,
+   0.199
+  ]
+ },
+ "added": {
+  "v4": 0.257,
+  "nb3_atlas": 0.2,
+  "nb3_minus_v4": [
+   -0.057,
+   -0.15,
+   0.047
+  ]
+ },
+ "problems": {
+  "nb3_atlas": {
+   "wrong segment names": 24,
+   "invented vessels": 19,
+   "missing vessels": 7,
+   "wrong shape or position": 5
+  },
+  "v4": {
+   "wrong segment names": 28,
+   "invented vessels": 17,
+   "missing vessels": 9,
+   "wrong shape or position": 7
+  }
+ },
+ "nb3_preferred": false
+}

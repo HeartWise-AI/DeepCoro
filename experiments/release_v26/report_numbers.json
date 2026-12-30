@@ -1,0 +1,258 @@
+{
+ "v26": {
+  "significant_pooled": {
+   "n": 78999,
+   "positives": 6896,
+   "sens": 0.821,
+   "spec": 0.7867,
+   "ppv": 0.269,
+   "npv": 0.979,
+   "flagged_pct": 26.6
+  },
+  "significant_mean17": {
+   "sens": 0.812,
+   "spec": 0.787,
+   "ppv": 0.267,
+   "npv": 0.978
+  },
+  "exams_flagged_pct": {
+   "without": 33,
+   "with_": 95
+  },
+  "macro_auroc17": 0.876,
+  "mean_r17": 0.521,
+  "r_distal_branch": {
+   "dist_rca": 0.64,
+   "dist_lad": 0.47,
+   "dist_lcx": 0.37,
+   "D1": 0.45,
+   "D2": 0.28,
+   "om1": 0.38,
+   "om2": 0.43,
+   "bx": 0.31,
+   "pda": 0.53,
+   "posterolateral": 0.46
+  },
+  "calcif": {
+   "cut": 0.3415,
+   "n": 78999,
+   "positives": 1593,
+   "sens": 0.225,
+   "spec": 0.9894,
+   "ppv": 0.304,
+   "npv": 0.984,
+   "flagged_pct": 1.5
+  },
+  "thrombus": {
+   "cut": 0.25,
+   "n": 78999,
+   "positives": 200,
+   "sens": 0.26,
+   "spec": 0.9979,
+   "ppv": 0.243,
+   "npv": 0.998,
+   "flagged_pct": 0.3
+  },
+  "cto": {
+   "cut": 0.1588,
+   "n": 78999,
+   "positives": 551,
+   "sens": 0.368,
+   "spec": 0.9894,
+   "ppv": 0.197,
+   "npv": 0.996,
+   "flagged_pct": 1.3
+  },
+  "occluded": {
+   "cut": 0.45,
+   "n": 55764,
+   "positives": 961,
+   "sens": 0.31,
+   "spec": 0.9946,
+   "ppv": 0.503,
+   "npv": 0.988,
+   "flagged_pct": 1.1
+  },
+  "occluded_shown_reported": {
+   "ge99": 50.3,
+   "90_98": 9.1,
+   "70_89": 7.1,
+   "lt70": 33.6
+  },
+  "tagged_cto_pct": {
+   "reported_cto": 96,
+   "other_occlusion": 75,
+   "false": 56
+  },
+  "occluded_estimate_median": 52.8,
+  "shown_severe": {
+   "n": 78999,
+   "positives": 6896,
+   "sens": 0.541,
+   "spec": 0.9483,
+   "ppv": 0.5,
+   "npv": 0.956,
+   "flagged_pct": 9.4
+  },
+  "ffr": {
+   "cut": 0.5111,
+   "n": 75,
+   "positives": 34,
+   "sens": 0.735,
+   "spec": 0.7805,
+   "ppv": 0.735,
+   "npv": 0.78,
+   "flagged_pct": 45.3
+  },
+  "ifr": {
+   "cut": 0.622,
+   "n": 220,
+   "positives": 103,
+   "sens": 0.68,
+   "spec": 0.7863,
+   "ppv": 0.737,
+   "npv": 0.736,
+   "flagged_pct": 43.2
+  },
+  "chance_ece": [
+   0.0033,
+   0.0106
+  ],
+  "chance_ece_possible": [
+   0.0049,
+   0.0745
+  ],
+  "severe_ppv_xfit": [
+   0.444,
+   0.517
+  ]
+ },
+ "v19": {
+  "significant_pooled": {
+   "n": 78999,
+   "positives": 6896,
+   "sens": 0.813,
+   "spec": 0.7779,
+   "ppv": 0.259,
+   "npv": 0.978,
+   "flagged_pct": 27.4
+  },
+  "significant_mean17": {
+   "sens": 0.801,
+   "spec": 0.779,
+   "ppv": 0.259,
+   "npv": 0.977
+  },
+  "exams_flagged_pct": {
+   "without": 39,
+   "with_": 96
+  },
+  "macro_auroc17": 0.866,
+  "mean_r17": 0.509,
+  "r_distal_branch": {
+   "dist_rca": 0.63,
+   "dist_lad": 0.45,
+   "dist_lcx": 0.35,
+   "D1": 0.45,
+   "D2": 0.26,
+   "om1": 0.37,
+   "om2": 0.42,
+   "bx": 0.28,
+   "pda": 0.52,
+   "posterolateral": 0.46
+  },
+  "calcif": {
+   "cut": 0.3809,
+   "n": 78999,
+   "positives": 1593,
+   "sens": 0.204,
+   "spec": 0.9894,
+   "ppv": 0.284,
+   "npv": 0.984,
+   "flagged_pct": 1.4
+  },
+  "thrombus": {
+   "cut": 0.4,
+   "n": 78999,
+   "positives": 200,
+   "sens": 0.21,
+   "spec": 0.9984,
+   "ppv": 0.247,
+   "npv": 0.998,
+   "flagged_pct": 0.2
+  },
+  "cto": {
+   "cut": 0.1343,
+   "n": 78999,
+   "positives": 551,
+   "sens": 0.348,
+   "spec": 0.9894,
+   "ppv": 0.188,
+   "npv": 0.995,
+   "flagged_pct": 1.3
+  },
+  "occluded": {
+   "cut": 0.5,
+   "n": 55764,
+   "positives": 961,
+   "sens": 0.268,
+   "spec": 0.997,
+   "ppv": 0.614,
+   "npv": 0.987,
+   "flagged_pct": 0.8
+  },
+  "occluded_shown_reported": {
+   "ge99": 61.4,
+   "90_98": 9.3,
+   "70_89": 5.7,
+   "lt70": 23.6
+  },
+  "tagged_cto_pct": {
+   "reported_cto": 98,
+   "other_occlusion": 77,
+   "false": 65
+  },
+  "occluded_estimate_median": 45.5,
+  "shown_severe": {
+   "n": 78999,
+   "positives": 6896,
+   "sens": 0.535,
+   "spec": 0.9486,
+   "ppv": 0.499,
+   "npv": 0.955,
+   "flagged_pct": 9.4
+  },
+  "ffr": {
+   "cut": 0.4805,
+   "n": 75,
+   "positives": 34,
+   "sens": 0.706,
+   "spec": 0.7561,
+   "ppv": 0.706,
+   "npv": 0.756,
+   "flagged_pct": 45.3
+  },
+  "ifr": {
+   "cut": 0.5999,
+   "n": 220,
+   "positives": 103,
+   "sens": 0.718,
+   "spec": 0.7436,
+   "ppv": 0.712,
+   "npv": 0.75,
+   "flagged_pct": 47.3
+  },
+  "chance_ece": [
+   0.0022,
+   0.0147
+  ],
+  "chance_ece_possible": [
+   0.0064,
+   0.0604
+  ],
+  "severe_ppv_xfit": [
+   0.399,
+   0.511
+  ]
+ }
+}

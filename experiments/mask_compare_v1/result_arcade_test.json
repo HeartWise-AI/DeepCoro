@@ -1,0 +1,259 @@
+{
+ "arcade_test": {
+  "all17": {
+   "production": 0.5146,
+   "merged_A": 0.5151,
+   "merged_A_new": 0.5809,
+   "v24": 0.5731,
+   "merged_A-production": [
+    0.0006,
+    -0.001,
+    0.0021
+   ],
+   "v24-production": [
+    0.0586,
+    0.0431,
+    0.074
+   ],
+   "merged_A_new-merged_A": [
+    0.0658,
+    0.0507,
+    0.0812
+   ],
+   "merged_A_new-v24": [
+    0.0078,
+    -0.0038,
+    0.0189
+   ]
+  },
+  "branch": {
+   "production": 0.2893,
+   "merged_A": 0.2886,
+   "merged_A_new": 0.3962,
+   "v24": 0.3878,
+   "merged_A-production": [
+    -0.0007,
+    -0.0039,
+    0.0023
+   ],
+   "v24-production": [
+    0.0986,
+    0.0649,
+    0.1343
+   ],
+   "merged_A_new-merged_A": [
+    0.1076,
+    0.0747,
+    0.1412
+   ],
+   "merged_A_new-v24": [
+    0.0084,
+    -0.0175,
+    0.0324
+   ]
+  },
+  "distal": {
+   "production": 0.6135,
+   "merged_A": 0.6142,
+   "merged_A_new": 0.6477,
+   "v24": 0.645,
+   "merged_A-production": [
+    0.0007,
+    -0.0013,
+    0.0027
+   ],
+   "v24-production": [
+    0.0315,
+    0.0153,
+    0.0474
+   ],
+   "merged_A_new-merged_A": [
+    0.0335,
+    0.0186,
+    0.0479
+   ],
+   "merged_A_new-v24": [
+    0.0027,
+    -0.0104,
+    0.0151
+   ]
+  },
+  "any_vessel": {
+   "production": 0.7494,
+   "merged_A": 0.7499,
+   "merged_A_new": 0.7535,
+   "v24": 0.7557,
+   "merged_A-production": [
+    0.0005,
+    -0.0002,
+    0.0011
+   ],
+   "v24-production": [
+    0.0063,
+    -0.0011,
+    0.0135
+   ],
+   "merged_A_new-merged_A": [
+    0.0036,
+    -0.004,
+    0.0111
+   ],
+   "merged_A_new-v24": [
+    -0.0022,
+    -0.0067,
+    0.002
+   ]
+  },
+  "right_name": {
+   "production": 0.7702,
+   "merged_A": 0.7708,
+   "merged_A_new": 0.7798,
+   "v24": 0.775,
+   "merged_A-production": [
+    0.0007,
+    -0.0007,
+    0.0019
+   ],
+   "v24-production": [
+    0.0048,
+    -0.0067,
+    0.016
+   ],
+   "merged_A_new-merged_A": [
+    0.009,
+    -0.0025,
+    0.0208
+   ],
+   "merged_A_new-v24": [
+    0.0048,
+    -0.0037,
+    0.0137
+   ]
+  },
+  "per_segment": {
+   "prox_rca": {
+    "production": 0.742,
+    "merged_A": 0.744,
+    "merged_A_new": 0.751,
+    "v24": 0.738,
+    "n": 100
+   },
+   "mid_rca": {
+    "production": 0.706,
+    "merged_A": 0.712,
+    "merged_A_new": 0.744,
+    "v24": 0.713,
+    "n": 100
+   },
+   "dist_rca": {
+    "production": 0.705,
+    "merged_A": 0.706,
+    "merged_A_new": 0.719,
+    "v24": 0.719,
+    "n": 100
+   },
+   "pda": {
+    "production": 0.519,
+    "merged_A": 0.52,
+    "merged_A_new": 0.581,
+    "v24": 0.563,
+    "n": 103
+   },
+   "posterolateral": {
+    "production": 0.566,
+    "merged_A": 0.567,
+    "merged_A_new": 0.623,
+    "v24": 0.625,
+    "n": 88
+   },
+   "left_main": {
+    "production": 0.742,
+    "merged_A": 0.744,
+    "merged_A_new": 0.767,
+    "v24": 0.761,
+    "n": 195
+   },
+   "prox_lad": {
+    "production": 0.632,
+    "merged_A": 0.631,
+    "merged_A_new": 0.718,
+    "v24": 0.707,
+    "n": 188
+   },
+   "mid_lad": {
+    "production": 0.659,
+    "merged_A": 0.658,
+    "merged_A_new": 0.695,
+    "v24": 0.688,
+    "n": 83
+   },
+   "dist_lad": {
+    "production": 0.606,
+    "merged_A": 0.604,
+    "merged_A_new": 0.612,
+    "v24": 0.602,
+    "n": 80
+   },
+   "D1": {
+    "production": 0.364,
+    "merged_A": 0.36,
+    "merged_A_new": 0.485,
+    "v24": 0.472,
+    "n": 79
+   },
+   "D2": {
+    "production": 0.114,
+    "merged_A": 0.108,
+    "merged_A_new": 0.332,
+    "v24": 0.302,
+    "n": 14
+   },
+   "prox_lcx": {
+    "production": 0.719,
+    "merged_A": 0.721,
+    "merged_A_new": 0.75,
+    "v24": 0.753,
+    "n": 118
+   },
+   "mid_lcx": {
+    "production": 0.683,
+    "merged_A": 0.684,
+    "merged_A_new": 0.735,
+    "v24": 0.734,
+    "n": 118
+   },
+   "dist_lcx": {
+    "production": 0.53,
+    "merged_A": 0.532,
+    "merged_A_new": 0.612,
+    "v24": 0.615,
+    "n": 110
+   },
+   "om1": {
+    "production": 0.229,
+    "merged_A": 0.231,
+    "merged_A_new": 0.228,
+    "v24": 0.196,
+    "n": 23
+   },
+   "om2": {
+    "production": 0.091,
+    "merged_A": 0.088,
+    "merged_A_new": 0.125,
+    "v24": 0.122,
+    "n": 49
+   },
+   "bx": {
+    "production": 0.142,
+    "merged_A": 0.147,
+    "merged_A_new": 0.398,
+    "v24": 0.434,
+    "n": 15
+   }
+  },
+  "n": 300
+ },
+ "merged_same_vessel_pixels_as_production": {
+  "arcade_test": 0.956
+ }
+}

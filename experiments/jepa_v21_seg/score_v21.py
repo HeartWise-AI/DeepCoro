@@ -25,8 +25,8 @@ from scipy.stats import rankdata
 E = Path("/volume/DeepCoro/experiments"); ST = E / "step3"; LES = E / "lesions_v1"
 sys.path[:0] = [str(ST), str(ST / "v17_prep"), str(ST / "occlusion_template_v1"), str(LES)]
 import benchmark_study as B, imaged_mask, common as OT, score_lesions as SL
+import labels_2017_2024 as L1724  # 2017-2024 label rows; the original parquet was deleted 2026-12-21
 
-META = "/media/data1/datasets/DeepCoro/2b_CathReport_HEMO_MHI_MERGED_2017-2024_VIDEO_LEVEL_with_status_and_split.parquet"
 CANON = (E / "cohorts/canonical_v1.parquet", "dae79cfa55bccc143f2cd136fec894ba02ad6793c3f15a46cf43d4823b16e648")
 BAGS = {"test": ST / "curated_test_bags_v1/bags.json", "val": E / "cohorts/curated_v17/val_bags.json"}
 SEGS = list(B.STENOSIS_SEGMENTS); S17 = [g for g in SEGS if g != "lvp"]
@@ -40,9 +40,9 @@ REGISTRY = {  # name -> split -> (main predictions, optional separate lesion tab
     "NEW_e0": {"val": (ST / "integrated_v21_NEW_run1/epoch_00_val/val_predictions.parquet", None)},  # v21 arm NEW, epoch 0
     "NEW_e1": {"val": (ST / "integrated_v21_NEW_run1/epoch_01_val/val_predictions.parquet", None)},  # v21 arm NEW, epoch 1
     "NEW_e2": {"val": (ST / "integrated_v21_NEW_run1/epoch_02_val/val_predictions.parquet", None)},  # v21 arm NEW, epoch 2
-    "CTL_e0": {"val": (ST / "integrated_v21_CTL_run1/epoch_00_val/val_predictions.parquet", None)},  # v21 arm CTL, epoch 0
-    "CTL_e1": {"val": (ST / "integrated_v21_CTL_run1/epoch_01_val/val_predictions.parquet", None)},  # v21 arm CTL, epoch 1
-    "CTL_e2": {"val": (ST / "integrated_v21_CTL_run1/epoch_02_val/val_predictions.parquet", None)},  # v21 arm CTL, epoch 2
+    "V21CTL_e0": {"val": (ST / "integrated_v21_CTL_run1/epoch_00_val/val_predictions.parquet", None)},  # v21 arm CTL, epoch 0
+    "V21CTL_e1": {"val": (ST / "integrated_v21_CTL_run1/epoch_01_val/val_predictions.parquet", None)},  # v21 arm CTL, epoch 1
+    "V21CTL_e2": {"val": (ST / "integrated_v21_CTL_run1/epoch_02_val/val_predictions.parquet", None)},  # v21 arm CTL, epoch 2
     "DESC_e0": {"val": (ST / "integrated_v21_DESC_run1/epoch_00_val/val_predictions.parquet", None)},  # v21 arm DESC, epoch 0
     "DESC_e1": {"val": (ST / "integrated_v21_DESC_run1/epoch_01_val/val_predictions.parquet", None)},  # v21 arm DESC, epoch 1
     "DESC_e2": {"val": (ST / "integrated_v21_DESC_run1/epoch_02_val/val_predictions.parquet", None)},  # v21 arm DESC, epoch 2
@@ -71,6 +71,14 @@ REGISTRY = {  # name -> split -> (main predictions, optional separate lesion tab
     "V23_e6": {"val": (ST / "integrated_v23_run1/epoch_06_val/val_predictions.parquet", None)},  # v23 epoch 7 of 9
     "V23_e7": {"val": (ST / "integrated_v23_run1/epoch_07_val/val_predictions.parquet", None)},  # v23 epoch 8 of 9
     "V23_e8": {"val": (ST / "integrated_v23_run1/epoch_08_val/val_predictions.parquet", None)},  # v23 epoch 9 of 9
+    "V24_e0": {"val": (ST / "integrated_v24_run1/epoch_00_val/val_predictions.parquet", None)},  # v24 epoch 1 of 4
+    "V24_e1": {"val": (ST / "integrated_v24_run1/epoch_01_val/val_predictions.parquet", None)},  # v24 epoch 2 of 4
+    "V24_e2": {"val": (ST / "integrated_v24_run1/epoch_02_val/val_predictions.parquet", None)},  # v24 epoch 3 of 4
+    "V24_e3": {"val": (ST / "integrated_v24_run1/epoch_03_val/val_predictions.parquet", None)},  # v24 epoch 4 of 4
+    "CTL_e0": {"val": (ST / "integrated_v24v25_ctl_run1/epoch_00_val/val_predictions.parquet", None)},  # v24 control epoch 1 of 4
+    "CTL_e1": {"val": (ST / "integrated_v24v25_ctl_run1/epoch_01_val/val_predictions.parquet", None)},  # v24 control epoch 2 of 4
+    "CTL_e2": {"val": (ST / "integrated_v24v25_ctl_run1/epoch_02_val/val_predictions.parquet", None)},  # v24 control epoch 3 of 4
+    "CTL_e3": {"val": (ST / "integrated_v24v25_ctl_run1/epoch_03_val/val_predictions.parquet", None)},  # v24 control epoch 4 of 4
     "L_v3": {"val": (ST / "integrated_v3_crop320x4_run1/epoch_01_val/val_predictions.parquet", None)},  # lineage: epoch that fed the next version
     "L_v4": {"val": (ST / "integrated_v4_curated_peak_s2_run1/epoch_01_val/val_predictions.parquet", None)},  # lineage: epoch that fed the next version
     "L_v6": {"val": (ST / "integrated_v6_curated_peak_s2_mse_run1/epoch_01_val/val_predictions.parquet", None)},  # lineage: epoch that fed the next version
@@ -141,11 +149,13 @@ def cont(x, y):
 
 
 # ---------------- cohort ----------------
-def build(split, names):
+def build(split, names, common_bags=None):
     labels = B.read_labels(B.DEFAULT_LABELS); canon = B.load_canonical_cohort(*CANON)
     frozen = json.load(open(BAGS[split]))["studies"]
     expected = [str(r["StudyInstanceUID"]) for r in frozen if str(r["StudyInstanceUID"]) in canon.index
                 and canon.loc[str(r["StudyInstanceUID"]), f"eligible_corrected_{split}"]]
+    if common_bags:  # v25: score every model on the studies that also have a bag in this file (same studies, same imaged / CABG accounting)
+        keep = {str(r["StudyInstanceUID"]) for r in json.load(open(common_bags))["studies"]}; expected = [u for u in expected if u in keep]
     preds, paths = {}, {}
     for n in names:
         preds[n], paths[n] = load_model(n, split)
@@ -157,7 +167,7 @@ def build(split, names):
     pid = c.drop_duplicates("uid").set_index("uid").patient_id_anon.astype(str).reindex(uids).to_numpy()
     img = imaged_mask.build(bags=str(BAGS[split])).reindex(uids)[S17].fillna(True).astype(bool).to_numpy()
     # CABG (occluded_test rule on the bag videos)
-    m = pd.read_parquet(META, columns=["FileName", "StudyInstanceUID", "CABG", "PONTAGES", "main_structure_name"])
+    m = L1724.read(["FileName", "StudyInstanceUID", "CABG", "PONTAGES", "main_structure_name"])
     m = m[m.FileName.astype(str).str.len() > 0]; mf = m.drop_duplicates("FileName").set_index("FileName")
     graft = set(m.loc[m.main_structure_name.eq("Graft"), "StudyInstanceUID"])
     ex = pd.DataFrame([(str(s["StudyInstanceUID"]), f) for s in frozen for f in s["FileNames"]], columns=["uid", "FileName"]).join(
@@ -241,10 +251,10 @@ def metrics(C, n, idx, prow):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--split", required=True, choices=["val", "test"]); ap.add_argument("--out", required=True)
-    ap.add_argument("--boot", type=int, default=2000); ap.add_argument("--test-ok", action="store_true"); ap.add_argument("models", nargs="+")
+    ap.add_argument("--boot", type=int, default=2000); ap.add_argument("--common-bags", help="restrict the cohort to studies present in this bags json"); ap.add_argument("--test-ok", action="store_true"); ap.add_argument("models", nargs="+")
     a = ap.parse_args()
     if a.split == "test" and not a.test_ok: sys.exit("test read requires --test-ok (locked models only)")
-    t0 = time.time(); C = build(a.split, a.models); n = len(C["uids"])
+    t0 = time.time(); C = build(a.split, a.models, a.common_bags); n = len(C["uids"])
     rows_of = {}
     for i, r in enumerate(C["pl"].row.to_numpy()): rows_of.setdefault(r, []).append(i)
     full = np.arange(n); pt = {m: metrics(C, m, full, C["pl"]) for m in a.models}
